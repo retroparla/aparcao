@@ -2,6 +2,14 @@ Version CPC del juego de mesa Rush Hour.
 
 Tablero de 6x6 casillas.
 Casillas de 14x28 -> tablero de 84x168
+4 camiones y 12 coches
+
+Niveles:
+
+Beginner (1-10)
+Intermediate (11-20)
+Advanced (21-30)
+Expert (31-40)
 
 
 
