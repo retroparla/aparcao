@@ -11,6 +11,24 @@ Intermediate (11-20)
 Advanced (21-30)
 Expert (31-40)
 
+Definicion de un nivel:
+-n: numero de coches
+-coches[n]:
+   -tipo de coche (1-16) (1 es el coche rojo)
+   -orientacion: horizontal (0) o vertical (1)
+   -pos: casilla del culo del coche (0-35)
+
+Ejemplo, nivel 1:
+
+DB 5     ; Numero de coches
+DB 1     ; Coche rojo
+DB 0     ; Horizontal
+DB 12    ; Casilla (0,2)
+DB 2     ; Segundo coche...
+...
+
+
+
 
 
 

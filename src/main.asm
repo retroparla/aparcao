@@ -1,0 +1,59 @@
+org   #100 
+
+INCLUDE "constantes.asm"
+
+InicioCodigo:
+   di ; Deshabilita interrupciones y el firmware del CPC
+
+   ld SP, #7F00       ; Pila 
+   ld BC, #C9FB      ; 0038 EI + RET
+   ld (#38), BC
+
+   ; Inicializacion paleta, borde, modo de video
+   ld HL, PALETA
+   ld B, 16
+   call ColoresPaleta
+
+   ld A, 0  
+   call ModoPantalla
+
+   ; Fondo y borde gris
+   ld A, #30
+   call LimpiaPantalla
+   ld A, COLOR_GREEN
+   call ColorBorde
+
+IniciaJuego:
+   ; Instalamos nuestra rutina de servicio de interrupciones
+   ; justo después del VSync
+   di 
+   call VSync
+   ld A, #C3         ; JP
+   ld (#38), A       ; 0038 JP
+   ld HL, Interrupcion0      
+   ld (#39), HL      ; 0038 JP Int0
+   ei    ; Restaura interrupciones
+
+
+   call BorraTablero
+
+   ld HL, Nivel1
+   call InicializaNivel
+   call PintaTablero
+
+
+
+Loop: 
+
+
+   jp Loop
+
+INCLUDE "niveles.asm"
+INCLUDE "tablero.asm"
+INCLUDE "interrupciones.asm"
+INCLUDE "variables.asm"
+INCLUDE "graficos.asm"
+INCLUDE "gCoches2H.asm"
+INCLUDE "gCoches2V.asm"
+INCLUDE "gCoches3H.asm"
+INCLUDE "gCoches3V.asm"

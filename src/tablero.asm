@@ -1,0 +1,148 @@
+; Copia los datos del nivel indicado en HL
+; a la estructura NIVEL_ACTUAL. Ademas busca el
+; sprite de cada coche y lo incluye en esa estructura.
+InicializaNivel:
+   ld A, (HL)     ; Numero de nivel
+   ld (NIVEL_ACTUAL), A    ; Copiado
+   inc HL         ; HL -> Numero de coches
+   ld A, (HL)     ; Numero de coches
+   ld (NIVEL_ACTUAL+1), A  ; Copiado
+   inc HL         ; HL -> Posicion primer coche
+   ld IX, NIVEL_ACTUAL+2   ; Puntero a los datos del primer coche
+InicializaNivel_Bucle:
+   cp 0           ; A es el contador de los coches del nivel
+   ret Z          ; Todos los coches copiados, terminamos
+   ld B, (HL)     ; B = posicion del coche
+   ld (IX+0), B   ; Copiado en NIVEL_ACTUAL
+   inc HL         ; HL -> orientacion del coche
+   ld B, (HL)     ; La guardamos en B para buscar luego el sprite
+   ld (IX+1), B   ; Copiado en NIVEL_ACTUAL
+   inc HL         ; HL -> tipo de coche
+   ld C, (HL)     ; C = tipo de coche
+   ld (IX+2), C   ; Copiado en NIVEL_ACTUAL
+   inc HL         ; HL -> siguiente coche
+   push HL        ; Guardamos el puntero porque lo vamos a machacar ahora
+   ; Buscamos el sprite correspondiente a este
+   ; vehiculo segun el tipo de coche y su orientacion
+   ; y lo incluimos en la estructura de NIVEL_ACTUAL
+   dec B          ; B = 0 (horizontal) o 1 (vertical)
+   jr Z, InicializaNivel_Vertical           ; B era 1?   
+   ld HL, SPRITES_HORIZONTALES   ; Usamos el tileset de los sprites horizontales
+   jr InicializaNivel_BuscaSprite
+InicializaNivel_Vertical:
+   ld HL, SPRITES_VERTICALES     ; Usamos el tileset de los sprites verticales
+InicializaNivel_BuscaSprite:
+   ; Sumamos el tipo de vehiculo (x2) al tileset
+   ld B, 0
+   add HL, BC
+   add HL, BC
+   ld B, (HL)     ; LSB de la direccion del sprite
+   ld (IX+3), B   ; Copiado en NIVEL_ACTUAL
+   inc HL
+   ld B, (HL)     ; MSB de la direccion del sprite
+   ld (IX+4), B   ; Copiado en NIVEL_ACTUAL
+   dec A          ; Decrementa el contador de coches
+   pop HL         ; Recupera el puntero a la definicion del nivel
+   ld BC, 5       ; Incrementamos IX en 5 bytes
+   add IX, BC     ; para que apunte al siguiente coche de NIVEL_ACTUAL
+   jp InicializaNivel_Bucle
+
+
+; Repinta el nivel actual (solo los vehiculos, no el fondo)
+PintaTablero:
+   ld A, (NIVEL_ACTUAL+1)     ; A = contador del numero de coches
+   ld IX, NIVEL_ACTUAL+2      ; IX = datos del primer coche
+PintaTablero_Bucle:
+   cp 0           ; A = 0?
+   ret Z          ; Todos los coches copiados, terminamos
+   ; Para pintar cada coche necesitamos:
+   ; HL: memoria de video de la casilla donde pintarlo
+   ; DE: direccion de memoria del sprite del coche
+   ; Segun la orientacion y el tipo, llamar a PintaCoche[2|3][H|V]
+
+   ; Obtener la posicion en memoria de video de la casilla a pintar
+   ld HL, POS_CASILLAS  ; Lista de posiciones de memoria de video de las casillas
+   ld D, 0
+   ld E, (IX+0)   ; Casilla ocupada por el coche
+   add HL, DE
+   add HL, DE     ; Posicion de memoria de video de la casilla del coche
+   ld E, (HL)
+   inc HL
+   ld D, (HL)
+   ex DE, HL      ; HL = memoria de video de la casilla a pintar
+   ; Obtener la direccion del sprite del coche
+   ld E, (IX+3)
+   ld D, (IX+4)
+   push AF        ; Guardamos el contador de coches
+
+   ; Vertical u horizontal?
+   ld A, (IX+1)
+   cp 0           ; Si B = 0, horizontal
+   jr Z, PintaTablero_Horizontal
+   ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, PintaTablero_Vertical2Casillas
+   call PintaCoche3V
+   jp PintaTablero_SiguienteCoche
+PintaTablero_Vertical2Casillas:
+   call PintaCoche2V
+   jp PintaTablero_SiguienteCoche
+
+PintaTablero_Horizontal:
+   ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, PintaTablero_Horizontal2Casillas
+   call PintaCoche3H
+   jp PintaTablero_SiguienteCoche
+PintaTablero_Horizontal2Casillas:
+   call PintaCoche2H
+
+PintaTablero_SiguienteCoche:
+   pop AF         ; Recuperamos el contador
+   dec A
+   ld BC, 5       ; Incrementamos IX en 5 bytes
+   add IX, BC     ; para que apunte al siguiente coche de NIVEL_ACTUAL
+   jp PintaTablero_Bucle
+
+
+; Borra el tablero aprovechando el sprite vacio Coche3H_4
+BorraTablero:
+   ld HL, #C0A4
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #E194
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #C2D4
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #E3C4
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #C504
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #E5F4
+   ld DE, Coche3H_4
+   call PintaCoche3H          
+
+   ld HL, #C0A4+21
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #E194+21
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #C2D4+21
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #E3C4+21
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #C504+21
+   ld DE, Coche3H_4
+   call PintaCoche3H
+   ld HL, #E5F4+21
+   ld DE, Coche3H_4
+   call PintaCoche3H             
+
+   ret
