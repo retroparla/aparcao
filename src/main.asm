@@ -37,7 +37,7 @@ IniciaJuego:
 
    call BorraTablero
 
-   ld HL, Nivel1
+   ld HL, TestVertical
    call InicializaNivel
    call PintaTablero
 

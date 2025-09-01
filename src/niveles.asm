@@ -6,6 +6,45 @@
 ;  -Orientacion (0 horizontal, 1 vertical)
 ;  -Tipo de coche (1-15, 1 es el coche rojo)
 
+TestHorizontal:
+DB 0
+DB 16
+DB 0, 0, 1
+DB 2, 0, 2
+DB 4, 0, 3
+DB 6, 0, 13
+DB 9, 0, 14
+DB 12, 0, 4
+DB 14, 0, 5
+DB 16, 0, 6
+DB 18, 0, 7
+DB 20, 0, 8
+DB 22, 0, 9
+DB 24, 0, 10
+DB 26, 0, 11
+DB 28, 0, 12
+DB 30, 0, 15
+DB 33, 0, 16
+
+TestVertical:
+DB 255
+DB 16
+DB 0, 1, 1
+DB 1, 1, 2
+DB 2, 1, 3
+DB 3, 1, 4
+DB 4, 1, 13
+DB 5, 1, 14
+DB 12, 1, 5
+DB 13, 1, 6
+DB 14, 1, 7
+DB 15, 1, 8
+DB 22, 1, 15
+DB 23, 1, 16
+DB 24, 1, 9
+DB 25, 1, 10
+DB 26, 1, 11
+DB 27, 1, 12
 
 Nivel1:
 DB 1           ; Nivel
