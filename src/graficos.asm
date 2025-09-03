@@ -266,3 +266,53 @@ RestauraFondoPantalla_BucleCont:
       cp 0
       jr NZ, RestauraFondoPantalla_Bucle
       ret 
+
+
+; ***********************************************************
+; LineaVertical: pinta una linea vertical de B pixels
+; comenzando en la posicion HL con color A
+; ***********************************************************
+LineaVertical:
+      ld (HL), A
+      ld DE, #800
+      add HL, DE
+      jp NC, LineaVertical_Continua
+      ld DE, #C050
+      add HL, DE
+LineaVertical_Continua:
+      djnz LineaVertical
+      ret
+
+; ***********************************************************
+; LineaHorizontal: pinta una linea horizontal de B bytes
+; comenzando en la posicion HL con color A
+; ***********************************************************
+LineaHorizontal:
+      ld (HL), A
+      inc HL
+      djnz LineaHorizontal
+      ret
+
+
+; ***********************************************************
+; PintaBloque2x4: pinta un sprite de 2 pixels (1 byte)
+; de ancho y 4 de alto, usado en los marcadores de seleccion
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque2x4:
+         ld A, 4
+PintaBloque2x4_Bucle:
+         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
+         ldi         ; Copiamos 2 pixels (1 bytes) de ancho
+         ld BC, #7FF ; Primer pixel de la siguiente linea (#800 - 1 bytes) 
+         ex DE, HL   ; Ahora, destino en memoria de video en HL
+         add HL, BC
+         jp NC, PintaBloque2x4_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+PintaBloque2x4_SiguienteLinea
+         dec A
+         jp NZ, PintaBloque2x4_Bucle
+         ret 

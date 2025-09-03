@@ -146,3 +146,168 @@ BorraTablero:
    call PintaCoche3H             
 
    ret
+
+; Cuadrado de seleccion de 1 casilla
+; a partir de la posicion en HL
+Seleccion1x1:
+   ; UL
+   push HL
+   ld DE, Selec_0
+   call PintaBloque2x4
+   ; UR
+   pop HL
+   push HL
+   ld DE, 6       ; x + 6 bytes
+   add HL, DE
+   ld DE, Selec_1
+   call PintaBloque2x4
+   ; LL
+   pop HL
+   ld DE, #00F0   ; y + 24 lineas 
+   add HL, DE
+   jp NC, Seleccion1x1_Continua1
+   ld DE, #C050
+   add HL, DE
+Seleccion1x1_Continua1:
+   push HL
+   ld DE, Selec_2
+   call PintaBloque2x4
+   ; LR
+   pop HL
+   ld DE, 6       ; x + 6 bytes
+   add HL, DE
+   ld DE, Selec_3
+   call PintaBloque2x4
+   ret
+
+; Cuadrado de seleccion de 2 casillas
+; verticales a partir de la posicion en HL
+Seleccion2V:
+   ; UL
+   push HL
+   ld DE, Selec_0
+   call PintaBloque2x4
+   ; UR
+   pop HL
+   push HL
+   ld DE, 6       ; x + 6 bytes
+   add HL, DE
+   ld DE, Selec_1
+   call PintaBloque2x4
+   ; LL
+   pop HL
+   ld DE, #21E0  ; y + 52 lineas 
+   add HL, DE
+   jp NC, Seleccion2V_Continua1
+   ld DE, #C050
+   add HL, DE
+Seleccion2V_Continua1:
+   push HL
+   ld DE, Selec_2
+   call PintaBloque2x4
+   ; LR
+   pop HL
+   ld DE, 6       ; x + 6 bytes
+   add HL, DE
+   ld DE, Selec_3
+   call PintaBloque2x4
+   ret
+
+; Cuadrado de seleccion de 2 casillas
+; horizontales a partir de la posicion en HL
+Seleccion2H:
+   ; UL
+   push HL
+   ld DE, Selec_0
+   call PintaBloque2x4
+   ; UR
+   pop HL
+   push HL
+   ld DE, 13       ; x + 13 bytes
+   add HL, DE
+   ld DE, Selec_1
+   call PintaBloque2x4
+   ; LL
+   pop HL
+   ld DE,  #00F0   ; y + 24 lineas 
+   add HL, DE
+   jp NC, Seleccion2H_Continua1
+   ld DE, #C050
+   add HL, DE
+Seleccion2H_Continua1:
+   push HL
+   ld DE, Selec_2
+   call PintaBloque2x4
+   ; LR
+   pop HL
+   ld DE, 13       ; x + 13 bytes
+   add HL, DE
+   ld DE, Selec_3
+   call PintaBloque2x4
+   ret
+
+; Cuadrado de seleccion de 3 casillas
+; verticales a partir de la posicion en HL
+Seleccion3V:
+   ; UL
+   push HL
+   ld DE, Selec_0
+   call PintaBloque2x4
+   ; UR
+   pop HL
+   push HL
+   ld DE, 6       ; x + 6 bytes
+   add HL, DE
+   ld DE, Selec_1
+   call PintaBloque2x4
+   ; LL
+   pop HL
+   ld DE, #0320   ; y + 80 lineas 
+   add HL, DE
+   jp NC, Seleccion3V_Continua1
+   ld DE, #C050
+   add HL, DE
+Seleccion3V_Continua1:
+   push HL
+   ld DE, Selec_2
+   call PintaBloque2x4
+   ; LR
+   pop HL
+   ld DE, 6       ; x + 6 bytes
+   add HL, DE
+   ld DE, Selec_3
+   call PintaBloque2x4
+   ret
+
+; Cuadrado de seleccion de 3 casillas
+; horizontales a partir de la posicion en HL
+Seleccion3H:
+   ; UL
+   push HL
+   ld DE, Selec_0
+   call PintaBloque2x4
+   ; UR
+   pop HL
+   push HL
+   ld DE, 20       ; x + 20 bytes
+   add HL, DE
+   ld DE, Selec_1
+   call PintaBloque2x4
+   ; LL
+   pop HL
+   ld DE,  #00F0   ; y + 24 lineas 
+   add HL, DE
+   jp NC, Seleccion3H_Continua1
+   ld DE, #C050
+   add HL, DE
+Seleccion3H_Continua1:
+   push HL
+   ld DE, Selec_2
+   call PintaBloque2x4
+   ; LR
+   pop HL
+   ld DE, 20       ; x + 20 bytes
+   add HL, DE
+   ld DE, Selec_3
+   call PintaBloque2x4
+   ret

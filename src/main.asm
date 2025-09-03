@@ -37,11 +37,31 @@ IniciaJuego:
 
    call BorraTablero
 
-   ld HL, TestVertical
+   ld HL, Nivel1
    call InicializaNivel
    call PintaTablero
 
+   ld HL, #C0A4
+   call Seleccion1x1
 
+   ld HL, #C0A4+35
+   call Seleccion2V
+
+   ld HL, #E3C4+35
+   call Seleccion3V
+
+
+   ld HL, #C2D4
+   call Seleccion2H
+
+   ld HL, #E194+7
+   call Seleccion1x1
+
+   ld HL, #E3C4
+   call Seleccion3H
+
+   ld HL, #C0A4+14
+   call Seleccion3V
 
 Loop: 
 
@@ -51,9 +71,10 @@ Loop:
 INCLUDE "niveles.asm"
 INCLUDE "tablero.asm"
 INCLUDE "interrupciones.asm"
-INCLUDE "variables.asm"
 INCLUDE "graficos.asm"
 INCLUDE "gCoches2H.asm"
 INCLUDE "gCoches2V.asm"
 INCLUDE "gCoches3H.asm"
 INCLUDE "gCoches3V.asm"
+INCLUDE "gSeleccion.asm"
+INCLUDE "variables.asm"   
