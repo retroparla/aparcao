@@ -17,8 +17,8 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
-   ; Fondo y borde gris
-   ld A, #30
+   ; Fondo y borde verde
+   ld A, #f0
    call LimpiaPantalla
    ld A, COLOR_GREEN
    call ColorBorde
@@ -35,33 +35,32 @@ IniciaJuego:
    ei    ; Restaura interrupciones
 
 
-   call BorraTablero
-
    ld HL, Nivel1
    call InicializaNivel
    call PintaTablero
+   call PintaVehiculos
 
    ld HL, #C0A4
    call Seleccion1x1
 
-   ld HL, #C0A4+35
-   call Seleccion2V
+   ; ld HL, #C0A4+35
+   ; call Seleccion2V
 
-   ld HL, #E3C4+35
-   call Seleccion3V
+   ; ld HL, #E3C4+35
+   ; call Seleccion3V
 
 
-   ld HL, #C2D4
-   call Seleccion2H
+   ; ld HL, #C2D4
+   ; call Seleccion2H
 
-   ld HL, #E194+7
-   call Seleccion1x1
+   ; ld HL, #E194+7
+   ; call Seleccion1x1
 
-   ld HL, #E3C4
-   call Seleccion3H
+   ; ld HL, #E3C4
+   ; call Seleccion3H
 
-   ld HL, #C0A4+14
-   call Seleccion3V
+   ; ld HL, #C0A4+14
+   ; call Seleccion3V
 
 Loop: 
 
@@ -77,4 +76,5 @@ INCLUDE "gCoches2V.asm"
 INCLUDE "gCoches3H.asm"
 INCLUDE "gCoches3V.asm"
 INCLUDE "gSeleccion.asm"
+INCLUDE "gCasillas.asm"
 INCLUDE "variables.asm"   

@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-PALETA="0,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
+PALETA="7,0,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
 
 # Genera el asm correspondiente a los coches
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches2H -abn -nt -bn Coche2H -h 28 -w 28 data/coches2H.png
@@ -11,6 +11,10 @@ img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches3V -abn -nt -bn Coche3V -h 84 -w
 
 # Genera el codigo correspondiente a los indicadores de seleccion
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gSeleccion -abn -nt -bn Selec -h 4 -w 2 data/seleccion.png
+
+# Genera el codigo correspondiente a las casillas del tablero
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gCasillas -abn -nt -bn Casilla -h 28 -w 14 data/casillas.png
+
 
 # # Genera el asm correspondiente a la fuente para letras y numeros
 # img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png

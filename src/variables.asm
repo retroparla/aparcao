@@ -1,6 +1,6 @@
-; PALETA="0,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
+; PALETA="7,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
 PALETA:
-   DB COLOR_BLACK, COLOR_BRIGHT_BLUE, COLOR_BRIGHT_RED
+   DB COLOR_PURPLE, COLOR_BLACK, COLOR_BRIGHT_BLUE, COLOR_BRIGHT_RED
    DB COLOR_BRIGHT_MAGENTA, COLOR_GREEN, COLOR_CYAN
    DB COLOR_SKY_BLUE, COLOR_YELLOW, COLOR_WHITE
    DB COLOR_PASTEL_BLUE, COLOR_ORANGE, COLOR_BRIGHT_GREEN
@@ -36,6 +36,15 @@ POS_CASILLAS:
    DW #C504, #C504+7, #C504+14, #C504+21, #C504+28, #C504+35
    DW #E5F4, #E5F4+7, #E5F4+14, #E5F4+21, #E5F4+28, #E5F4+35   
 
+; Sprite que se usa para pintar cada casilla
+COLOR_CASILLAS:
+   DW Casilla_0, Casilla_1, Casilla_0, Casilla_1, Casilla_0, Casilla_1
+   DW Casilla_1, Casilla_0, Casilla_1, Casilla_0, Casilla_1, Casilla_0
+   DW Casilla_0, Casilla_1, Casilla_0, Casilla_1, Casilla_0, Casilla_1
+   DW Casilla_1, Casilla_0, Casilla_1, Casilla_0, Casilla_1, Casilla_0
+   DW Casilla_0, Casilla_1, Casilla_0, Casilla_1, Casilla_0, Casilla_1
+   DW Casilla_1, Casilla_0, Casilla_1, Casilla_0, Casilla_1, Casilla_0
+
 ; Listado de sprites de los coches (horizontales y verticales)
 SPRITES_HORIZONTALES:
    DW Coche2H_00, Coche2H_01, Coche2H_02, Coche2H_03, Coche2H_04, Coche2H_05, Coche2H_06 
@@ -56,3 +65,21 @@ RANDSEED DW #475F
 ; Buffer de memoria usado para guardar el fondo al pintar el texto de salir del juego
 BUFFER_PANTALLA DS 80*16   ; 80 bytes por linea * 16 lineas
 
+ORG #7F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+               ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
+TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
+               DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
+               DB #55, #00, #55, #00, #00, #00, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 2
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 3
+               DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 4
+               DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 5
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 6
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 7
+               DB #55, #00, #55, #00, #00, #00, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 8
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 9
+               DB #55, #00, #55, #00, #00, #00, #00, #00, #00, #00, #55, #00, #00, #00, #00, #00   ; A
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; B
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; C
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; D
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; E
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; F

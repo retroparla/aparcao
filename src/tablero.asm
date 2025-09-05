@@ -49,10 +49,10 @@ InicializaNivel_BuscaSprite:
 
 
 ; Repinta el nivel actual (solo los vehiculos, no el fondo)
-PintaTablero:
+PintaVehiculos:
    ld A, (NIVEL_ACTUAL+1)     ; A = contador del numero de coches
    ld IX, NIVEL_ACTUAL+2      ; IX = datos del primer coche
-PintaTablero_Bucle:
+PintaVehiculos_Bucle:
    cp 0           ; A = 0?
    ret Z          ; Todos los coches copiados, terminamos
    ; Para pintar cada coche necesitamos:
@@ -78,74 +78,36 @@ PintaTablero_Bucle:
    ; Vertical u horizontal?
    ld A, (IX+1)
    cp 0           ; Si B = 0, horizontal
-   jr Z, PintaTablero_Horizontal
+   jr Z, PintaVehiculos_Horizontal
    ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
    cp 13
-   jp C, PintaTablero_Vertical2Casillas
-   call PintaCoche3V
-   jp PintaTablero_SiguienteCoche
-PintaTablero_Vertical2Casillas:
-   call PintaCoche2V
-   jp PintaTablero_SiguienteCoche
+   jp C, PintaVehiculos_Vertical2Casillas
+   ld A, 84       ; Lineas del sprite
+   call PintaBloque14Mask
+   jp PintaVehiculos_SiguienteCoche
+PintaVehiculos_Vertical2Casillas:
+   ld A, 56       ; Lineas del sprite
+   call PintaBloque14Mask
+   jp PintaVehiculos_SiguienteCoche
 
-PintaTablero_Horizontal:
+PintaVehiculos_Horizontal:
    ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
    cp 13
-   jp C, PintaTablero_Horizontal2Casillas
-   call PintaCoche3H
-   jp PintaTablero_SiguienteCoche
-PintaTablero_Horizontal2Casillas:
-   call PintaCoche2H
+   jp C, PintaVehiculos_Horizontal2Casillas
+   ld A, 28
+   call PintaBloque42Mask
+   jp PintaVehiculos_SiguienteCoche
+PintaVehiculos_Horizontal2Casillas:
+   ld A, 28
+   call PintaBloque28Mask
 
-PintaTablero_SiguienteCoche:
+PintaVehiculos_SiguienteCoche:
    pop AF         ; Recuperamos el contador
    dec A
    ld BC, 5       ; Incrementamos IX en 5 bytes
    add IX, BC     ; para que apunte al siguiente coche de NIVEL_ACTUAL
-   jp PintaTablero_Bucle
+   jp PintaVehiculos_Bucle
 
-
-; Borra el tablero aprovechando el sprite vacio Coche3H_4
-BorraTablero:
-   ld HL, #C0A4
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #E194
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #C2D4
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #E3C4
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #C504
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #E5F4
-   ld DE, Coche3H_4
-   call PintaCoche3H          
-
-   ld HL, #C0A4+21
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #E194+21
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #C2D4+21
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #E3C4+21
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #C504+21
-   ld DE, Coche3H_4
-   call PintaCoche3H
-   ld HL, #E5F4+21
-   ld DE, Coche3H_4
-   call PintaCoche3H             
-
-   ret
 
 ; Cuadrado de seleccion de 1 casilla
 ; a partir de la posicion en HL
@@ -311,3 +273,35 @@ Seleccion3H_Continua1:
    ld DE, Selec_3
    call PintaBloque2x4
    ret
+
+
+; Pinta las casillas del tablero en dos colores
+PintaTablero:
+      ld B, 36       ; Numero de casillas del tablero
+      ld HL, POS_CASILLAS  ; Posicion de video de las casillas
+      ld DE, COLOR_CASILLAS   ; Colores de las casillas
+PintaTablero_Bucle:
+      push BC        ; Guarda el contador de casillas
+      ld A, (DE)     ; Traemos de memoria el sprite de la casilla
+      ld C, A
+      inc DE
+      ld A, (DE)
+      inc DE
+      push DE        ; Guarda el puntero a los colores++
+      ld E, C
+      ld D, A        ; Prepara DE para PintaBloque14
+      ld C, (HL)     ; Traemos de memoria la posicion en pantalla de la casilla
+      inc HL
+      ld B, (HL)
+      inc HL
+      push HL        ; Guarda el puntero a las casillas++
+      ld L, C
+      ld H, B        ; Prepara HL para PintaBloque14
+      ld A, 28       ; Alto del sprite de las casillas
+      call PintaBloque14   ; HL dest video, DE origen sprite, A alto
+      pop HL
+      pop DE
+      pop BC
+      djnz PintaTablero_Bucle
+      ret
+
