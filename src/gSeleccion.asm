@@ -3,27 +3,27 @@
 Selec_0:
 DEFB #f3
 DEFB #f3
-DEFB #e3
-DEFB #e3
+DEFB #a2
+DEFB #a2
 
 ; Tile Selec_1 - 2x4 pixels, 1x4 bytes.
 Selec_1:
 DEFB #f3
 DEFB #f3
-DEFB #d3
-DEFB #d3
+DEFB #51
+DEFB #51
 
 ; Tile Selec_2 - 2x4 pixels, 1x4 bytes.
 Selec_2:
-DEFB #e3
-DEFB #e3
+DEFB #a2
+DEFB #a2
 DEFB #f3
 DEFB #f3
 
 ; Tile Selec_3 - 2x4 pixels, 1x4 bytes.
 Selec_3:
-DEFB #d3
-DEFB #d3
+DEFB #51
+DEFB #51
 DEFB #f3
 DEFB #f3
 

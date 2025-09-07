@@ -648,8 +648,7 @@ LineaHorizontal:
 
 ; ***********************************************************
 ; PintaBloque2x4: pinta un sprite de 2 pixels (1 byte)
-; de ancho y 4 de alto, usado en los marcadores de seleccion
-; y el bordillo alrededor del tablero.
+; de ancho y 4 de alto, usado en el bordillo alrededor del tablero.
 ; HL: destino en memoria de video
 ; DE: origen del sprite
 ; Modifica: DE, BC, HL, A
@@ -669,3 +668,40 @@ PintaBloque2x4_SiguienteLinea
          dec A
          jp NZ, PintaBloque2x4_Bucle
          ret 
+
+
+; ***********************************************************
+; PintaBloque2x4Mask: pinta un sprite de 2 pixels (1 byte)
+; de ancho y 4 de alto con mascara, usado en los marcadores 
+; de seleccion.
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque2x4Mask:
+   ld A, 4     ; Numero de lineas del sprite
+PintaBloque2x4Mask_Bucle:
+   ld BC, TABLA_MASCARAS
+   ex AF, AF'  ; Preservamos A (alto del bloque)
+
+   ; Desenrollamos la rutina de copiado de una linea (1 bytes)
+   ; Primer byte
+   ld A, (DE)   ; Byte de pantalla en A
+   ld C, A      ; B no varia, C es el indice en la tabla
+   ld A, (BC)   ; Traemos el valor de la tabla
+   and (HL)     ; AND con mascara
+   or C         ; OR con sprite
+   ld (HL), A   ; Volcamos a pantalla
+   inc HL
+   inc DE
+
+   ld BC, #7FF ; Primer pixel de la siguiente linea (800-1)
+   add HL, BC
+   jp NC, PintaBloque2x4Mask_SiguienteLinea
+   ld BC, #C050
+   add HL, BC
+PintaBloque2x4Mask_SiguienteLinea
+   ex AF, AF'  ; Recuperamos contador de lineas
+   dec A
+   jp NZ, PintaBloque2x4Mask_Bucle
+   ret

@@ -24,6 +24,18 @@ InicioCodigo:
    call ColorBorde
 
 IniciaJuego:
+
+
+
+   ld HL, Nivel1
+   call InicializaNivel
+   call ActualizaMatrizTablero
+   call PintaBordillo
+   call PintaTablero
+   call PintaVehiculos
+
+   call PintaCursor
+
    ; Instalamos nuestra rutina de servicio de interrupciones
    ; justo después del VSync
    di 
@@ -34,15 +46,8 @@ IniciaJuego:
    ld (#39), HL      ; 0038 JP Int0
    ei    ; Restaura interrupciones
 
-
-   ld HL, Nivel1
-   call InicializaNivel
-   call PintaBordillo
-   call PintaTablero
-   call PintaVehiculos
-
-   ld HL, #C0A4
-   call Seleccion1x1
+   ; ld HL, #C0A4
+   ; call Seleccion1x1
 
    ; ld HL, #C0A4+35
    ; call Seleccion2V
@@ -72,6 +77,8 @@ INCLUDE "niveles.asm"
 INCLUDE "tablero.asm"
 INCLUDE "interrupciones.asm"
 INCLUDE "graficos.asm"
+INCLUDE "cursor.asm"
+INCLUDE "teclado.asm"
 INCLUDE "gCoches2H.asm"
 INCLUDE "gCoches2V.asm"
 INCLUDE "gCoches3H.asm"

@@ -109,172 +109,6 @@ PintaVehiculos_SiguienteCoche:
    jp PintaVehiculos_Bucle
 
 
-; Cuadrado de seleccion de 1 casilla
-; a partir de la posicion en HL
-Seleccion1x1:
-   ; UL
-   push HL
-   ld DE, Selec_0
-   call PintaBloque2x4
-   ; UR
-   pop HL
-   push HL
-   ld DE, 6       ; x + 6 bytes
-   add HL, DE
-   ld DE, Selec_1
-   call PintaBloque2x4
-   ; LL
-   pop HL
-   ld DE, #00F0   ; y + 24 lineas 
-   add HL, DE
-   jp NC, Seleccion1x1_Continua1
-   ld DE, #C050
-   add HL, DE
-Seleccion1x1_Continua1:
-   push HL
-   ld DE, Selec_2
-   call PintaBloque2x4
-   ; LR
-   pop HL
-   ld DE, 6       ; x + 6 bytes
-   add HL, DE
-   ld DE, Selec_3
-   call PintaBloque2x4
-   ret
-
-; Cuadrado de seleccion de 2 casillas
-; verticales a partir de la posicion en HL
-Seleccion2V:
-   ; UL
-   push HL
-   ld DE, Selec_0
-   call PintaBloque2x4
-   ; UR
-   pop HL
-   push HL
-   ld DE, 6       ; x + 6 bytes
-   add HL, DE
-   ld DE, Selec_1
-   call PintaBloque2x4
-   ; LL
-   pop HL
-   ld DE, #21E0  ; y + 52 lineas 
-   add HL, DE
-   jp NC, Seleccion2V_Continua1
-   ld DE, #C050
-   add HL, DE
-Seleccion2V_Continua1:
-   push HL
-   ld DE, Selec_2
-   call PintaBloque2x4
-   ; LR
-   pop HL
-   ld DE, 6       ; x + 6 bytes
-   add HL, DE
-   ld DE, Selec_3
-   call PintaBloque2x4
-   ret
-
-; Cuadrado de seleccion de 2 casillas
-; horizontales a partir de la posicion en HL
-Seleccion2H:
-   ; UL
-   push HL
-   ld DE, Selec_0
-   call PintaBloque2x4
-   ; UR
-   pop HL
-   push HL
-   ld DE, 13       ; x + 13 bytes
-   add HL, DE
-   ld DE, Selec_1
-   call PintaBloque2x4
-   ; LL
-   pop HL
-   ld DE,  #00F0   ; y + 24 lineas 
-   add HL, DE
-   jp NC, Seleccion2H_Continua1
-   ld DE, #C050
-   add HL, DE
-Seleccion2H_Continua1:
-   push HL
-   ld DE, Selec_2
-   call PintaBloque2x4
-   ; LR
-   pop HL
-   ld DE, 13       ; x + 13 bytes
-   add HL, DE
-   ld DE, Selec_3
-   call PintaBloque2x4
-   ret
-
-; Cuadrado de seleccion de 3 casillas
-; verticales a partir de la posicion en HL
-Seleccion3V:
-   ; UL
-   push HL
-   ld DE, Selec_0
-   call PintaBloque2x4
-   ; UR
-   pop HL
-   push HL
-   ld DE, 6       ; x + 6 bytes
-   add HL, DE
-   ld DE, Selec_1
-   call PintaBloque2x4
-   ; LL
-   pop HL
-   ld DE, #0320   ; y + 80 lineas 
-   add HL, DE
-   jp NC, Seleccion3V_Continua1
-   ld DE, #C050
-   add HL, DE
-Seleccion3V_Continua1:
-   push HL
-   ld DE, Selec_2
-   call PintaBloque2x4
-   ; LR
-   pop HL
-   ld DE, 6       ; x + 6 bytes
-   add HL, DE
-   ld DE, Selec_3
-   call PintaBloque2x4
-   ret
-
-; Cuadrado de seleccion de 3 casillas
-; horizontales a partir de la posicion en HL
-Seleccion3H:
-   ; UL
-   push HL
-   ld DE, Selec_0
-   call PintaBloque2x4
-   ; UR
-   pop HL
-   push HL
-   ld DE, 20       ; x + 20 bytes
-   add HL, DE
-   ld DE, Selec_1
-   call PintaBloque2x4
-   ; LL
-   pop HL
-   ld DE,  #00F0   ; y + 24 lineas 
-   add HL, DE
-   jp NC, Seleccion3H_Continua1
-   ld DE, #C050
-   add HL, DE
-Seleccion3H_Continua1:
-   push HL
-   ld DE, Selec_2
-   call PintaBloque2x4
-   ; LR
-   pop HL
-   ld DE, 20       ; x + 20 bytes
-   add HL, DE
-   ld DE, Selec_3
-   call PintaBloque2x4
-   ret
-
-
 ; Pinta las casillas del tablero en dos colores
 PintaTablero:
       ld B, 36       ; Numero de casillas del tablero
@@ -472,3 +306,94 @@ PintaBordillo_Derecho2:
       ld DE, Bordillo_1
       call PintaBloque2x4
       ret
+
+; Repinta la casilla REPINTA_CASILLA. Si estaba ocupada por un 
+; vehiculo, lo repinta completamente.
+RepintaCasilla:
+   ld A, (REPINTA_CASILLA)
+   ; Comprueba en TABLERO si la casilla esta vacia
+   ; ...
+RepintaCasilla_Vacia:
+   ld B, 0
+   ld C, A        ; REPINTA_CASILLA
+   ld HL, COLOR_CASILLAS
+   add HL, BC
+   add HL, BC
+   ld E, (HL)
+   inc HL
+   ld D, (HL)     ; Sprite del color 
+   ld HL, POS_CASILLAS
+   add HL, BC
+   add HL, BC
+   ld C, (HL)
+   inc HL
+   ld B, (HL)
+   ld H, B
+   ld L, C        ; Posicion de la casilla en memoria de video
+   ld A, 28       ; Alto del sprite de las casillas
+   call PintaBloque14   ; HL dest video, DE origen sprite, A alto
+   ret
+
+; Actualiza el estado de la matriz TABLERO a partir de los 
+; datos en NIVEL_ACTUAL: 0 si la casilla esta vacia o 
+; 1-16 indicando el coche que ocupa cada casilla
+ActualizaMatrizTablero:
+   ld IX, NIVEL_ACTUAL+2   ; Primer coche del nivel
+   ld HL, NIVEL_ACTUAL+1   ; Numero de coches del nivel
+   ld B, (HL)              ; B = Numero de coches del nivel
+   ld C, 0                 ; Indice sobre el numero de coches (1..16)
+ActualizaMatrizTablero_Bucle:
+   inc C             ; Siguiente coche
+   ld D, 0
+   ld E, (IX+0)      ; Posicion del coche
+   ld HL, TABLERO
+   add HL, DE        ; HL -> TABLERO[pos]
+   ld (HL), C       ; TABLERO[pos] = indice coche
+   ; Comprabamos la longitud del coche y su orientacion
+   ; para rellenar tambien las otras casillas de TABLERO
+   ld A, (IX+2)      ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, PintaVehiculos_2Casillas
+   ; Vehiculos de 3 casillas
+   ld A, (IX+1)      ; Orientacion del coche
+   cp 0
+   jp Z, ActualizaMatrizTablero_3Horizontal
+   ; Vehiculos de 3 casillas en vertical
+   ; Marcamos tambien las casillas TABLERO[pos+6] y TABLERO[pos+12]
+   ld DE, 6
+   add HL, DE
+   ld (HL), C
+   add HL, DE
+   ld (HL), C
+   jp PintaVehiculos_SiguienteVehiculo
+ActualizaMatrizTablero_3Horizontal:
+   ; Vehiculos de 3 casillas en horizontal
+   ; Marcamos tambien las casillas TABLERO[pos+1] y TABLERO[pos+2]
+   inc HL
+   ld (HL), C
+   inc HL
+   ld (HL), C
+   jp PintaVehiculos_SiguienteVehiculo
+PintaVehiculos_2Casillas:
+   ; Vehiculos de 2 casillas
+   ld A, (IX+1)      ; Orientacion del coche
+   cp 0
+   jp Z, PintaVehiculos_2Horizontal
+   ; Vehiculos de 2 casillas en vertical
+   ; Marcamos tambien la casilla TABLERO[pos+6]
+   ld DE, 6
+   add HL, DE
+   ld (HL), C
+   jp PintaVehiculos_SiguienteVehiculo
+PintaVehiculos_2Horizontal:
+   ; Vehiculos de 2 casillas en horizontal
+   ; Marcamos tambien la casilla TABLERO[pos+1]
+   inc HL
+   ld (HL), C
+PintaVehiculos_SiguienteVehiculo:
+   ld DE, 5          ; Incrementamos IX en 5 bytes
+   add IX, DE        ; para que apunte al siguiente coche de NIVEL_ACTUAL
+   ld A, C           ; Indice sobre el array de coches
+   cp B              ; Quedan coches?
+   jp NZ, ActualizaMatrizTablero_Bucle
+   ret

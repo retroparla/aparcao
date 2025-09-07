@@ -9,13 +9,22 @@ PALETA:
 MAPA_TECLADO DS 10   ; Estado de todas las teclas del teclado
 
 ; Tablero 6x6
-; 0 = casilla vacia, 1-15 = tipo de vehiculo
+; 0 = casilla vacia, 1-116 = indice del vehiculo en NIVEL_ACTUAL
 TABLERO DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
+
+; Numero de casilla ocupado por el cursor de seleccion
+POS_CURSOR DB 0
+
+; Casilla a repintar cuando se mueve el cursor
+REPINTA_CASILLA DB 0
+
+; Indica que hay un repintado de casillas pendiente
+REPINTA_FLAG DB 0
 
 ; Situacion del nivel actual. La misma estructura de la definicion
 ; de niveles pero ampliamos añadiendo el sprite correspondiente a
@@ -59,6 +68,9 @@ SPRITES_VERTICALES:
 ; Estado actual de las teclas pulsadas
 ; Bits: (MSB) N/A, ENTER, ESC, FIRE, RIGHT, LEFT, DOWN, UP (LSB)
 TECLAS_PULSADAS DB 0
+
+; 0 si no hay tecla pulsada, 1 si hay tecla pulsada
+TECLA_PULSADA DB 0
 
 RANDSEED DW #475F
 
