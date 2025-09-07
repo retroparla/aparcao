@@ -37,6 +37,7 @@ IniciaJuego:
 
    ld HL, Nivel1
    call InicializaNivel
+   call PintaBordillo
    call PintaTablero
    call PintaVehiculos
 
@@ -77,4 +78,5 @@ INCLUDE "gCoches3H.asm"
 INCLUDE "gCoches3V.asm"
 INCLUDE "gSeleccion.asm"
 INCLUDE "gCasillas.asm"
+INCLUDE "gBordillo.asm"
 INCLUDE "variables.asm"   

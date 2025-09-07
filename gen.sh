@@ -15,6 +15,8 @@ img2cpc -fwp $PALETA -of asm -m 0 -o src/gSeleccion -abn -nt -bn Selec -h 4 -w 2
 # Genera el codigo correspondiente a las casillas del tablero
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gCasillas -abn -nt -bn Casilla -h 28 -w 14 data/casillas.png
 
+# Genera el codigo correspondiente al borde del tablero
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gBordillo -abn -nt -bn Bordillo -h 4 -w 2 data/bordillo.png
 
 # # Genera el asm correspondiente a la fuente para letras y numeros
 # img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png

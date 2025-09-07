@@ -352,7 +352,7 @@ PintaBloque28Mask_SiguienteLinea
 ; ***********************************************************
 ; PintaBloque42Mask: imprime sprite de 42 pixels de ancho 
 ; usando la tabla de mascaras (usado para los coches horizontales
-; que ocupan 2 casillas)
+; que ocupan 3 casillas)
 ; HL: destino en memoria de video
 ; A: alto del bloque 
 ; DE: origen del sprite
@@ -649,6 +649,7 @@ LineaHorizontal:
 ; ***********************************************************
 ; PintaBloque2x4: pinta un sprite de 2 pixels (1 byte)
 ; de ancho y 4 de alto, usado en los marcadores de seleccion
+; y el bordillo alrededor del tablero.
 ; HL: destino en memoria de video
 ; DE: origen del sprite
 ; Modifica: DE, BC, HL, A

@@ -305,3 +305,170 @@ PintaTablero_Bucle:
       djnz PintaTablero_Bucle
       ret
 
+; Pinta el borde del tablero en rojo y blanco
+PintaBordillo:
+      ld HL, #E053
+      ld B, 11
+PintaBordillo_Superior:
+      push BC
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      pop BC
+      djnz PintaBordillo_Superior
+
+      ld HL, #C733
+      ld B, 11
+PintaBordillo_Inferior:
+      push BC
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      inc HL
+      pop BC
+      djnz PintaBordillo_Inferior
+
+      ld HL, #C0A3
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld B, 10
+PintaBordillo_Izquierdo:
+      push BC
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #E050
+      add HL, DE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #E050
+      add HL, DE
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      pop BC
+      djnz PintaBordillo_Izquierdo
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_0
+      call PintaBloque2x4
+
+      ld HL, #C0CE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld B, 3
+PintaBordillo_Derecho1:
+      push BC
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #E050
+      add HL, DE
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #E050
+      add HL, DE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      pop BC
+      djnz PintaBordillo_Derecho1
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_1
+      call PintaBloque2x4
+      
+      ld HL, #E3EE
+      ld B, 5
+PintaBordillo_Derecho2:
+      push BC
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #E050
+      add HL, DE
+      ld DE, Bordillo_1
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #2000
+      add HL, DE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #E050
+      add HL, DE
+      ld DE, Bordillo_0
+      push HL
+      call PintaBloque2x4
+      pop HL
+      ld DE, #2000
+      add HL, DE
+      pop BC
+      djnz PintaBordillo_Derecho2
+      ld DE, Bordillo_1
+      call PintaBloque2x4
+      ret
