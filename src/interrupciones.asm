@@ -12,8 +12,8 @@ Interrupcion0:
       ld BC, Interrupcion1
       ld (#39), BC
       
-      ;ld A, COLOR_BRIGHT_YELLOW
-      ;call ColorBorde
+      ld A, COLOR_BRIGHT_YELLOW
+      call ColorBorde
       
       ; El flag de repintado esta a 1 si ha habido
       ; un movimiento en el anterior frame
@@ -22,10 +22,8 @@ Interrupcion0:
       jr NZ, Interrupcion0_Fin
 
       ; Hay que repintar las casillas del cursor
-      ld A, (POS_CURSOR)
       call PintaCursor
-      ld A, (REPINTA_CASILLA)
-      call RepintaCasilla
+      ;call RepintaCasilla
 
 Interrupcion0_Fin:
 
@@ -50,8 +48,8 @@ Interrupcion1:
       ld BC, Interrupcion2
       ld (#39), BC
 
-      ;ld A, COLOR_BRIGHT_RED
-      ;call ColorBorde
+      ld A, COLOR_BRIGHT_RED
+      call ColorBorde
 
 
 Interrupcion1_Fin:      
@@ -77,8 +75,8 @@ Interrupcion2:
       ld BC, Interrupcion3
       ld (#39), BC
       
-      ;ld A, COLOR_BRIGHT_WHITE
-      ;call ColorBorde
+      ld A, COLOR_BRIGHT_WHITE
+      call ColorBorde
 
       ; Reseteamos el flag de repintado
       ld A, 0
@@ -108,8 +106,8 @@ Interrupcion3:
       ld BC, Interrupcion4
       ld (#39), BC
 
-      ;ld A, COLOR_BRIGHT_GREEN
-      ;call ColorBorde
+      ld A, COLOR_BRIGHT_GREEN
+      call ColorBorde
 
       ld HL, TECLAS_PULSADAS
       ld D, (HL)
@@ -192,8 +190,8 @@ Interrupcion4:
       ld BC, Interrupcion5
       ld (#39), BC
       
-      ;ld A, COLOR_BRIGHT_BLUE
-      ;call ColorBorde
+      ld A, COLOR_BRIGHT_BLUE
+      call ColorBorde
      
 
 Interrupcion4_Fin:
@@ -206,7 +204,7 @@ Interrupcion4_Fin:
       reti
 
 ; ***********************************************************
-; Interrupcion 5: pinta el gato
+; Interrupcion 5: 
 ; ***********************************************************
 
 Interrupcion5:
@@ -219,8 +217,16 @@ Interrupcion5:
       ld BC, Interrupcion0
       ld (#39), BC
 
-      ;ld A, COLOR_BRIGHT_MAGENTA
-      ;call ColorBorde
+      ld A, COLOR_BRIGHT_MAGENTA
+      call ColorBorde
+
+      ; El flag de repintado esta a 1 si ha habido
+      ; un movimiento en el anterior frame
+      ld A, (REPINTA_FLAG)
+      cp 1
+      jr NZ, Interrupcion5_Fin
+      ; Hay que repintar las casillas del cursor
+      call RepintaCasilla
 
 Interrupcion5_Fin:
 

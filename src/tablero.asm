@@ -1,6 +1,8 @@
+;***********************************************************
 ; Copia los datos del nivel indicado en HL
 ; a la estructura NIVEL_ACTUAL. Ademas busca el
 ; sprite de cada coche y lo incluye en esa estructura.
+;***********************************************************
 InicializaNivel:
    ld A, (HL)     ; Numero de nivel
    ld (NIVEL_ACTUAL), A    ; Copiado
@@ -48,7 +50,9 @@ InicializaNivel_BuscaSprite:
    jp InicializaNivel_Bucle
 
 
+;***********************************************************
 ; Repinta el nivel actual (solo los vehiculos, no el fondo)
+;***********************************************************
 PintaVehiculos:
    ld A, (NIVEL_ACTUAL+1)     ; A = contador del numero de coches
    ld IX, NIVEL_ACTUAL+2      ; IX = datos del primer coche
@@ -109,7 +113,9 @@ PintaVehiculos_SiguienteCoche:
    jp PintaVehiculos_Bucle
 
 
+;***********************************************************
 ; Pinta las casillas del tablero en dos colores
+;***********************************************************
 PintaTablero:
       ld B, 36       ; Numero de casillas del tablero
       ld HL, POS_CASILLAS  ; Posicion de video de las casillas
@@ -139,7 +145,9 @@ PintaTablero_Bucle:
       djnz PintaTablero_Bucle
       ret
 
+;***********************************************************
 ; Pinta el borde del tablero en rojo y blanco
+;***********************************************************
 PintaBordillo:
       ld HL, #E053
       ld B, 11
@@ -307,15 +315,15 @@ PintaBordillo_Derecho2:
       call PintaBloque2x4
       ret
 
+;***********************************************************
 ; Repinta la casilla REPINTA_CASILLA. Si estaba ocupada por un 
 ; vehiculo, lo repinta completamente.
-RepintaCasilla:
+;***********************************************************
+RepintaCasilla:   
+   ; Pintamos el fondo de la casilla con su color
    ld A, (REPINTA_CASILLA)
-   ; Comprueba en TABLERO si la casilla esta vacia
-   ; ...
-RepintaCasilla_Vacia:
    ld B, 0
-   ld C, A        ; REPINTA_CASILLA
+   ld C, A
    ld HL, COLOR_CASILLAS
    add HL, BC
    add HL, BC
@@ -332,11 +340,25 @@ RepintaCasilla_Vacia:
    ld L, C        ; Posicion de la casilla en memoria de video
    ld A, 28       ; Alto del sprite de las casillas
    call PintaBloque14   ; HL dest video, DE origen sprite, A alto
+   ; Comprueba en TABLERO si la casilla esta ocupada por un vehiculo.
+   ; En ese caso, lo repintamos entero.
+   ld A, (REPINTA_CASILLA)
+   ld HL, TABLERO
+   ld B, 0
+   ld C, A
+   add HL, BC
+   ld A, (HL)
+   cp 0           ; Casilla vacia? Acabamos.
+   ret Z
+   call PintaVehiculo   ; Casilla no vacia, pinta el coche A
    ret
 
+
+;***********************************************************
 ; Actualiza el estado de la matriz TABLERO a partir de los 
 ; datos en NIVEL_ACTUAL: 0 si la casilla esta vacia o 
 ; 1-16 indicando el coche que ocupa cada casilla
+;***********************************************************
 ActualizaMatrizTablero:
    ld IX, NIVEL_ACTUAL+2   ; Primer coche del nivel
    ld HL, NIVEL_ACTUAL+1   ; Numero de coches del nivel
@@ -353,7 +375,7 @@ ActualizaMatrizTablero_Bucle:
    ; para rellenar tambien las otras casillas de TABLERO
    ld A, (IX+2)      ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
    cp 13
-   jp C, PintaVehiculos_2Casillas
+   jp C, ActualizaMatrizTablero_2Casillas
    ; Vehiculos de 3 casillas
    ld A, (IX+1)      ; Orientacion del coche
    cp 0
@@ -365,7 +387,7 @@ ActualizaMatrizTablero_Bucle:
    ld (HL), C
    add HL, DE
    ld (HL), C
-   jp PintaVehiculos_SiguienteVehiculo
+   jp ActualizaMatrizTablero_SiguienteVehiculo
 ActualizaMatrizTablero_3Horizontal:
    ; Vehiculos de 3 casillas en horizontal
    ; Marcamos tambien las casillas TABLERO[pos+1] y TABLERO[pos+2]
@@ -373,27 +395,88 @@ ActualizaMatrizTablero_3Horizontal:
    ld (HL), C
    inc HL
    ld (HL), C
-   jp PintaVehiculos_SiguienteVehiculo
-PintaVehiculos_2Casillas:
+   jp ActualizaMatrizTablero_SiguienteVehiculo
+ActualizaMatrizTablero_2Casillas:
    ; Vehiculos de 2 casillas
    ld A, (IX+1)      ; Orientacion del coche
    cp 0
-   jp Z, PintaVehiculos_2Horizontal
+   jp Z, ActualizaMatrizTablero_2Horizontal
    ; Vehiculos de 2 casillas en vertical
    ; Marcamos tambien la casilla TABLERO[pos+6]
    ld DE, 6
    add HL, DE
    ld (HL), C
-   jp PintaVehiculos_SiguienteVehiculo
-PintaVehiculos_2Horizontal:
+   jp ActualizaMatrizTablero_SiguienteVehiculo
+ActualizaMatrizTablero_2Horizontal:
    ; Vehiculos de 2 casillas en horizontal
    ; Marcamos tambien la casilla TABLERO[pos+1]
    inc HL
    ld (HL), C
-PintaVehiculos_SiguienteVehiculo:
+ActualizaMatrizTablero_SiguienteVehiculo:
    ld DE, 5          ; Incrementamos IX en 5 bytes
    add IX, DE        ; para que apunte al siguiente coche de NIVEL_ACTUAL
    ld A, C           ; Indice sobre el array de coches
    cp B              ; Quedan coches?
    jp NZ, ActualizaMatrizTablero_Bucle
+   ret
+
+
+; ***********************************************************
+; Pinta el vehiculo numero A del NIVEL_ACTUAL
+; ***********************************************************
+PintaVehiculo:
+   ld IX, NIVEL_ACTUAL+2      ; IX = datos del coche 1
+   ; Avanzamos IX hasta los datos del coche A.
+   ; Ojo que A va de 1 a 16 (el 0 lo usamos para indicar
+   ; casillas vacias en el tablero)
+PintaVehiculo_AvanzaPuntero:
+   dec A          
+   ld BC, 5
+   jp Z, PintaVehiculo_Inicio
+   add IX, BC     ; IX = IX + (5*A)
+   jp PintaVehiculo_AvanzaPuntero
+PintaVehiculo_Inicio:
+   ; Para pintar cada coche necesitamos:
+   ; HL: memoria de video de la casilla donde pintarlo
+   ; DE: direccion de memoria del sprite del coche
+   ; Segun la orientacion y el tipo, llamar a PintaCoche[2|3][H|V]
+
+   ; Obtener la posicion en memoria de video de la casilla a pintar
+   ld HL, POS_CASILLAS  ; Lista de posiciones de memoria de video de las casillas
+   ld D, 0
+   ld E, (IX+0)   ; Casilla ocupada por el coche
+   add HL, DE
+   add HL, DE     ; Posicion de memoria de video de la casilla del coche
+   ld E, (HL)
+   inc HL
+   ld D, (HL)
+   ex DE, HL      ; HL = memoria de video de la casilla a pintar
+   ; Obtener la direccion del sprite del coche
+   ld E, (IX+3)
+   ld D, (IX+4)
+
+   ; Vertical u horizontal?
+   ld A, (IX+1)
+   cp 0           ; Si B = 0, horizontal
+   jr Z, PintaVehiculo_Horizontal
+   ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, PintaVehiculo_Vertical2Casillas
+   ld A, 84       ; Lineas del sprite
+   call PintaBloque14Mask
+   ret
+PintaVehiculo_Vertical2Casillas:
+   ld A, 56       ; Lineas del sprite
+   call PintaBloque14Mask
+   ret
+PintaVehiculo_Horizontal:
+   ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, PintaVehiculo_Horizontal2Casillas
+   ld A, 28
+   call PintaBloque42Mask
+   ret
+PintaVehiculo_Horizontal2Casillas:
+   ld A, 28
+   call PintaBloque28Mask
    ret
