@@ -316,10 +316,43 @@ PintaBordillo_Derecho2:
       ret
 
 ;***********************************************************
-; Repinta la casilla REPINTA_CASILLA. Si estaba ocupada por un 
-; vehiculo, lo repinta completamente.
+; Repinta la casilla REPINTA_CASILLA porque el cursor ha salido
+; de ella. Si estaba ocupada por un vehiculo, lo repinta completamente.
 ;***********************************************************
 RepintaCasilla:   
+   call VSync     ; Esperamos al inicio del refresco para evitar parpadeos
+   ; Comprueba en TABLERO si la casilla esta ocupada por un vehiculo.
+   ; En ese caso, lo repintamos entero usando la captura en DOBLE_BUFFER
+   ld A, (REPINTA_CASILLA)
+   ld HL, TABLERO
+   ld B, 0
+   ld C, A
+   add HL, BC
+   ld A, (HL)
+   cp 0           ; Casilla vacia? 
+   jp Z, RepintaCasilla_Vacia
+   ; El cursor estaba sobre un coche y ha salido de el. Restauramos el sprite
+   ; del coche usando la captura en DOBLE_BUFFER para borra las marcas de seleccion.
+   ld DE, DOBLE_BUFFER
+   ld IX, RESTAURA_VEHICULO
+   ld L, (IX+0)   ; Posicion en memoria de video
+   ld H, (IX+1)   
+   ld A, (IX+3)   ; Orientacion: 0 horizontal, 1 vertical
+   cp 1
+   jp Z, RepintaCasilla_VehiculoVertical
+   ld A, (IX+2)   ; Anchura de la captura (coches horizontales)
+   cp 28 
+   jp Z, RepintaCasilla_Horizontal2
+   call PintaBloque42   ; Vehiculo de 3 casillas
+   ret
+RepintaCasilla_Horizontal2:
+   call PintaBloque28   ; Vehiculo de 2 casillas
+   ret
+RepintaCasilla_VehiculoVertical:
+   ld A, (IX+2)   ; Altura o anchura de la captura
+   call PintaBloque14
+   ret
+RepintaCasilla_Vacia:
    ; Pintamos el fondo de la casilla con su color
    ld A, (REPINTA_CASILLA)
    ld B, 0
@@ -340,18 +373,9 @@ RepintaCasilla:
    ld L, C        ; Posicion de la casilla en memoria de video
    ld A, 28       ; Alto del sprite de las casillas
    call PintaBloque14   ; HL dest video, DE origen sprite, A alto
-   ; Comprueba en TABLERO si la casilla esta ocupada por un vehiculo.
-   ; En ese caso, lo repintamos entero.
-   ld A, (REPINTA_CASILLA)
-   ld HL, TABLERO
-   ld B, 0
-   ld C, A
-   add HL, BC
-   ld A, (HL)
-   cp 0           ; Casilla vacia? Acabamos.
-   ret Z
-   call PintaVehiculo   ; Casilla no vacia, pinta el coche A
    ret
+
+   
 
 
 ;***********************************************************

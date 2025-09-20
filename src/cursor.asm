@@ -34,8 +34,22 @@ Seleccion1x1_Continua1:
 ; Cuadrado de seleccion de 2 casillas
 ; verticales a partir de la posicion en HL
 Seleccion2V:
-   ; UL
+   ; Primero hacemos una copia de toda la zona
+   ; (casillas + vehiculo) para restaurarla 
+   ; cuando el cursor salga de aqui. Ademas
+   ; guardamos la direccion de memoria de video,
+   ; la altura del sprite y su orientacion.
+   ld IX, RESTAURA_VEHICULO
+   ld (IX+0), L   ; Direccion de memoria de video del area
+   ld (IX+1), H
+   ld (IX+2), 28*2  ; Altura del area
+   ld (IX+3), 1   ; Vertical
    push HL
+   ld A, 28*2     ; 2 casillas
+   call CopiaBloque14
+   pop HL
+   push HL
+   ; UL
    ld DE, Selec_0
    call PintaBloque2x4Mask
    ; UR
@@ -67,8 +81,21 @@ Seleccion2V_Continua1:
 ; Cuadrado de seleccion de 2 casillas
 ; horizontales a partir de la posicion en HL
 Seleccion2H:
-   ; UL
+   ; Primero hacemos una copia de toda la zona
+   ; (casillas + vehiculo) para restaurarla 
+   ; cuando el cursor salga de aqui. Ademas
+   ; guardamos la direccion de memoria de video,
+   ; la altura del sprite y su orientacion.
+   ld IX, RESTAURA_VEHICULO
+   ld (IX+0), L   ; Direccion de memoria de video del area
+   ld (IX+1), H
+   ld (IX+2), 28  ; Anchura del area (2 casillas)
+   ld (IX+3), 0   ; Horizontal
    push HL
+   call CopiaBloque28
+   pop HL
+   push HL
+   ; UL
    ld DE, Selec_0
    call PintaBloque2x4Mask
    ; UR
@@ -100,8 +127,22 @@ Seleccion2H_Continua1:
 ; Cuadrado de seleccion de 3 casillas
 ; verticales a partir de la posicion en HL
 Seleccion3V:
-   ; UL
+   ; Primero hacemos una copia de toda la zona
+   ; (casillas + vehiculo) para restaurarla 
+   ; cuando el cursor salga de aqui. Ademas
+   ; guardamos la direccion de memoria de video,
+   ; la altura del sprite y su orientacion.
+   ld IX, RESTAURA_VEHICULO
+   ld (IX+0), L   ; Direccion de memoria de video del area
+   ld (IX+1), H
+   ld (IX+2), 28*3  ; Altura del area
+   ld (IX+3), 1   ; Vertical
    push HL
+   ld A, 28*3    ; 3 casillas
+   call CopiaBloque14
+   pop HL
+   push HL
+   ; UL
    ld DE, Selec_0
    call PintaBloque2x4Mask
    ; UR
@@ -133,8 +174,21 @@ Seleccion3V_Continua1:
 ; Cuadrado de seleccion de 3 casillas
 ; horizontales a partir de la posicion en HL
 Seleccion3H:
-   ; UL
+   ; Primero hacemos una copia de toda la zona
+   ; (casillas + vehiculo) para restaurarla 
+   ; cuando el cursor salga de aqui. Ademas
+   ; guardamos la direccion de memoria de video,
+   ; la altura del sprite y su orientacion.
+   ld IX, RESTAURA_VEHICULO
+   ld (IX+0), L   ; Direccion de memoria de video del area
+   ld (IX+1), H
+   ld (IX+2), 42  ; Anchura del area (3 casillas)
+   ld (IX+3), 0   ; Horizontal
    push HL
+   call CopiaBloque42
+   pop HL
+   push HL
+   ; UL
    ld DE, Selec_0
    call PintaBloque2x4Mask
    ; UR

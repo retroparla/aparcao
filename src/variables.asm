@@ -26,7 +26,7 @@ TABLERO DB 0,0,0,0,0,0
 ; de pintado con mascara. Luego este buffer se copia
 ; en memoria de video con la rutina de pintado
 ; sin mascara para que no nos pille el retrazo.
-DOBLE_BUFFER DB 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
+DOBLE_BUFFER DS 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
 
 
 ; Numero de casilla ocupado por el cursor de seleccion
@@ -37,6 +37,12 @@ REPINTA_CASILLA DB 0
 
 ; Indica que hay un repintado de casillas pendiente
 REPINTA_FLAG DB 0
+
+; Datos necesarios para repintar un vehiculo cuando el cursor sale de el.
+; La captura esta guardada en DOBLE_BUFFER.
+RESTAURA_VEHICULO DW 0     ; Direccion de la memoria de video a restaurar
+                  DB 0     ; Numero de lineas del sprite
+                  DB 0     ; Orientacion: 0 horizontal, 1 vertical
 
 ; Situacion del nivel actual. La misma estructura de la definicion
 ; de niveles pero ampliamos añadiendo el sprite correspondiente a

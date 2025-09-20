@@ -96,13 +96,13 @@ Loop_GuardaTecla
    ld A, (REPINTA_FLAG)
    cp 1
    jr NZ, Loop_Fin
-   ; Hay que repintar las casillas del cursor
-   call PintaCursor
+   ; Primero restauramos la casilla donde estaba el cursor anteriormente
    call RepintaCasilla
+   ; Y luego se pinta en su nueva posicion
+   call PintaCursor
    ; Reseteamos el flag de repintado
    ld A, 0
    ld (REPINTA_FLAG), A
-
 
 
 

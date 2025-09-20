@@ -106,7 +106,88 @@ PintaBloque14:
 PintaBloque14_SiguienteLinea
          dec A
          jp NZ, PintaBloque14
-         ret            
+         ret          
+
+; ***********************************************************
+; PintaBloque28: pinta un sprite de 28 pixels de ancho
+; y 28 lineas de alto (usado para pintar coches de 2 casillas)
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque28:
+         ld A, 28
+PintaBloque28_Bucle:
+         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
+         ldi         ; Copiamos los 28 pixels (14 bytes) de ancho
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi         
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi         
+         ld BC, #7F2 ; Primer pixel de la siguiente linea (#800 - 14 bytes) 
+         ex DE, HL   ; Ahora, destino en memoria de video en HL
+         add HL, BC
+         jp NC, PintaBloque28_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+PintaBloque28_SiguienteLinea
+         dec A
+         jp NZ, PintaBloque28_Bucle
+         ret              
+
+
+; ***********************************************************
+; PintaBloque42: pinta un sprite de 42 pixels de ancho
+; y 28 lineas de alto (usado para pintar coches de 3 casillas)
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque42:
+         ld A, 28
+PintaBloque42_Bucle:
+         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
+         ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi         
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi   
+         ldi         
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi          
+         ld BC, #7EB ; Primer pixel de la siguiente linea (#800 - 21 bytes) 
+         ex DE, HL   ; Ahora, destino en memoria de video en HL
+         add HL, BC
+         jp NC, PintaBloque42_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+PintaBloque42_SiguienteLinea
+         dec A
+         jp NZ, PintaBloque42_Bucle
+         ret   
+
 
 ; ***********************************************************
 ; PintaBloque14Mask: imprime sprite de 14 pixels de ancho 
@@ -705,3 +786,104 @@ PintaBloque2x4Mask_SiguienteLinea
    dec A
    jp NZ, PintaBloque2x4Mask_Bucle
    ret
+
+
+; ***********************************************************
+; CopiaBloque14: copia en DOBLE_BUFFER la region 
+; de la pantalla apuntada por HL con un ancho de 14 pixels
+; (7 bytes) y un alto de A lineas
+; ***********************************************************
+CopiaBloque14:
+      ld DE, DOBLE_BUFFER
+CopiaBloque14_Bucle:      
+      ldi         ; Copiamos los 14 pixels (7 bytes) de ancho
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ld BC, #7F9 ; Primer pixel de la siguiente linea (#800 - 7 bytes) 
+      add HL, BC
+      jp NC, CopiaBloque14_SiguienteLinea
+      ld BC, #C050
+      add HL, BC
+CopiaBloque14_SiguienteLinea
+      dec A
+      jp NZ, CopiaBloque14_Bucle
+      ret     
+
+
+; ***********************************************************
+; CopiaBloque28: copia en DOBLE_BUFFER la region 
+; de la pantalla apuntada por HL con un ancho de 28 pixels
+; (14 bytes) y un alto de 28 lineas
+; ***********************************************************
+CopiaBloque28:
+      ld A, 28
+      ld DE, DOBLE_BUFFER
+CopiaBloque28_Bucle:      
+      ldi         ; Copiamos los 28 pixels (14 bytes) de ancho
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi      
+      ld BC, #7F2 ; Primer pixel de la siguiente linea (#800 - 14 bytes) 
+      add HL, BC
+      jp NC, CopiaBloque28_SiguienteLinea
+      ld BC, #C050
+      add HL, BC
+CopiaBloque28_SiguienteLinea
+      dec A
+      jp NZ, CopiaBloque28_Bucle
+      ret     
+
+
+; ***********************************************************
+; CopiaBloque42: copia en DOBLE_BUFFER la region 
+; de la pantalla apuntada por HL con un ancho de 42 pixels
+; (21 bytes) y un alto de 28 lineas
+; ***********************************************************
+CopiaBloque42:
+      ld A, 28
+      ld DE, DOBLE_BUFFER
+CopiaBloque42_Bucle:      
+      ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi
+      ldi            
+      ld BC, #7EB ; Primer pixel de la siguiente linea (#800 - 21 bytes) 
+      add HL, BC
+      jp NC, CopiaBloque42_SiguienteLinea
+      ld BC, #C050
+      add HL, BC
+CopiaBloque42_SiguienteLinea
+      dec A
+      jp NZ, CopiaBloque42_Bucle
+      ret     
