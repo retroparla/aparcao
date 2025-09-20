@@ -9,13 +9,25 @@ PALETA:
 MAPA_TECLADO DS 10   ; Estado de todas las teclas del teclado
 
 ; Tablero 6x6
-; 0 = casilla vacia, 1-116 = indice del vehiculo en NIVEL_ACTUAL
+; 0 = casilla vacia, 1-16 = indice del vehiculo en NIVEL_ACTUAL
 TABLERO DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
+
+
+; Doble buffer para pintar los vehiculos moviendose.
+; Es un espacio de 4x1 o 1x4 casillas que sirve tanto
+; para los coches como para los camiones. Aqui se pintan
+; tres o cuatro casillas del tablero y por encima 
+; el vehiculo que se esta moviendo usando la rutina 
+; de pintado con mascara. Luego este buffer se copia
+; en memoria de video con la rutina de pintado
+; sin mascara para que no nos pille el retrazo.
+DOBLE_BUFFER DB 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
+
 
 ; Numero de casilla ocupado por el cursor de seleccion
 POS_CURSOR DB 0

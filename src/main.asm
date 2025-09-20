@@ -6,8 +6,6 @@ InicioCodigo:
    di ; Deshabilita interrupciones y el firmware del CPC
 
    ld SP, #7F00       ; Pila 
-   ld BC, #C9FB      ; 0038 EI + RET
-   ld (#38), BC
 
    ; Inicializacion paleta, borde, modo de video
    ld HL, PALETA
@@ -36,41 +34,79 @@ IniciaJuego:
 
    call PintaCursor
 
-   ; Instalamos nuestra rutina de servicio de interrupciones
-   ; justo después del VSync
-   di 
-   call VSync
-   ld A, #C3         ; JP
-   ld (#38), A       ; 0038 JP
-   ld HL, Interrupcion0      
-   ld (#39), HL      ; 0038 JP Int0
-   ei    ; Restaura interrupciones
-
-   ; ld HL, #C0A4
-   ; call Seleccion1x1
-
-   ; ld HL, #C0A4+35
-   ; call Seleccion2V
-
-   ; ld HL, #E3C4+35
-   ; call Seleccion3V
-
-
-   ; ld HL, #C2D4
-   ; call Seleccion2H
-
-   ; ld HL, #E194+7
-   ; call Seleccion1x1
-
-   ; ld HL, #E3C4
-   ; call Seleccion3H
-
-   ; ld HL, #C0A4+14
-   ; call Seleccion3V
-
+; Para este juego no hace falta tener el bucle principal dividido entre interrupciones.
+; Metemos todo el bucle del juego en el main.
 Loop: 
 
+   ; Lee el teclado completo
+   call LeerTeclado
 
+   ; Comprueba las teclas pulsadas
+   ld HL, TECLAS_PULSADAS
+   ld D, (HL)
+
+   ; Si sigue pulsada la misma tecla, ignorarla
+   ; para evitar repeticiones
+   ld A, (TECLA_PULSADA)
+   cp 0
+   jr Z, Loop_CompruebaTeclas ; No habia tecla pulsada antes
+   cp D
+   jr Z, Loop_GuardaTecla ; Sigue pulsada la misma tecla, la ignoramos      
+
+Loop_CompruebaTeclas:
+   ; Derecha?
+   bit KEY_RIGHT, D
+   jr Z, Loop_CompruebaIzquierda
+   call MueveCursorDerecha
+   jr Loop_GuardaTecla
+
+Loop_CompruebaIzquierda:
+   ; Izquierda?
+   bit KEY_LEFT, D
+   jr Z, Loop_CompruebaArriba
+   call MueveCursorIzquierda
+   jr Loop_GuardaTecla
+
+Loop_CompruebaArriba:
+   ; Arriba?
+   bit KEY_UP, D
+   jr Z, Loop_CompruebaAbajo
+   call MueveCursorArriba
+   jr Loop_GuardaTecla
+
+Loop_CompruebaAbajo:
+   ; Abajo?
+   bit KEY_DOWN, D
+   jr Z, Loop_CompruebaEscape
+   call MueveCursorAbajo
+   jr Loop_GuardaTecla
+
+Loop_CompruebaEscape:
+   ; ESC?
+   bit KEY_ESCAPE, D
+   jr Z, Loop_GuardaTecla
+ 
+
+Loop_GuardaTecla
+   ; Guardar la tecla pulsada antes de salir
+   ld A, D
+   ld (TECLA_PULSADA), A
+
+   ; El flag de repintado esta a 1 si ha habido un movimiento
+   ld A, (REPINTA_FLAG)
+   cp 1
+   jr NZ, Loop_Fin
+   ; Hay que repintar las casillas del cursor
+   call PintaCursor
+   call RepintaCasilla
+   ; Reseteamos el flag de repintado
+   ld A, 0
+   ld (REPINTA_FLAG), A
+
+
+
+
+Loop_Fin:
    jp Loop
 
 INCLUDE "niveles.asm"

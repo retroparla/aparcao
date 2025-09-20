@@ -168,6 +168,16 @@ Seleccion3H_Continua1:
 ; Si en esa posicion hay un vehiculo, el cursor
 ; se pinta alrededor del mismo.
 PintaCursor:
+   ; Comprobamos si el cursor entra en una casilla
+   ; ocupada por un vehiculo.
+   ld A, (POS_CURSOR)
+   ld HL, TABLERO
+   ld D, 0
+   ld E, A
+   add HL, DE
+   ld A, (HL)     ; Contenido de la casilla POS_CURSOR
+   cp 0           ; Casilla vacia?
+   jp NZ, PintaCursor_Vehiculo
    ; Calcula la posicion de memoria de video
    ; de la casilla POS_CURSOR
    ld A, (POS_CURSOR)
@@ -181,9 +191,11 @@ PintaCursor:
    ld D, (HL)
    ex DE, HL      ; HL = memoria de video de la casilla a pintar
    call Seleccion1x1
+   ret
+PintaCursor_Vehiculo:
    ; Si el cursor esta en una casilla ocupada por un vehiculo
-   ; se pinta con el tamaño correspondiente...
-   ; ...
+   ; se pinta con el tamaño correspondiente.
+   call SeleccionaVehiculo
    ret
 
 
@@ -289,5 +301,54 @@ MueveCursorAbajo:
    ; y el hueco en la siguiente interrupcion.
    ld A, 1
    ld (REPINTA_FLAG), A
+   ret
+   
+
+; ***********************************************************
+; Selecciona el coche A pintando las esquinas de seleccion
+; alrededor del sprite completo
+; ***********************************************************
+SeleccionaVehiculo:
+   ld IX, NIVEL_ACTUAL+2      ; IX = datos del coche 1
+   ; Avanzamos IX hasta los datos del coche A.
+   ; Ojo que A va de 1 a 16 (el 0 lo usamos para indicar
+   ; casillas vacias en el tablero)
+SeleccionaVehiculo_AvanzaPuntero:
+   dec A          
+   ld BC, 5
+   jp Z, SeleccionaVehiculo_Inicio
+   add IX, BC     ; IX = IX + (5*A)
+   jp SeleccionaVehiculo_AvanzaPuntero
+SeleccionaVehiculo_Inicio:
+   ; Obtener la posicion en memoria de video de la primera casilla del vehiculo
+   ld HL, POS_CASILLAS  ; Lista de posiciones de memoria de video de las casillas
+   ld D, 0
+   ld E, (IX+0)   ; Casilla ocupada por el coche
+   add HL, DE
+   add HL, DE     ; Posicion de memoria de video de la casilla del coche
+   ld E, (HL)
+   inc HL
+   ld D, (HL)
+   ex DE, HL      ; HL = memoria de video de la casilla a pintar
+   ; Vertical u horizontal?
+   ld A, (IX+1)
+   cp 0           ; Si B = 0, horizontal
+   jr Z, SeleccionaVehiculo_Horizontal
+   ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, SeleccionaVehiculo_Vertical2Casillas
+   call Seleccion3V  ; Vehiculo vertical de 3 casillas
+   ret
+SeleccionaVehiculo_Vertical2Casillas:
+   call Seleccion2V
+   ret
+SeleccionaVehiculo_Horizontal:
+   ld A, (IX+2)   ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   cp 13
+   jp C, SeleccionaVehiculo_Horizontal2Casillas
+   call Seleccion3H
+   ret
+SeleccionaVehiculo_Horizontal2Casillas:
+   call Seleccion2H
    ret
    
