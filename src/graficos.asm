@@ -82,7 +82,8 @@ VSync_Bucle:
 
 ; ***********************************************************
 ; PintaBloque14: pinta un sprite de 14 pixels de ancho
-; y A lineas de alto (usado para pintar las casillas)
+; y A lineas de alto (usado para pintar las casillas y los
+; vehiculos verticales)
 ; A: numero de lineas del sprite
 ; HL: destino en memoria de video
 ; DE: origen del sprite
@@ -110,7 +111,8 @@ PintaBloque14_SiguienteLinea
 
 ; ***********************************************************
 ; PintaBloque28: pinta un sprite de 28 pixels de ancho
-; y 28 lineas de alto (usado para pintar coches de 2 casillas)
+; y 28 lineas de alto (usado para pintar coches horizontales
+; de 2 casillas)
 ; HL: destino en memoria de video
 ; DE: origen del sprite
 ; Modifica: DE, BC, HL, A
@@ -147,7 +149,8 @@ PintaBloque28_SiguienteLinea
 
 ; ***********************************************************
 ; PintaBloque42: pinta un sprite de 42 pixels de ancho
-; y 28 lineas de alto (usado para pintar coches de 3 casillas)
+; y 28 lineas de alto (usado para pintar coches horizontales
+; de 3 casillas)
 ; HL: destino en memoria de video
 ; DE: origen del sprite
 ; Modifica: DE, BC, HL, A
@@ -789,13 +792,11 @@ PintaBloque2x4Mask_SiguienteLinea
 
 
 ; ***********************************************************
-; CopiaBloque14: copia en DOBLE_BUFFER la region 
+; CopiaBloque14Pantalla: copia en DE la region 
 ; de la pantalla apuntada por HL con un ancho de 14 pixels
 ; (7 bytes) y un alto de A lineas
 ; ***********************************************************
-CopiaBloque14:
-      ld DE, DOBLE_BUFFER
-CopiaBloque14_Bucle:      
+CopiaBloque14Pantalla:
       ldi         ; Copiamos los 14 pixels (7 bytes) de ancho
       ldi
       ldi
@@ -805,24 +806,23 @@ CopiaBloque14_Bucle:
       ldi
       ld BC, #7F9 ; Primer pixel de la siguiente linea (#800 - 7 bytes) 
       add HL, BC
-      jp NC, CopiaBloque14_SiguienteLinea
+      jp NC, CopiaBloque14Pantalla_SiguienteLinea
       ld BC, #C050
       add HL, BC
-CopiaBloque14_SiguienteLinea
+CopiaBloque14Pantalla_SiguienteLinea
       dec A
-      jp NZ, CopiaBloque14_Bucle
+      jp NZ, CopiaBloque14Pantalla
       ret     
 
 
 ; ***********************************************************
-; CopiaBloque28: copia en DOBLE_BUFFER la region 
+; CopiaBloque28Pantalla: copia en DE la region 
 ; de la pantalla apuntada por HL con un ancho de 28 pixels
 ; (14 bytes) y un alto de 28 lineas
 ; ***********************************************************
-CopiaBloque28:
+CopiaBloque28Pantalla:
       ld A, 28
-      ld DE, DOBLE_BUFFER
-CopiaBloque28_Bucle:      
+CopiaBloque28Pantalla_Bucle:      
       ldi         ; Copiamos los 28 pixels (14 bytes) de ancho
       ldi
       ldi
@@ -839,24 +839,23 @@ CopiaBloque28_Bucle:
       ldi      
       ld BC, #7F2 ; Primer pixel de la siguiente linea (#800 - 14 bytes) 
       add HL, BC
-      jp NC, CopiaBloque28_SiguienteLinea
+      jp NC, CopiaBloque28Pantalla_SiguienteLinea
       ld BC, #C050
       add HL, BC
-CopiaBloque28_SiguienteLinea
+CopiaBloque28Pantalla_SiguienteLinea
       dec A
-      jp NZ, CopiaBloque28_Bucle
+      jp NZ, CopiaBloque28Pantalla_Bucle
       ret     
 
 
 ; ***********************************************************
-; CopiaBloque42: copia en DOBLE_BUFFER la region 
+; CopiaBloque42Pantalla: copia en DE la region 
 ; de la pantalla apuntada por HL con un ancho de 42 pixels
 ; (21 bytes) y un alto de 28 lineas
 ; ***********************************************************
-CopiaBloque42:
+CopiaBloque42Pantalla:
       ld A, 28
-      ld DE, DOBLE_BUFFER
-CopiaBloque42_Bucle:      
+CopiaBloque42Pantalla_Bucle:      
       ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
       ldi
       ldi
@@ -880,10 +879,34 @@ CopiaBloque42_Bucle:
       ldi            
       ld BC, #7EB ; Primer pixel de la siguiente linea (#800 - 21 bytes) 
       add HL, BC
-      jp NC, CopiaBloque42_SiguienteLinea
+      jp NC, CopiaBloque42Pantalla_SiguienteLinea
       ld BC, #C050
       add HL, BC
-CopiaBloque42_SiguienteLinea
+CopiaBloque42Pantalla_SiguienteLinea
       dec A
-      jp NZ, CopiaBloque42_Bucle
+      jp NZ, CopiaBloque42Pantalla_Bucle
       ret     
+
+
+
+; ***********************************************************
+; Copia2Casillas: copia a DOBLE_BUFFER el sprite apuntado
+; por HL, que ocupa dos casillas verticales (7x56 bytes)
+; u horizontales (14x28 bytes), total 392 bytes.
+; ***********************************************************
+Copia2Casillas:
+      ld DE, DOBLE_BUFFER
+      ld BC, 392
+      ldir
+      ret
+
+; ***********************************************************
+; Copia3Casillas: copia a DOBLE_BUFFER el sprite apuntado
+; por HL, que ocupa tres casillas verticales (7x84 bytes)
+; u horizontales (21x28 bytes), total 588 bytes.
+; ***********************************************************
+Copia3Casillas:
+      ld DE, DOBLE_BUFFER
+      ld BC, 588
+      ldir
+      ret

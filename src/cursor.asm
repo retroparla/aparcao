@@ -46,7 +46,8 @@ Seleccion2V:
    ld (IX+3), 1   ; Vertical
    push HL
    ld A, 28*2     ; 2 casillas
-   call CopiaBloque14
+   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   call CopiaBloque14Pantalla
    pop HL
    push HL
    ; UL
@@ -92,7 +93,8 @@ Seleccion2H:
    ld (IX+2), 28  ; Anchura del area (2 casillas)
    ld (IX+3), 0   ; Horizontal
    push HL
-   call CopiaBloque28
+   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   call CopiaBloque28Pantalla
    pop HL
    push HL
    ; UL
@@ -139,7 +141,8 @@ Seleccion3V:
    ld (IX+3), 1   ; Vertical
    push HL
    ld A, 28*3    ; 3 casillas
-   call CopiaBloque14
+   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   call CopiaBloque14Pantalla
    pop HL
    push HL
    ; UL
@@ -185,7 +188,8 @@ Seleccion3H:
    ld (IX+2), 42  ; Anchura del area (3 casillas)
    ld (IX+3), 0   ; Horizontal
    push HL
-   call CopiaBloque42
+   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   call CopiaBloque42Pantalla
    pop HL
    push HL
    ; UL
@@ -232,6 +236,8 @@ PintaCursor:
    ld A, (HL)     ; Contenido de la casilla POS_CURSOR
    cp 0           ; Casilla vacia?
    jp NZ, PintaCursor_Vehiculo
+   ld A, 0        ; No hay vehiculo seleccionado
+   ld (VEHICULO_SELECCIONADO), A
    ; Calcula la posicion de memoria de video
    ; de la casilla POS_CURSOR
    ld A, (POS_CURSOR)
@@ -363,6 +369,7 @@ MueveCursorAbajo:
 ; alrededor del sprite completo
 ; ***********************************************************
 SeleccionaVehiculo:
+   ld (VEHICULO_SELECCIONADO), A ; Guarda el coche seleccionado 
    ld IX, NIVEL_ACTUAL+2      ; IX = datos del coche 1
    ; Avanzamos IX hasta los datos del coche A.
    ; Ojo que A va de 1 a 16 (el 0 lo usamos para indicar
@@ -374,6 +381,13 @@ SeleccionaVehiculo_AvanzaPuntero:
    add IX, BC     ; IX = IX + (5*A)
    jp SeleccionaVehiculo_AvanzaPuntero
 SeleccionaVehiculo_Inicio:
+   ; Guardamos el puntero a los datos del vehiculo seleccionado
+   ld HL, VEHICULO_SELECCIONADO_PTR 
+   ld A, IXL
+   ld (HL), A
+   inc HL
+   ld A, IXH
+   ld (HL), A
    ; Obtener la posicion en memoria de video de la primera casilla del vehiculo
    ld HL, POS_CASILLAS  ; Lista de posiciones de memoria de video de las casillas
    ld D, 0
@@ -406,3 +420,65 @@ SeleccionaVehiculo_Horizontal2Casillas:
    call Seleccion2H
    ret
    
+
+; ***********************************************************
+; Selecciona el vehiculo bajo el cursor (si existe) para
+; poder moverlo.
+; ***********************************************************
+ActivaVehiculo:
+   ; El jugador ha pulsado ENTER/FIRE para mover un vehiculo.
+   ; Primero comprobamos si efectivamente hay un vehiculo
+   ; bajo el cursor (VEHICULO_SELECCIONADO ya fue actualizado
+   ; en el anterior movimiento del cursor)
+   ld A, (VEHICULO_SELECCIONADO)
+   cp 0
+   ret Z    ; No hay vehiculo seleccionado, acabamos.
+   ; Guardamos los punteros de los dos frames de la 
+   ; animacion de este vehiculo para poder ir 
+   ; pintandolos alternativamente mientras el 
+   ; vehiculo este activo.
+   ; En la rutina SeleccionaVehiculo ya se ha guardado
+   ; un puntero a los datos del vehiculo en VEHICULO_SELECCIONADO_PTR.
+   ; Necesitamos saber si el vehiculo esta en vertical u horizontal.
+   ld A, (VEHICULO_SELECCIONADO_PTR)
+   ld IXL, A
+   ld A, (VEHICULO_SELECCIONADO_PTR+1)
+   ld IXH, A
+   ld C, (IX+2)   ; Tipo de coche
+   ld A, (IX+1)   ; Orientacion
+   cp 0
+   jp Z, ActivaVehiculo_Horizontal
+   ld HL, SPRITES_VERTICALES_2   ; Lista de los segundos sprites verticales
+   push HL  ; Los guardamos para usarlos despues
+   ld HL, SPRITES_VERTICALES     ; Lista de los primeros sprites verticales
+   jp ActivaVehiculo_GuardaFrames
+ActivaVehiculo_Horizontal:
+   ld HL, SPRITES_HORIZONTALES_2   ; Lista de los segundos sprites horizontales
+   push HL  ; Los guardamos para usarlos despues
+   ld HL, SPRITES_HORIZONTALES     ; Lista de los primeros sprites horizontales
+ActivaVehiculo_GuardaFrames:
+   ld B, 0        ; En C ya esta el tipo del vehiculo
+   add HL, BC     ; Avanzamos HL hasta el sprite del vehiculo C
+   add HL, BC     ; x2 porque son words
+   ld DE, FRAME_ANIM_1  ; Aqui guardamos el puntero al primer frame de la animacion
+   ld A, (HL)
+   ld (DE), A
+   inc DE
+   inc HL
+   ld A, (HL)
+   ld (DE), A
+   pop HL         ; El puntero a la lista de segundos frames lo habiamos guardado antes
+   add HL, BC     ; Avanzamos HL hasta el sprite del vehiculo C
+   add HL, BC     ; x2 porque son words
+   ld DE, FRAME_ANIM_2  ; Aqui guardamos el puntero al segundo frame de la animacion
+   ld A, (HL)     ; Repetimos el proceso para sacar el puntero al segundo frame
+   ld (DE), A
+   inc DE
+   inc HL
+   ld A, (HL)
+   ld (DE), A
+   ; Activamos el flag de animacion para que empiece el ciclo de 
+   ; pintado de frames en las siguientes iteraciones del bucle principal
+   ld A, 1
+   ld (VEHICULO_ACTIVO), A
+   ret

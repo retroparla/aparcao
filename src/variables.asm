@@ -28,6 +28,12 @@ TABLERO DB 0,0,0,0,0,0
 ; sin mascara para que no nos pille el retrazo.
 DOBLE_BUFFER DS 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
 
+; Copia aqui el vehiculo seleccionado antes de pintar 
+; las esquinas del cursor. Asi podemos restaurarlo
+; cuando el cursor sale de ahi (siempre que no se haya
+; movido el vehiculo). Hay espacio para vehiculos de
+; dos o tres casillas en vertical u horizontal.
+COPIA_VEHICULO DS 588   ; 7x84 bytes o 21x28 bytes
 
 ; Numero de casilla ocupado por el cursor de seleccion
 POS_CURSOR DB 0
@@ -38,8 +44,24 @@ REPINTA_CASILLA DB 0
 ; Indica que hay un repintado de casillas pendiente
 REPINTA_FLAG DB 0
 
+; Vehiculo actualmente seleccionado (0 si ninguno)
+VEHICULO_SELECCIONADO DB 0
+
+; Puntero a los datos del vehiculo seleccionado (en NIVEL_ACTUAL)
+VEHICULO_SELECCIONADO_PTR DW 0
+
+; Punteros a los dos frames de la animacion del vehiculo activo
+FRAME_ANIM_1 DW 0
+FRAME_ANIM_2 DW 0
+
+; Indice si hemos activado un vehiculo para moverlo. Usamos este
+; flag para animar el coche mientras esperamos a que el jugador
+; decida en que direccion se mueve. Se desactiva cuando se vuelve
+; a pulsar FIRE/ENTER para salir del modo de activacion.
+VEHICULO_ACTIVO DB 0
+
 ; Datos necesarios para repintar un vehiculo cuando el cursor sale de el.
-; La captura esta guardada en DOBLE_BUFFER.
+; La captura esta guardada en COPIA_VEHICULO.
 RESTAURA_VEHICULO DW 0     ; Direccion de la memoria de video a restaurar
                   DB 0     ; Numero de lineas del sprite
                   DB 0     ; Orientacion: 0 horizontal, 1 vertical
@@ -78,10 +100,20 @@ SPRITES_HORIZONTALES:
    DW Coche2H_07, Coche2H_08, Coche2H_09, Coche2H_10, Coche2H_11, Coche2H_12
    DW Coche3H_0, Coche3H_1, Coche3H_2, Coche3H_3
 
+SPRITES_HORIZONTALES_2:    ; Segundo frame de la animacion
+   DW Coche2Hbis_00, Coche2Hbis_01, Coche2Hbis_02, Coche2Hbis_03, Coche2Hbis_04, Coche2Hbis_05, Coche2Hbis_06 
+   DW Coche2Hbis_07, Coche2Hbis_08, Coche2Hbis_09, Coche2Hbis_10, Coche2Hbis_11, Coche2Hbis_12
+   DW Coche3Hbis_0, Coche3Hbis_1, Coche3Hbis_2, Coche3Hbis_3
+
 SPRITES_VERTICALES:
    DW Coche2V_00, Coche2V_01, Coche2V_02, Coche2V_03, Coche2V_04, Coche2V_05, Coche2V_06 
    DW Coche2V_07, Coche2V_08, Coche2V_09, Coche2V_10, Coche2V_11, Coche2V_12
    DW Coche3V_0, Coche3V_1, Coche3V_2, Coche3V_3
+
+SPRITES_VERTICALES_2:      ; Segundo frame de la animacion
+   DW Coche2Vbis_00, Coche2Vbis_01, Coche2Vbis_02, Coche2Vbis_03, Coche2Vbis_04, Coche2Vbis_05, Coche2Vbis_06 
+   DW Coche2Vbis_07, Coche2Vbis_08, Coche2Vbis_09, Coche2Vbis_10, Coche2Vbis_11, Coche2Vbis_12
+   DW Coche3Vbis_0, Coche3Vbis_1, Coche3Vbis_2, Coche3Vbis_3
 
 ; Estado actual de las teclas pulsadas
 ; Bits: (MSB) N/A, ENTER, ESC, FIRE, RIGHT, LEFT, DOWN, UP (LSB)

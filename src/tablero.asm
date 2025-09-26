@@ -322,7 +322,7 @@ PintaBordillo_Derecho2:
 RepintaCasilla:   
    call VSync     ; Esperamos al inicio del refresco para evitar parpadeos
    ; Comprueba en TABLERO si la casilla esta ocupada por un vehiculo.
-   ; En ese caso, lo repintamos entero usando la captura en DOBLE_BUFFER
+   ; En ese caso, lo repintamos entero usando la captura en COPIA_VEHICULO
    ld A, (REPINTA_CASILLA)
    ld HL, TABLERO
    ld B, 0
@@ -332,8 +332,8 @@ RepintaCasilla:
    cp 0           ; Casilla vacia? 
    jp Z, RepintaCasilla_Vacia
    ; El cursor estaba sobre un coche y ha salido de el. Restauramos el sprite
-   ; del coche usando la captura en DOBLE_BUFFER para borra las marcas de seleccion.
-   ld DE, DOBLE_BUFFER
+   ; del coche usando la captura en COPIA_VEHICULO para borra las marcas de seleccion.
+   ld DE, COPIA_VEHICULO
    ld IX, RESTAURA_VEHICULO
    ld L, (IX+0)   ; Posicion en memoria de video
    ld H, (IX+1)   

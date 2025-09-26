@@ -9,6 +9,13 @@ img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches3H -abn -nt -bn Coche3H -h 28 -w
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches2V -abn -nt -bn Coche2V -h 56 -w 14 data/coches2V.png
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches3V -abn -nt -bn Coche3V -h 84 -w 14 data/coches3V.png
 
+# Sprites del segundo frame de animacion de los vehiculos
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches2Hbis -abn -nt -bn Coche2Hbis -h 28 -w 28 data/coches2Hbis.png
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches3Hbis -abn -nt -bn Coche3Hbis -h 28 -w 42 data/coches3Hbis.png
+
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches2Vbis -abn -nt -bn Coche2Vbis -h 56 -w 14 data/coches2Vbis.png
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches3Vbis -abn -nt -bn Coche3Vbis -h 84 -w 14 data/coches3Vbis.png
+
 # Genera el codigo correspondiente a los indicadores de seleccion
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gSeleccion -abn -nt -bn Selec -h 4 -w 2 data/seleccion.png
 

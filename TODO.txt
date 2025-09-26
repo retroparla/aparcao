@@ -27,8 +27,14 @@ DB 12    ; Casilla (0,2)
 DB 2     ; Segundo coche...
 ...
 
+-Animaciones
 
+No podemos pintar directamente en pantalla sprites con mascara porque se tarda mas de una interrupcion.
+->Pintamos cada frame en DOBLE_BUFFER y luego lo volcamos en pantalla:
 
+   1. Copiamos en DOBLE_BUFFER las casillas del fondo sin mascara (CopiaBloque)
+   2. Copiamos en DOBLE_BUFFER el sprite del coche con mascara (CopiaBloqueMask)
+   3. Volcamos DOBLE_BUFFER a la pantalla sin mascara (PintaBloque14 o PintaBloque28)
 
 
 

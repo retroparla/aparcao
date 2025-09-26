@@ -77,8 +77,15 @@ Loop_CompruebaArriba:
 Loop_CompruebaAbajo:
    ; Abajo?
    bit KEY_DOWN, D
-   jr Z, Loop_CompruebaEscape
+   jr Z, Loop_CompruebaEnter
    call MueveCursorAbajo
+   jr Loop_GuardaTecla
+
+Loop_CompruebaEnter:
+   ; Enter?
+   bit KEY_FIRE, D
+   jr Z, Loop_CompruebaEscape
+   call ActivaVehiculo
    jr Loop_GuardaTecla
 
 Loop_CompruebaEscape:
@@ -107,18 +114,23 @@ Loop_GuardaTecla
 
 
 Loop_Fin:
+
    jp Loop
 
 INCLUDE "niveles.asm"
 INCLUDE "tablero.asm"
-INCLUDE "interrupciones.asm"
 INCLUDE "graficos.asm"
+INCLUDE "animaciones.asm"
 INCLUDE "cursor.asm"
 INCLUDE "teclado.asm"
 INCLUDE "gCoches2H.asm"
 INCLUDE "gCoches2V.asm"
 INCLUDE "gCoches3H.asm"
 INCLUDE "gCoches3V.asm"
+INCLUDE "gCoches2Hbis.asm"
+INCLUDE "gCoches2Vbis.asm"
+INCLUDE "gCoches3Hbis.asm"
+INCLUDE "gCoches3Vbis.asm"
 INCLUDE "gSeleccion.asm"
 INCLUDE "gCasillas.asm"
 INCLUDE "gBordillo.asm"
