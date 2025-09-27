@@ -25,7 +25,7 @@ IniciaJuego:
 
 
 
-   ld HL, Nivel1
+   ld HL, TestHorizontal
    call InicializaNivel
    call ActualizaMatrizTablero
    call PintaBordillo
@@ -111,9 +111,12 @@ Loop_GuardaTecla
    ld A, 0
    ld (REPINTA_FLAG), A
 
-
-
 Loop_Fin:
+   ; Si tenemos un vehiculo activo, lo animamos
+   ld A, (VEHICULO_ACTIVO)
+   cp 1
+   call Z, AnimacionVehiculoActivo
+
 
    jp Loop
 

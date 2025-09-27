@@ -331,26 +331,7 @@ RepintaCasilla:
    ld A, (HL)
    cp 0           ; Casilla vacia? 
    jp Z, RepintaCasilla_Vacia
-   ; El cursor estaba sobre un coche y ha salido de el. Restauramos el sprite
-   ; del coche usando la captura en COPIA_VEHICULO para borra las marcas de seleccion.
-   ld DE, COPIA_VEHICULO
-   ld IX, RESTAURA_VEHICULO
-   ld L, (IX+0)   ; Posicion en memoria de video
-   ld H, (IX+1)   
-   ld A, (IX+3)   ; Orientacion: 0 horizontal, 1 vertical
-   cp 1
-   jp Z, RepintaCasilla_VehiculoVertical
-   ld A, (IX+2)   ; Anchura de la captura (coches horizontales)
-   cp 28 
-   jp Z, RepintaCasilla_Horizontal2
-   call PintaBloque42   ; Vehiculo de 3 casillas
-   ret
-RepintaCasilla_Horizontal2:
-   call PintaBloque28   ; Vehiculo de 2 casillas
-   ret
-RepintaCasilla_VehiculoVertical:
-   ld A, (IX+2)   ; Altura o anchura de la captura
-   call PintaBloque14
+   call RestauraVehiculo   ; Casilla ocupada, restauramos sprite
    ret
 RepintaCasilla_Vacia:
    ; Pintamos el fondo de la casilla con su color
@@ -375,7 +356,32 @@ RepintaCasilla_Vacia:
    call PintaBloque14   ; HL dest video, DE origen sprite, A alto
    ret
 
-   
+;***********************************************************
+; Restaura la captura de pantalla almacenada en COPIA_VEHICULO
+; a partir de los datos del vehiculo en RESTAURA_VEHICULO
+;***********************************************************
+RestauraVehiculo:
+   ; El cursor estaba sobre un coche y ha salido de el. Restauramos el sprite
+   ; del coche usando la captura en COPIA_VEHICULO para borra las marcas de seleccion.
+   ld DE, COPIA_VEHICULO
+   ld IX, RESTAURA_VEHICULO
+   ld L, (IX+0)   ; Posicion en memoria de video
+   ld H, (IX+1)   
+   ld A, (IX+3)   ; Orientacion: 0 horizontal, 1 vertical
+   cp 1
+   jp Z, RestauraVehiculo_VehiculoVertical
+   ld A, (IX+2)   ; Anchura de la captura (coches horizontales)
+   cp 28 
+   jp Z, RestauraVehiculo_Horizontal2
+   call PintaBloque42   ; Vehiculo de 3 casillas
+   ret
+RestauraVehiculo_Horizontal2:
+   call PintaBloque28   ; Vehiculo de 2 casillas
+   ret
+RestauraVehiculo_VehiculoVertical:
+   ld A, (IX+2)   ; Altura o anchura de la captura
+   call PintaBloque14
+   ret   
 
 
 ;***********************************************************

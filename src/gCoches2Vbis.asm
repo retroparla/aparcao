@@ -1,5 +1,5 @@
-; Data created with Img2CPC - (c) Retroworks - 2007-2015
-; Tile Coche2Vbis_00 - 14x56 pixels, 7x56 bytes.
+;; Data created with Img2CPC - (c) Retroworks - 2007-2017
+;; Tile Coche2Vbis_00 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_00:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -58,7 +58,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_01 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_01 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_01:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -117,7 +117,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_02 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_02 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_02:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -176,7 +176,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_03 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_03 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_03:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -235,7 +235,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_04 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_04 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_04:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -245,8 +245,8 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
-DEFB #40, #c0, #c0, #c0, #c0, #c0, #00
-DEFB #40, #c0, #c0, #c0, #c0, #c0, #00
+DEFB #00, #c0, #c0, #c0, #c0, #c0, #00
+DEFB #00, #c0, #c0, #c0, #c0, #c0, #00
 DEFB #40, #dd, #ff, #ff, #ff, #ea, #00
 DEFB #40, #dd, #ff, #ff, #ff, #ea, #00
 DEFB #40, #d5, #ff, #ea, #ff, #ea, #00
@@ -294,7 +294,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_05 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_05 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_05:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -353,7 +353,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_06 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_06 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_06:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -412,7 +412,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_07 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_07 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_07:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -471,7 +471,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_08 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_08 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_08:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -530,7 +530,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_09 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_09 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_09:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -589,7 +589,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_10 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_10 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_10:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -648,7 +648,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_11 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_11 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_11:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -707,7 +707,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche2Vbis_12 - 14x56 pixels, 7x56 bytes.
+;; Tile Coche2Vbis_12 - 14x56 pixels, 7x56 bytes.
 Coche2Vbis_12:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00

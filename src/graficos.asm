@@ -910,3 +910,53 @@ Copia3Casillas:
       ld BC, 588
       ldir
       ret
+
+; ***********************************************************
+; Copia2CasillasMask: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL, que ocupa dos casillas verticales (7x56 bytes)
+; u horizontales (14x28 bytes), total 392 bytes.
+; ***********************************************************
+Copia2CasillasMask:
+      ld BC, 392   ; Contador de bytes 
+      call CopiaCasillasMask
+      ret
+
+; ***********************************************************
+; Copia3CasillasMask: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL, que ocupa tres casillas verticales (7x84 bytes)
+; u horizontales (21x28 bytes), total 588 bytes.
+; ***********************************************************
+Copia3CasillasMask:
+      ld BC, 588   ; Contador de bytes 
+      call CopiaCasillasMask
+      ret      
+
+; ***********************************************************
+; CopiaCasillasMask: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL que ocupa un total de BC bytes
+; ***********************************************************
+CopiaCasillasMask:
+      push BC      ; Guarda BC, contador de bytes
+      ld BC, TABLA_MASCARAS
+      ld DE, DOBLE_BUFFER
+      ex DE, HL
+      exx          
+      pop BC       ; Guarda el contador de bytes en BC'
+CopiaCasillasMask_Bucle:      
+      exx          ; Guardamos el contador de bytes (BC <=> BC')
+      ld A, (DE)   ; Byte del sprite en A
+      ld C, A      ; B no varia, C es el indice en la tabla
+      ld A, (BC)   ; Traemos el valor de la tabla
+      and (HL)     ; AND con mascara
+      or C         ; OR con sprite
+      ld (HL), A   ; Volcamos a DOBLE_BUFFER
+      inc DE       ; Siguiente byte en sprite
+      inc HL       ; Siguiente pixel en DOBLE_BUFFER
+      exx          ; Recuperamos contador de bytes en BC
+      dec BC       ; Decrementamos el contador de bytes
+      ld A, 0
+      or B         ; B == 0?
+      jp NZ, CopiaCasillasMask_Bucle
+      or C         ; C == 0? 
+      jp NZ, CopiaCasillasMask_Bucle
+      ret Z

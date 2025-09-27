@@ -69,4 +69,6 @@ KEY_LEFT       EQU 2
 KEY_DOWN       EQU 1
 KEY_UP         EQU 0
 
-
+; Velocidad de las animaciones = numero de ciclos del
+; bucle principal entre frames.
+ANIM_VEL       EQU 255

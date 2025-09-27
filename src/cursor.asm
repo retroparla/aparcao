@@ -236,8 +236,9 @@ PintaCursor:
    ld A, (HL)     ; Contenido de la casilla POS_CURSOR
    cp 0           ; Casilla vacia?
    jp NZ, PintaCursor_Vehiculo
-   ld A, 0        ; No hay vehiculo seleccionado
+   ld A, 0        ; No hay vehiculo seleccionado ni activo
    ld (VEHICULO_SELECCIONADO), A
+   ld (VEHICULO_ACTIVO), A
    ; Calcula la posicion de memoria de video
    ; de la casilla POS_CURSOR
    ld A, (POS_CURSOR)
@@ -460,7 +461,7 @@ ActivaVehiculo_GuardaFrames:
    ld B, 0        ; En C ya esta el tipo del vehiculo
    add HL, BC     ; Avanzamos HL hasta el sprite del vehiculo C
    add HL, BC     ; x2 porque son words
-   ld DE, FRAME_ANIM_1  ; Aqui guardamos el puntero al primer frame de la animacion
+   ld DE, FRAME_ANIM_0  ; Aqui guardamos el puntero al primer frame de la animacion
    ld A, (HL)
    ld (DE), A
    inc DE
@@ -470,7 +471,7 @@ ActivaVehiculo_GuardaFrames:
    pop HL         ; El puntero a la lista de segundos frames lo habiamos guardado antes
    add HL, BC     ; Avanzamos HL hasta el sprite del vehiculo C
    add HL, BC     ; x2 porque son words
-   ld DE, FRAME_ANIM_2  ; Aqui guardamos el puntero al segundo frame de la animacion
+   ld DE, FRAME_ANIM_1  ; Aqui guardamos el puntero al segundo frame de la animacion
    ld A, (HL)     ; Repetimos el proceso para sacar el puntero al segundo frame
    ld (DE), A
    inc DE
@@ -481,4 +482,7 @@ ActivaVehiculo_GuardaFrames:
    ; pintado de frames en las siguientes iteraciones del bucle principal
    ld A, 1
    ld (VEHICULO_ACTIVO), A
+   ; Finalmente, borramos la seleccion del cursor pintando la captura
+   ; que hicimos cuando el jugador selecciono el vehiculo
+   call RestauraVehiculo
    ret

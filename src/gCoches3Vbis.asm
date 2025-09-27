@@ -1,5 +1,5 @@
-; Data created with Img2CPC - (c) Retroworks - 2007-2015
-; Tile Coche3Vbis_0 - 14x84 pixels, 7x84 bytes.
+;; Data created with Img2CPC - (c) Retroworks - 2007-2017
+;; Tile Coche3Vbis_0 - 14x84 pixels, 7x84 bytes.
 Coche3Vbis_0:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -86,7 +86,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche3Vbis_1 - 14x84 pixels, 7x84 bytes.
+;; Tile Coche3Vbis_1 - 14x84 pixels, 7x84 bytes.
 Coche3Vbis_1:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -173,7 +173,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche3Vbis_2 - 14x84 pixels, 7x84 bytes.
+;; Tile Coche3Vbis_2 - 14x84 pixels, 7x84 bytes.
 Coche3Vbis_2:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -260,7 +260,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Coche3Vbis_3 - 14x84 pixels, 7x84 bytes.
+;; Tile Coche3Vbis_3 - 14x84 pixels, 7x84 bytes.
 Coche3Vbis_3:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00

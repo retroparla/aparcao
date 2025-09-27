@@ -51,8 +51,17 @@ VEHICULO_SELECCIONADO DB 0
 VEHICULO_SELECCIONADO_PTR DW 0
 
 ; Punteros a los dos frames de la animacion del vehiculo activo
+FRAME_ANIM_0 DW 0
 FRAME_ANIM_1 DW 0
-FRAME_ANIM_2 DW 0
+
+; Contador del numero de iteraciones del bucle principal que han 
+; transcurrido desde que se pinto el ultimo frame. Asi controlamos
+; la velocidad de la animacion de los vehiculos cambiando de frame
+; cuando FRAME_CONT llegue al valor de la constante VEL_ANIM.
+FRAME_CONT DB 0
+
+; Ultimo frame pintado en la animacion (0 o 1)
+FRAME_NUM DB 0
 
 ; Indice si hemos activado un vehiculo para moverlo. Usamos este
 ; flag para animar el coche mientras esperamos a que el jugador
