@@ -5,7 +5,7 @@ INCLUDE "constantes.asm"
 InicioCodigo:
    di ; Deshabilita interrupciones y el firmware del CPC
 
-   ld SP, #7F00       ; Pila 
+   ld SP, #A000       ; Pila 
 
    ; Inicializacion paleta, borde, modo de video
    ld HL, PALETA
@@ -25,7 +25,7 @@ IniciaJuego:
 
 
 
-   ld HL, TestHorizontal
+   ld HL, Nivel1
    call InicializaNivel
    call ActualizaMatrizTablero
    call PintaBordillo
@@ -51,54 +51,56 @@ Loop:
    cp 0
    jr Z, Loop_CompruebaTeclas ; No habia tecla pulsada antes
    cp D
-   jr Z, Loop_GuardaTecla ; Sigue pulsada la misma tecla, la ignoramos      
+   jr Z, Loop_Repinta ; Sigue pulsada la misma tecla, la ignoramos      
+
 
 Loop_CompruebaTeclas:
+   ; Guardamos la nueva tecla pulsada antes de nada
+   ld A, D
+   ld (TECLA_PULSADA), A
+
    ; Derecha?
    bit KEY_RIGHT, D
    jr Z, Loop_CompruebaIzquierda
    call MueveCursorDerecha
-   jr Loop_GuardaTecla
+   jr Loop_Repinta
 
 Loop_CompruebaIzquierda:
    ; Izquierda?
    bit KEY_LEFT, D
    jr Z, Loop_CompruebaArriba
    call MueveCursorIzquierda
-   jr Loop_GuardaTecla
+   jr Loop_Repinta
 
 Loop_CompruebaArriba:
    ; Arriba?
    bit KEY_UP, D
    jr Z, Loop_CompruebaAbajo
    call MueveCursorArriba
-   jr Loop_GuardaTecla
+   jr Loop_Repinta
 
 Loop_CompruebaAbajo:
    ; Abajo?
    bit KEY_DOWN, D
    jr Z, Loop_CompruebaEnter
    call MueveCursorAbajo
-   jr Loop_GuardaTecla
+   jr Loop_Repinta
 
 Loop_CompruebaEnter:
    ; Enter?
    bit KEY_FIRE, D
    jr Z, Loop_CompruebaEscape
    call ActivaVehiculo
-   jr Loop_GuardaTecla
+   jr Loop_Repinta
 
 Loop_CompruebaEscape:
    ; ESC?
    bit KEY_ESCAPE, D
-   jr Z, Loop_GuardaTecla
+   jr Z, Loop_Repinta
  
 
-Loop_GuardaTecla
-   ; Guardar la tecla pulsada antes de salir
-   ld A, D
-   ld (TECLA_PULSADA), A
 
+Loop_Repinta:
    ; El flag de repintado esta a 1 si ha habido un movimiento
    ld A, (REPINTA_FLAG)
    cp 1
@@ -137,4 +139,4 @@ INCLUDE "gCoches3Vbis.asm"
 INCLUDE "gSeleccion.asm"
 INCLUDE "gCasillas.asm"
 INCLUDE "gBordillo.asm"
-INCLUDE "variables.asm"   
+INCLUDE "variables.asm"  

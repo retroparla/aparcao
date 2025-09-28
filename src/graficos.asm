@@ -888,6 +888,40 @@ CopiaBloque42Pantalla_SiguienteLinea
       ret     
 
 
+; ***********************************************************
+; Copia1Casilla: copia a DE el sprite apuntado
+; por HL, que ocupa 1 unica casilla (7x28 bytes). 
+; ***********************************************************
+Copia1Casilla:
+      ld BC, 7*28
+      ldir 
+      ret
+
+; ***********************************************************
+; Copia1CasillaOffset: copia a DE el sprite apuntado
+; por HL, que ocupa 1 unica casilla (7x28 bytes). Despues
+; de copiar una linea del sprite avanza un offset BC el
+; puntero destino DE. Esto sirve para poder pintar 
+; varios sprites de 1 casilla dentro de DOBLE_BUFFER, 
+; por ejemplo cuando lo rellenamos con los colores del suelo 
+; en las animaciones. 
+; DE: destino en memoria
+; HL: origen del sprite
+; ***********************************************************
+Copia1CasillaOffset:
+      ld A, 28    ; Numero de lineas del sprite
+Copia1CasillaOffset_Bucle:
+      push BC
+      ld BC, 7    ; 7 bytes por linea (14 pixels)
+      ldir        ; Copia una linea completa
+      pop BC
+      ex DE, HL   ; Intercambiamos DE<->HL para poder hacer DE=DE+BC
+      add HL, BC  ; Y aplica el offset a HL
+      ex DE, HL
+      dec A
+      cp 0
+      jp NZ, Copia1CasillaOffset_Bucle
+      ret
 
 ; ***********************************************************
 ; Copia2Casillas: copia a DOBLE_BUFFER el sprite apuntado

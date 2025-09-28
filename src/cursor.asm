@@ -424,7 +424,7 @@ SeleccionaVehiculo_Horizontal2Casillas:
 
 ; ***********************************************************
 ; Selecciona el vehiculo bajo el cursor (si existe) para
-; poder moverlo.
+; poder moverlo o lo detiene si ya estaba activo.
 ; ***********************************************************
 ActivaVehiculo:
    ; El jugador ha pulsado ENTER/FIRE para mover un vehiculo.
@@ -434,6 +434,17 @@ ActivaVehiculo:
    ld A, (VEHICULO_SELECCIONADO)
    cp 0
    ret Z    ; No hay vehiculo seleccionado, acabamos.
+   ; Si el vehiculo ya estaba activo anteriormente, lo desactivamos.
+   ld A, (VEHICULO_ACTIVO)
+   cp 0
+   jp Z, ActivaVehiculo_Sigue
+   ; Desactivamos el flag para que termine la animacion
+   ld A, 0
+   ld (VEHICULO_ACTIVO), A
+   ; Y restauramos el sprite original del vehiculos
+   call RestauraVehiculo
+   ret
+ActivaVehiculo_Sigue:
    ; Guardamos los punteros de los dos frames de la 
    ; animacion de este vehiculo para poder ir 
    ; pintandolos alternativamente mientras el 

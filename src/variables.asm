@@ -1,4 +1,4 @@
-; PALETA="7,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
+; PALETA="7,0,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
 PALETA:
    DB COLOR_PURPLE, COLOR_BLACK, COLOR_BRIGHT_BLUE, COLOR_BRIGHT_RED
    DB COLOR_BRIGHT_MAGENTA, COLOR_GREEN, COLOR_CYAN
@@ -17,23 +17,6 @@ TABLERO DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
         DB 0,0,0,0,0,0
 
-
-; Doble buffer para pintar los vehiculos moviendose.
-; Es un espacio de 4x1 o 1x4 casillas que sirve tanto
-; para los coches como para los camiones. Aqui se pintan
-; tres o cuatro casillas del tablero y por encima 
-; el vehiculo que se esta moviendo usando la rutina 
-; de pintado con mascara. Luego este buffer se copia
-; en memoria de video con la rutina de pintado
-; sin mascara para que no nos pille el retrazo.
-DOBLE_BUFFER DS 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
-
-; Copia aqui el vehiculo seleccionado antes de pintar 
-; las esquinas del cursor. Asi podemos restaurarlo
-; cuando el cursor sale de ahi (siempre que no se haya
-; movido el vehiculo). Hay espacio para vehiculos de
-; dos o tres casillas en vertical u horizontal.
-COPIA_VEHICULO DS 588   ; 7x84 bytes o 21x28 bytes
 
 ; Numero de casilla ocupado por el cursor de seleccion
 POS_CURSOR DB 0
@@ -136,7 +119,7 @@ RANDSEED DW #475F
 ; Buffer de memoria usado para guardar el fondo al pintar el texto de salir del juego
 BUFFER_PANTALLA DS 80*16   ; 80 bytes por linea * 16 lineas
 
-ORG #7F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+ORG #8F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
                ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
 TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
                DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
@@ -154,3 +137,23 @@ TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #0
                DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; D
                DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; E
                DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; F
+
+
+; Doble buffer para pintar los vehiculos moviendose.
+; Es un espacio de 4x1 o 1x4 casillas que sirve tanto
+; para los coches como para los camiones. Aqui se pintan
+; tres o cuatro casillas del tablero y por encima 
+; el vehiculo que se esta moviendo usando la rutina 
+; de pintado con mascara. Luego este buffer se copia
+; en memoria de video con la rutina de pintado
+; sin mascara para que no nos pille el retrazo.
+DOBLE_BUFFER DS 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
+
+; Copia aqui el vehiculo seleccionado antes de pintar 
+; las esquinas del cursor. Asi podemos restaurarlo
+; cuando el cursor sale de ahi (siempre que no se haya
+; movido el vehiculo). Hay espacio para vehiculos de
+; dos o tres casillas en vertical u horizontal.
+COPIA_VEHICULO DS 588   ; 7x84 bytes o 21x28 bytes
+
+TEST DB 0
