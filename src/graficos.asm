@@ -977,7 +977,7 @@ Copia2CasillasMaskOffset:
       ld (COPIA_ANCHO), A
       ld A, 28   ; Alto
       ld (COPIA_ALTO), A
-      ld A, 2*7   ; Desplazamiento entre lineas
+      ld A, 1*7   ; Desplazamiento entre lineas
       ld (COPIA_OFFSET), A
       pop AF      ; Recupera el offset inicial
       call CopiaCasillasMaskOffset

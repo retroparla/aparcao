@@ -451,7 +451,6 @@ AnimacionVehiculoMovimiento_Pinta:
    inc BC
    ld A, (BC)
    ld H, A        ; HL = origen del sprite
-   ld A, 0        ; Offset 7 bytes, pintamos 3 casillas en un buffer de 4!
    ld A, (OFFSET_ANIM_ACTUAL) ; Pintar con el desplazamiento actual
    call Copia3CasillasMaskOffset  ; HL -> DOBLE_BUFFER
    ; Incrementamos el offset actual si no hemos llegado ya al final
@@ -488,7 +487,8 @@ AnimacionVehiculoMovimiento_PintaHorizontal2Casillas:
 
    ; Vehiculos horizontales de dos casillas
 
-   ; Buscamos el sprite del suelo de las dos casillas que ocupa el vehiculo
+   ; Buscamos el sprite del suelo de las dos casillas que ocupa el vehiculo mas
+   ; la casilla libre a la que se va a desplazar   
    ld HL, COLOR_CASILLAS
    ld A, (IX+0)   ; Posicion de la casilla
    ld B, 0
@@ -504,20 +504,29 @@ AnimacionVehiculoMovimiento_PintaHorizontal2Casillas:
    inc HL
    ld D, (HL)
    push DE        ; Guardamos el sprite de la casilla 2
+   inc HL         ; Puntero al sprite de la casilla 3
+   ld E, (HL)
+   inc HL
+   ld D, (HL)
+   push DE        ; Guardamos el sprite de la casilla 3
 
    ; Pintamos las dos casillas del suelo sacando los punteros de la pila.
-   ; Como hemos metido primero la 1 y luego la 2, las pintamos 
-   ; en orden inverso.
+   ; Las hemos metido 1-2-3 y las sacamos 3-2-1, pero da lo mismo.
    ld A, (IX+0)   ; Posicion del coche (numero de casilla)
+
+   pop HL         ; Sprite de la casilla numero 3
+   ld DE, DOBLE_BUFFER+14   ; La tercera casilla comienza 14 bytes despues de la primera
+   ld BC, 14       ; Offset 7 para no pintar las otras dos casilla!
+   call Copia1CasillaOffset
 
    pop HL         ; Sprite de la casilla numero 2
    ld DE, DOBLE_BUFFER+7   ; La segunda casilla comienza 7 bytes despues de la primera
-   ld BC, 7       ; Offset 7 para no pintar la primera casilla!
+   ld BC, 14       ; Offset 7 para no pintar las otras dos casilla!
    call Copia1CasillaOffset
 
    pop HL         ; Sprite de la casilla numero 1
    ld DE, DOBLE_BUFFER
-   ld BC, 7       ; Offset 7 para no pintar la segunda casilla!
+   ld BC, 14       ; Offset 7 para no pintar las otras dos casilla!
    call Copia1CasillaOffset
 
    ; Paso 2: pintar con mascara el vehiculo en DOBLE_BUFFER
@@ -527,9 +536,11 @@ AnimacionVehiculoMovimiento_PintaHorizontal2Casillas:
    inc BC
    ld A, (BC)
    ld H, A        ; HL = origen del sprite
-   ld A, 0        ; Pintar sin desplazamiento
-   call Copia2CasillasMask  ; HL -> DOBLE_BUFFER
-
+   ld A, (OFFSET_ANIM_ACTUAL) ; Pintar con el desplazamiento actual
+   call Copia2CasillasMaskOffset  ; HL -> DOBLE_BUFFER
+   ; Incrementamos el offset actual si no hemos llegado ya al final
+   ; o lo reseteamos en caso contrario
+   call ActualizaOffsetAnimacion    
 
    ; Paso 3: volcar DOBLE_BUFFER en pantalla
    ; Obtener la posicion en memoria de video de la primera casilla del vehiculo
@@ -544,7 +555,17 @@ AnimacionVehiculoMovimiento_PintaHorizontal2Casillas:
    ex DE, HL      ; HL = memoria de video de la casilla a pintar
    ld DE, DOBLE_BUFFER  ; Origen del sprite
    call VSync     ; Ojo, esperamos al retrazo de la pantalla
-   call PintaBloque28
+   call PintaBloque42
+   
+   ; Si ya hemos terminado la animacion, actualizamos
+   ; la posicion del vehiculo y la matriz del tablero
+   ld A, (DIR_ANIM)
+   cp DIR_STOP    ; Fin?
+   ret NZ
+   ld A, (IX+0)   ; Actualizamos la posicion del vehiculo
+   inc A 
+   ld (IX+0), A 
+   call ActualizaMatrizTablero
    ret
 
 AnimacionVehiculoMovimiento_PintaVertical:
