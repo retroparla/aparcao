@@ -963,17 +963,57 @@ Copia2CasillasMask:
 Copia3CasillasMask:
       ld BC, 588   ; Contador de bytes 
       call CopiaCasillasMask
-      ret      
+      ret  
+
+ ; ***********************************************************
+; Copia2CasillasMaskOffset: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL, que ocupa dos casillas horizontales.
+; Se aplica un offset de DOBLE_BUFFER_OFFSET para poder pintar
+; dos casillas dentro de un buffer con espacio para cuatro.
+; ***********************************************************
+Copia2CasillasMaskOffset:
+      push AF      ; Guarda el offset inicial
+      ld A, 7*2   ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28   ; Alto
+      ld (COPIA_ALTO), A
+      ld A, 2*7   ; Desplazamiento entre lineas
+      ld (COPIA_OFFSET), A
+      pop AF      ; Recupera el offset inicial
+      call CopiaCasillasMaskOffset
+      ret  
+
+; ***********************************************************
+; Copia3CasillasMaskOffsetHor: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL, que ocupa tres casillas horizontales.
+; Se aplica un offset de DOBLE_BUFFER_OFFSET para poder pintar
+; tres casillas dentro de un buffer con espacio para cuatro.
+; ***********************************************************
+Copia3CasillasMaskOffset:
+      push AF      ; Guarda el offset inicial
+      ld A, 7*3   ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28   ; Alto
+      ld (COPIA_ALTO), A
+      ld A, 1*7   ; Desplazamiento entre lineas
+      ld (COPIA_OFFSET), A
+      pop AF      ; Recupera el offset inicial
+      call CopiaCasillasMaskOffset
+      ret  
 
 ; ***********************************************************
 ; CopiaCasillasMask: copia con mascara a DOBLE_BUFFER el sprite 
-; apuntado por HL que ocupa un total de BC bytes
+; apuntado por HL que ocupa un total de BC bytes.
+; A: desplazamiento al copiar (para mover el sprite)
 ; ***********************************************************
 CopiaCasillasMask:
       push BC      ; Guarda BC, contador de bytes
-      ld BC, TABLA_MASCARAS
       ld DE, DOBLE_BUFFER
       ex DE, HL
+      ld BC, 0
+      ld C, A     ; Sumamos el offset para desplazar el sprite
+      add HL, BC
+      ld BC, TABLA_MASCARAS
       exx          
       pop BC       ; Guarda el contador de bytes en BC'
 CopiaCasillasMask_Bucle:      
@@ -994,3 +1034,111 @@ CopiaCasillasMask_Bucle:
       or C         ; C == 0? 
       jp NZ, CopiaCasillasMask_Bucle
       ret Z
+
+
+;***********************************************************
+; CopiaCasillasMaskOffset: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL que ocupa un total de COPIA_ANCHO bytes.
+; de ancho y COPIA_ALTO lineas de alto. Ademas se aplica un offset
+; de COPIA_OFFSET bytes tras copiar cada linea 
+; para poder pintar sprites de 2 o 3 casillas dentro de un buffer de 4.
+; A: desplazamiento inicial al copiar (para mover el sprite)
+; ***********************************************************
+CopiaCasillasMaskOffset:
+      ld DE, DOBLE_BUFFER
+      ex DE, HL   ; DE origen del sprite, HL destino en memoria (DOBLE_BUFFER)
+      ld BC, 0
+      ld C, A 
+      add HL, BC  ; Aplicamos el offset inicial A
+
+      ; Copia una linea del sprite (COPIA_ANCHO).
+      ; Usamos B' como contador de bytes (COPIA_ANCHO)
+      ; y C' como contador de lineas (COPIA_LINEAS)
+      exx          ; Cambiamos al conjunto de registros alternativo
+      ld A, (COPIA_ANCHO)
+      ld B, A 
+      ld A, (COPIA_ALTO)
+      ld C, A 
+      
+CopiaCasillasMaskOffset_BucleAncho:
+      exx          ; Volvemos a los registros originales
+      ; Copia byte con mascara
+      ld BC, TABLA_MASCARAS
+      ld A, (DE)   ; Byte del sprite en A
+      ld C, A      ; B no varia, C es el indice en la tabla
+      ld A, (BC)   ; Traemos el valor de la tabla
+      and (HL)     ; AND con mascara
+      or C         ; OR con sprite
+      ld (HL), A   ; Volcamos a DOBLE_BUFFER
+      inc DE       ; Siguiente byte en sprite
+      inc HL       ; Siguiente pixel en DOBLE_BUFFER
+      exx          ; Cambiamos al contador de bytes B'
+      djnz CopiaCasillasMaskOffset_BucleAncho 
+      ; Linea terminada, reiniciamos contador de bytes y decrementamos 
+      ; el contador de lineas. Sumamos el offset.
+      exx          ; Registros originales
+      ld BC, 0     ; Sumamos el offset entre lineas (COPIA_OFFSET)
+      ld A, (COPIA_OFFSET)
+      ld C, A 
+      add HL, BC 
+      exx          ; Registros alternativos
+      ld A, (COPIA_ANCHO)     ; Reseteamos contador de bytes por linea
+      ld B, A 
+      dec C       ; Decrementamos el contador de lineas
+      jp NZ, CopiaCasillasMaskOffset_BucleAncho ; Seguimos pintando
+      exx         ; Restauramos registros originales antes de salir
+      ret
+
+
+
+
+; ***********************************************************
+; PintaBloque56: pinta un sprite de 56 pixels de ancho
+; y 28 lineas de alto (usado para pintar coches horizontales
+; de 3 casillas moviendose)
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque56:
+         ld A, 28
+PintaBloque56_Bucle:
+         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
+         ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi         
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi   
+         ldi         
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi      
+         ldi         
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi
+         ldi    
+         ld BC, #7E4 ; Primer pixel de la siguiente linea (#800 - 28 bytes) 
+         ex DE, HL   ; Ahora, destino en memoria de video en HL
+         add HL, BC
+         jp NC, PintaBloque56_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+PintaBloque56_SiguienteLinea
+         dec A
+         jp NZ, PintaBloque56_Bucle
+         ret   

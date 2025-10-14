@@ -390,24 +390,31 @@ RestauraVehiculo_VehiculoVertical:
 ; 1-16 indicando el coche que ocupa cada casilla
 ;***********************************************************
 ActualizaMatrizTablero:
-   ld IX, NIVEL_ACTUAL+2   ; Primer coche del nivel
+   ; Reseteamos todo el tablero
+   ld B, 36
+   ld HL, TABLERO
+ActualizaMatrizTablero_Reset:
+   ld (HL), 0
+   inc HL
+   djnz ActualizaMatrizTablero_Reset 
+   ld IY, NIVEL_ACTUAL+2   ; Primer coche del nivel
    ld HL, NIVEL_ACTUAL+1   ; Numero de coches del nivel
    ld B, (HL)              ; B = Numero de coches del nivel
    ld C, 0                 ; Indice sobre el numero de coches (1..16)
 ActualizaMatrizTablero_Bucle:
    inc C             ; Siguiente coche
    ld D, 0
-   ld E, (IX+0)      ; Posicion del coche
+   ld E, (IY+0)      ; Posicion del coche
    ld HL, TABLERO
    add HL, DE        ; HL -> TABLERO[pos]
    ld (HL), C       ; TABLERO[pos] = indice coche
    ; Comprabamos la longitud del coche y su orientacion
    ; para rellenar tambien las otras casillas de TABLERO
-   ld A, (IX+2)      ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
+   ld A, (IY+2)      ; Tipo de coche: 1-12 dos casillas, 13-16 tres casillas
    cp 13
    jp C, ActualizaMatrizTablero_2Casillas
    ; Vehiculos de 3 casillas
-   ld A, (IX+1)      ; Orientacion del coche
+   ld A, (IY+1)      ; Orientacion del coche
    cp 0
    jp Z, ActualizaMatrizTablero_3Horizontal
    ; Vehiculos de 3 casillas en vertical
@@ -428,7 +435,7 @@ ActualizaMatrizTablero_3Horizontal:
    jp ActualizaMatrizTablero_SiguienteVehiculo
 ActualizaMatrizTablero_2Casillas:
    ; Vehiculos de 2 casillas
-   ld A, (IX+1)      ; Orientacion del coche
+   ld A, (IY+1)      ; Orientacion del coche
    cp 0
    jp Z, ActualizaMatrizTablero_2Horizontal
    ; Vehiculos de 2 casillas en vertical
@@ -443,8 +450,8 @@ ActualizaMatrizTablero_2Horizontal:
    inc HL
    ld (HL), C
 ActualizaMatrizTablero_SiguienteVehiculo:
-   ld DE, 5          ; Incrementamos IX en 5 bytes
-   add IX, DE        ; para que apunte al siguiente coche de NIVEL_ACTUAL
+   ld DE, 5          ; Incrementamos IY en 5 bytes
+   add IY, DE        ; para que apunte al siguiente coche de NIVEL_ACTUAL
    ld A, C           ; Indice sobre el array de coches
    cp B              ; Quedan coches?
    jp NZ, ActualizaMatrizTablero_Bucle

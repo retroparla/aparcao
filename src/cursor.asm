@@ -238,7 +238,8 @@ PintaCursor:
    jp NZ, PintaCursor_Vehiculo
    ld A, 0        ; No hay vehiculo seleccionado ni activo
    ld (VEHICULO_SELECCIONADO), A
-   ld (VEHICULO_ACTIVO), A
+   ld A, CURSOR_LIBRE
+   ld (MODO_CURSOR), A
    ; Calcula la posicion de memoria de video
    ; de la casilla POS_CURSOR
    ld A, (POS_CURSOR)
@@ -435,14 +436,15 @@ ActivaVehiculo:
    cp 0
    ret Z    ; No hay vehiculo seleccionado, acabamos.
    ; Si el vehiculo ya estaba activo anteriormente, lo desactivamos.
-   ld A, (VEHICULO_ACTIVO)
-   cp 0
-   jp Z, ActivaVehiculo_Sigue
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO
+   jp NZ, ActivaVehiculo_Sigue
    ; Desactivamos el flag para que termine la animacion
-   ld A, 0
-   ld (VEHICULO_ACTIVO), A
+   ;;ld A, CURSOR_SELECCIONADO   
+   ld A, CURSOR_ACTIVADO_FIN  ; Aseguramos que la animacion termine en frame 0
+   ld (MODO_CURSOR), A
    ; Y restauramos el sprite original del vehiculos
-   call RestauraVehiculo
+   ;;call RestauraVehiculo
    ret
 ActivaVehiculo_Sigue:
    ; Guardamos los punteros de los dos frames de la 
@@ -491,9 +493,9 @@ ActivaVehiculo_GuardaFrames:
    ld (DE), A
    ; Activamos el flag de animacion para que empiece el ciclo de 
    ; pintado de frames en las siguientes iteraciones del bucle principal
-   ld A, 1
-   ld (VEHICULO_ACTIVO), A
+   ld A, CURSOR_ACTIVADO
+   ld (MODO_CURSOR), A
    ; Finalmente, borramos la seleccion del cursor pintando la captura
    ; que hicimos cuando el jugador selecciono el vehiculo
-   call RestauraVehiculo
+   ;call RestauraVehiculo
    ret

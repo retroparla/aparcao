@@ -62,13 +62,25 @@ Loop_CompruebaTeclas:
    ; Derecha?
    bit KEY_RIGHT, D
    jr Z, Loop_CompruebaIzquierda
-   call MueveCursorDerecha
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO      ; Coche arrancado?
+   jp NZ, Loop_CompruebaDerecha_MueveCursor
+   call MueveVehiculoDerecha  ; Movemos el coche
+   jr Loop_Repinta
+Loop_CompruebaDerecha_MueveCursor:
+   call MueveCursorDerecha ; O movemos el cursor
    jr Loop_Repinta
 
-Loop_CompruebaIzquierda:
+Loop_CompruebaIzquierda
    ; Izquierda?
    bit KEY_LEFT, D
    jr Z, Loop_CompruebaArriba
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO      ; Coche arrancado?
+   jp NZ, Loop_CompruebaIzquierda_MueveCursor
+   call MueveVehiculoIzquierda  ;Movemos el coche
+   jr Loop_Repinta
+Loop_CompruebaIzquierda_MueveCursor:
    call MueveCursorIzquierda
    jr Loop_Repinta
 
@@ -76,6 +88,12 @@ Loop_CompruebaArriba:
    ; Arriba?
    bit KEY_UP, D
    jr Z, Loop_CompruebaAbajo
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO      ; Coche arrancado?
+   jp NZ, Loop_CompruebaArriba_MueveCursor
+   call MueveVehiculoArriba  ;Movemos el coche
+   jr Loop_Repinta
+Loop_CompruebaArriba_MueveCursor:
    call MueveCursorArriba
    jr Loop_Repinta
 
@@ -83,6 +101,12 @@ Loop_CompruebaAbajo:
    ; Abajo?
    bit KEY_DOWN, D
    jr Z, Loop_CompruebaEnter
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO      ; Coche arrancado?
+   jp NZ, Loop_CompruebaAbajo_MueveCursor
+   call MueveVehiculoAbajo  ;Movemos el coche
+   jr Loop_Repinta
+Loop_CompruebaAbajo_MueveCursor:
    call MueveCursorAbajo
    jr Loop_Repinta
 
@@ -104,7 +128,7 @@ Loop_Repinta:
    ; El flag de repintado esta a 1 si ha habido un movimiento
    ld A, (REPINTA_FLAG)
    cp 1
-   jr NZ, Loop_Fin
+   jr NZ, Loop_CompruebaAnimacion
    ; Primero restauramos la casilla donde estaba el cursor anteriormente
    call RepintaCasilla
    ; Y luego se pinta en su nueva posicion
@@ -113,17 +137,30 @@ Loop_Repinta:
    ld A, 0
    ld (REPINTA_FLAG), A
 
-Loop_Fin:
+Loop_CompruebaAnimacion:
+   ; Si tenemos un vehiculo moviendose, lo animamos
+   ld A, (DIR_ANIM)
+   cp DIR_STOP
+   jr Z, Loop_CompruebaAnimacionActivo
+   call AnimacionVehiculoMovimiento
+   jr Loop_Fin
+
+Loop_CompruebaAnimacionActivo:
    ; Si tenemos un vehiculo activo, lo animamos
-   ld A, (VEHICULO_ACTIVO)
-   cp 1
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO
+   call Z, AnimacionVehiculoActivo
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO_FIN  ; Ultimo frame antes de pararlo
    call Z, AnimacionVehiculoActivo
 
 
+Loop_Fin:
    jp Loop
 
 INCLUDE "niveles.asm"
 INCLUDE "tablero.asm"
+INCLUDE "vehiculos.asm"
 INCLUDE "graficos.asm"
 INCLUDE "animaciones.asm"
 INCLUDE "cursor.asm"

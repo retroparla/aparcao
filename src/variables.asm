@@ -46,11 +46,26 @@ FRAME_CONT DB 0
 ; Ultimo frame pintado en la animacion (0 o 1)
 FRAME_NUM DB 0
 
-; Indice si hemos activado un vehiculo para moverlo. Usamos este
-; flag para animar el coche mientras esperamos a que el jugador
-; decida en que direccion se mueve. Se desactiva cuando se vuelve
-; a pulsar FIRE/ENTER para salir del modo de activacion.
-VEHICULO_ACTIVO DB 0
+; CURSOR_LIBRE (0): el cursor esta sobre una casilla vacia
+; CURSOR_SELECCIONADO (1): el cursor esta sobre un vehiculo
+; CURSOR_ACTIVADO (2): se ha seleccionado el vehiculo bajo el cursor
+MODO_CURSOR DB 0
+
+; Encada ciclo de animacion de los vehiculos moviendose se va incrementando
+; la variable OFFSET_ANIM_ACTUAL hasta llegar a OFFSET_ANIM_FINAL.
+; Asi controlamos la distancia recorrida por cada vehiculo.
+; En los vehiculos horizontales la distancia es en bytes (2 pixels/byte)
+; y en los verticales la distancia es en lineas de pantalla.
+OFFSET_ANIM_ACTUAL DB 0
+OFFSET_ANIM_FINAL DB 0
+
+; Dimensiones del sprite a copiar y offset aplicado en CopiaCasillasMaskOffset
+COPIA_OFFSET   DB 0
+COPIA_ANCHO    DB 0
+COPIA_ALTO     DB 0
+
+; Direccion del movimiento: 0 ninguna, 1 derecha, 2 izquierda, 3 arriba, 4 abajo
+DIR_ANIM DB 0
 
 ; Datos necesarios para repintar un vehiculo cuando el cursor sale de el.
 ; La captura esta guardada en COPIA_VEHICULO.

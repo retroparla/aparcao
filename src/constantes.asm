@@ -72,3 +72,16 @@ KEY_UP         EQU 0
 ; Velocidad de las animaciones = numero de ciclos del
 ; bucle principal entre frames.
 ANIM_VEL       EQU 255
+
+; Modos del cursor
+CURSOR_LIBRE         EQU 0 
+CURSOR_SELECCIONADO  EQU 1
+CURSOR_ACTIVADO      EQU 2
+CURSOR_ACTIVADO_FIN  EQU 3
+
+; Direcciones del movimiento
+DIR_STOP        EQU 0
+DIR_DERECHA     EQU 1
+DIR_IZQUIERDA   EQU 2
+DIR_ARRIBA      EQU 3
+DIR_ABAJO       EQU 4
