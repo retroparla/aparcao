@@ -47,10 +47,6 @@ MueveVehiculoDerecha:
    cp 0
    ret NZ         ; La casilla esta ocupada, no podemos mover el vehiculo. Fin.
 
-   ;;;;; TEST ;;;;;;
-   ld A, COLOR_BRIGHT_GREEN
-   call ColorBorde
-
    ; Iniciamos la animacion de movimiento hacia la derecha, 1 casilla = 7 bytes
    ld A, DIR_DERECHA
    ld (DIR_ANIM), A
@@ -89,10 +85,6 @@ MueveVehiculoDerecha_Vehiculo2Casillas:
    cp 0
    ret NZ         ; La casilla esta ocupada, no podemos mover el vehiculo. Fin.
 
-   ;;;;; TEST ;;;;;;
-   ld A, COLOR_BRIGHT_GREEN
-   call ColorBorde
-   
    ; Iniciamos la animacion de movimiento hacia la derecha, 1 casilla = 7 bytes
    ld A, DIR_DERECHA
    ld (DIR_ANIM), A
@@ -150,16 +142,12 @@ MueveVehiculoIzquierda:
    cp 0
    ret NZ         ; La casilla esta ocupada, no podemos mover el vehiculo. Fin.
 
-   ;;;;; TEST ;;;;;;
-   ld A, COLOR_BRIGHT_YELLOW
-   call ColorBorde
-
    ; Iniciamos la animacion de movimiento hacia la izquierda, 1 casilla = 7 bytes
    ld A, DIR_IZQUIERDA
    ld (DIR_ANIM), A
-   ld A, 0
+   ld A, 7
    ld (OFFSET_ANIM_ACTUAL), A 
-   ld A, 7 
+   ld A, 0 
    ld (OFFSET_ANIM_FINAL), A
    
    ret
@@ -205,16 +193,12 @@ MueveVehiculoArriba:
    cp 0
    ret NZ         ; La casilla esta ocupada, no podemos mover el vehiculo. Fin.
 
-   ;;;;; TEST ;;;;;;
-   ld A, COLOR_BRIGHT_RED
-   call ColorBorde
-
    ; Iniciamos la animacion de movimiento hacia arriba, 1 casilla = 28 lineas
    ld A, DIR_ARRIBA
    ld (DIR_ANIM), A
-   ld A, 0
+   ld A, 28
    ld (OFFSET_ANIM_ACTUAL), A 
-   ld A, 28 
+   ld A, 0 
    ld (OFFSET_ANIM_FINAL), A
    
    ret
@@ -269,10 +253,6 @@ MueveVehiculoAbajo:
    cp 0
    ret NZ         ; La casilla esta ocupada, no podemos mover el vehiculo. Fin.
 
-   ;;;;; TEST ;;;;;;
-   ld A, COLOR_BRIGHT_BLUE
-   call ColorBorde
-
    ; Iniciamos la animacion de movimiento hacia abajo, 1 casilla = 28 lineas
    ld A, DIR_ABAJO
    ld (DIR_ANIM), A
@@ -310,10 +290,6 @@ MueveVehiculoAbajo_Vehiculo2Casillas:
    ld A, (HL)
    cp 0
    ret NZ         ; La casilla esta ocupada, no podemos mover el vehiculo. Fin.
-
-   ;;;;; TEST ;;;;;;
-   ld A, COLOR_BRIGHT_BLUE
-   call ColorBorde
 
    ; Iniciamos la animacion de movimiento hacia abajo, 1 casilla = 28 lineas
    ld A, DIR_ABAJO

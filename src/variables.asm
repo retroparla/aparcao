@@ -134,7 +134,7 @@ RANDSEED DW #475F
 ; Buffer de memoria usado para guardar el fondo al pintar el texto de salir del juego
 BUFFER_PANTALLA DS 80*16   ; 80 bytes por linea * 16 lineas
 
-ORG #8F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+ORG #9000   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
                ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
 TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
                DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
@@ -171,4 +171,4 @@ DOBLE_BUFFER DS 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
 ; dos o tres casillas en vertical u horizontal.
 COPIA_VEHICULO DS 588   ; 7x84 bytes o 21x28 bytes
 
-TEST DB 0
+LAST_BYTE DB 0

@@ -989,13 +989,31 @@ Copia2CasillasMaskOffset:
 ; Se aplica un offset de DOBLE_BUFFER_OFFSET para poder pintar
 ; tres casillas dentro de un buffer con espacio para cuatro.
 ; ***********************************************************
-Copia3CasillasMaskOffset:
+Copia3CasillasMaskOffsetHor:
       push AF      ; Guarda el offset inicial
       ld A, 7*3   ; Ancho
       ld (COPIA_ANCHO), A
       ld A, 28   ; Alto
       ld (COPIA_ALTO), A
       ld A, 1*7   ; Desplazamiento entre lineas
+      ld (COPIA_OFFSET), A
+      pop AF      ; Recupera el offset inicial
+      call CopiaCasillasMaskOffset
+      ret  
+
+; ***********************************************************
+; Copia3CasillasMaskOffsetVert: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL, que ocupa tres casillas horizontales.
+; Se aplica un offset de DOBLE_BUFFER_OFFSET para poder pintar
+; tres casillas dentro de un buffer con espacio para cuatro.
+; ***********************************************************
+Copia3CasillasMaskOffsetVert:
+      push AF      ; Guarda el offset inicial
+      ld A, 7   ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28*3   ; Alto
+      ld (COPIA_ALTO), A
+      ld A, 0   ; Desplazamiento entre lineas
       ld (COPIA_OFFSET), A
       pop AF      ; Recupera el offset inicial
       call CopiaCasillasMaskOffset
@@ -1050,7 +1068,23 @@ CopiaCasillasMaskOffset:
       ld BC, 0
       ld C, A 
       add HL, BC  ; Aplicamos el offset inicial A
-
+      ; Si el desplazamiento es hacia arriba o hacia abajo,
+      ; tenemos que avanzar 7 bytes por cada unidad
+      ; de desplazamiento para igualar la velocidad horizontal.
+      ; En ActuallizaOffsetAnimacion ya se esta incrementando
+      ; o decrementando el offset de 4 en 4.
+      ld A, (DIR_ANIM)
+      cp DIR_DERECHA
+      jp Z, CopiaCasillasMaskOffset_Sigue
+      cp DIR_IZQUIERDA
+      jp Z, CopiaCasillasMaskOffset_Sigue
+      add HL, BC  ; Multiplicamos el offset x 7
+      add HL, BC  
+      add HL, BC  
+      add HL, BC  
+      add HL, BC  
+      add HL, BC  
+CopiaCasillasMaskOffset_Sigue:
       ; Copia una linea del sprite (COPIA_ANCHO).
       ; Usamos B' como contador de bytes (COPIA_ANCHO)
       ; y C' como contador de lineas (COPIA_LINEAS)

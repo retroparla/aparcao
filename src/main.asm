@@ -5,7 +5,7 @@ INCLUDE "constantes.asm"
 InicioCodigo:
    di ; Deshabilita interrupciones y el firmware del CPC
 
-   ld SP, #A000       ; Pila 
+   ld SP, #AAAA      ; Pila 
 
    ; Inicializacion paleta, borde, modo de video
    ld HL, PALETA
@@ -38,9 +38,21 @@ IniciaJuego:
 ; Metemos todo el bucle del juego en el main.
 Loop: 
 
+
    ; Lee el teclado completo
    call LeerTeclado
 
+   ; Si tenemos un vehiculo moviendose, lo animamos
+   ; sin hacer caso al teclado.
+   ; Si comprobamos esto antes de leer el teclado
+   ; aceleramos la animacion de desplazamiento.
+   ld A, (DIR_ANIM)
+   cp DIR_STOP
+   jr Z, Loop_LeeTeclado
+   call AnimacionVehiculoMovimiento
+   jp Loop_Fin
+   
+Loop_LeeTeclado:
    ; Comprueba las teclas pulsadas
    ld HL, TECLAS_PULSADAS
    ld D, (HL)
@@ -128,7 +140,7 @@ Loop_Repinta:
    ; El flag de repintado esta a 1 si ha habido un movimiento
    ld A, (REPINTA_FLAG)
    cp 1
-   jr NZ, Loop_CompruebaAnimacion
+   jr NZ, Loop_CompruebaAnimacionActivo
    ; Primero restauramos la casilla donde estaba el cursor anteriormente
    call RepintaCasilla
    ; Y luego se pinta en su nueva posicion
@@ -137,13 +149,7 @@ Loop_Repinta:
    ld A, 0
    ld (REPINTA_FLAG), A
 
-Loop_CompruebaAnimacion:
-   ; Si tenemos un vehiculo moviendose, lo animamos
-   ld A, (DIR_ANIM)
-   cp DIR_STOP
-   jr Z, Loop_CompruebaAnimacionActivo
-   call AnimacionVehiculoMovimiento
-   jr Loop_Fin
+
 
 Loop_CompruebaAnimacionActivo:
    ; Si tenemos un vehiculo activo, lo animamos
