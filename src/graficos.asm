@@ -1004,14 +1004,28 @@ Copia3CasillasMaskOffsetHor:
 ; ***********************************************************
 ; Copia3CasillasMaskOffsetVert: copia con mascara a DOBLE_BUFFER el sprite 
 ; apuntado por HL, que ocupa tres casillas horizontales.
-; Se aplica un offset de DOBLE_BUFFER_OFFSET para poder pintar
-; tres casillas dentro de un buffer con espacio para cuatro.
 ; ***********************************************************
 Copia3CasillasMaskOffsetVert:
       push AF      ; Guarda el offset inicial
       ld A, 7   ; Ancho
       ld (COPIA_ANCHO), A
       ld A, 28*3   ; Alto
+      ld (COPIA_ALTO), A
+      ld A, 0   ; Desplazamiento entre lineas
+      ld (COPIA_OFFSET), A
+      pop AF      ; Recupera el offset inicial
+      call CopiaCasillasMaskOffset
+      ret  
+
+; ***********************************************************
+; Copia2CasillasMaskOffsetVert: copia con mascara a DOBLE_BUFFER el sprite 
+; apuntado por HL, que ocupa dos casillas horizontales.
+; ***********************************************************
+Copia2CasillasMaskOffsetVert:
+      push AF      ; Guarda el offset inicial
+      ld A, 7   ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28*2   ; Alto
       ld (COPIA_ALTO), A
       ld A, 0   ; Desplazamiento entre lineas
       ld (COPIA_OFFSET), A

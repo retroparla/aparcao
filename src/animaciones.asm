@@ -677,7 +677,7 @@ AnimacionVehiculoMovimiento_3CasillasVerticalAbajo:
    ld D, (HL)
    push DE        ; Guardamos el sprite de la casilla 4 
 
-   ; Pintamos las tres casillas del suelo sacando los punteros de la pila.
+   ; Pintamos las cuatro casillas del suelo sacando los punteros de la pila.
    ; En vertical no necesitamos offset como en horizontal!
    pop HL         ; El sprite de la casilla 4 en HL
    ld DE, DOBLE_BUFFER+7*28*3  ; Inicio de la cuarta casilla
@@ -762,27 +762,43 @@ AnimacionVehiculoMovimiento_PintaVertical2Casillas:
 
    ; Vehiculos verticales de 2 casillas
 
-   ; Buscamos el sprite del suelo de las dos casillas que ocupa el vehiculo
+   ; Buscamos el sprite del suelo de las dos casillas que ocupa el vehiculo mas
+   ; la casilla libre a la que se va a desplazar   
    ld HL, COLOR_CASILLAS
    ld A, (IX+0)   ; Posicion de la casilla
    ld B, 0
    ld C, A
+   ; Si vamos hacia arriba, el buffer empieza en casilla - 6
+   ld A, (DIR_ANIM)
+   cp DIR_ARRIBA
+   jp NZ, AnimacionVehiculoMovimiento_2CasillasVerticalAbajo
+   ld A, C
+   sub 6
+   ld C, A
+AnimacionVehiculoMovimiento_2CasillasVerticalAbajo:
    add HL, BC
    add HL, BC     ; HL apunta al sprite de la primera casilla que ocupa el vehiculo
    ld E, (HL)
    inc HL
    ld D, (HL)
    push DE        ; Guardamos el sprite de la casilla 1
-   ld BC, 11      ; La segunda casilla esta a 11 bytes de la primera en la tabla!
+   ld BC, 11      ; La siguiente casilla esta a 11 bytes de la primera en la tabla!
    add HL, BC     ; Puntero al sprite de la casilla 2
    ld E, (HL)
    inc HL
    ld D, (HL)
    push DE        ; Guardamos el sprite de la casilla 2
+   add HL, BC     ; Puntero al sprite de la casilla 3
+   ld E, (HL)
+   inc HL
+   ld D, (HL)
+   push DE        ; Guardamos el sprite de la casilla 3
 
-   ; Pintamos las dos casillas del suelo sacando los punteros de la pila.
-   ; Como la segunda casilla es la primera en la pila, las pintamos
-   ; en ese orden (primero la segunda, despues la primera)
+
+   ; Pintamos las tres casillas del suelo sacando los punteros de la pila.
+   pop HL         ; El sprite de la casilla 3 en HL
+   ld DE, DOBLE_BUFFER+7*28*2 ; Inicio de la tercera casilla
+   call Copia1Casilla
    pop HL         ; El sprite de la casilla 2 en HL
    ld DE, DOBLE_BUFFER+7*28 ; Inicio de la segunda casilla
    call Copia1Casilla
@@ -797,14 +813,22 @@ AnimacionVehiculoMovimiento_PintaVertical2Casillas:
    inc BC
    ld A, (BC)
    ld H, A        ; HL = origen del sprite
-   ld A, 0        ; Pintar sin desplazamiento
-   call Copia2CasillasMask  ; HL -> DOBLE_BUFFER
+   ld A, (OFFSET_ANIM_ACTUAL) ; Pintar con el desplazamiento actual
+   call Copia2CasillasMaskOffsetVert  ; HL -> DOBLE_BUFFER
 
    ; Paso 3: volcar DOBLE_BUFFER en pantalla
    ; Obtener la posicion en memoria de video de la primera casilla del vehiculo
    ld HL, POS_CASILLAS  ; Lista de posiciones de memoria de video de las casillas
    ld D, 0
    ld E, (IX+0)   ; Casilla ocupada por el coche
+   ; Si vamos hacia arriba, el buffer empieza en casilla - 6
+   ld A, (DIR_ANIM)
+   cp DIR_ARRIBA
+   jp NZ, AnimacionVehiculoMovimiento_2CasillasVuelcaAbajo
+   ld A, E
+   sub 6
+   ld E, A
+AnimacionVehiculoMovimiento_2CasillasVuelcaAbajo:
    add HL, DE
    add HL, DE     ; Posicion de memoria de video de la casilla del coche
    ld E, (HL)
@@ -813,8 +837,39 @@ AnimacionVehiculoMovimiento_PintaVertical2Casillas:
    ex DE, HL      ; HL = memoria de video de la casilla a pintar
    ld DE, DOBLE_BUFFER  ; Origen del sprite
    call VSync     ; Ojo, esperamos al retrazo de la pantalla
-   ld A, 28*2     ; 3 casillas de alto
+   ld A, 28*3     ; 3 casillas de alto
    call PintaBloque14
+
+   ; Incrementamos el offset actual si no hemos llegado ya al final
+   ; o lo reseteamos en caso contrario
+   ; Primero guardamos la direccion actual en E para comprobarla despues
+   ld A, (DIR_ANIM)
+   ld E, A 
+   call ActualizaOffsetAnimacion  
+
+   ; Si ya hemos terminado la animacion, actualizamos
+   ; la posicion del vehiculo y la matriz del tablero.
+   ld A, (DIR_ANIM)
+   cp DIR_STOP    ; Fin?
+   ret NZ         ; No ha terminado la animacion, salimos
+   ; Seguimos por aqui porque DIR_ANIM es DIR_STOP y 
+   ; la animacion ya ha terminado.
+   ; En E tenemos la direccion en la que iba el vehiculo 
+   ; antes de que la actualizara ActualizaOffsetAnimacion
+   ; Si vamos hacia arriba, decrementamos
+   ld A, E
+   cp DIR_ARRIBA
+   jp Z, AnimacionVehiculoMovimiento_2CasillasVerticalDecrementa
+   ld A, (IX+0)   ; Actualizamos la posicion del vehiculo (derecha = incrementa)
+   add A, 6 
+   ld (IX+0), A 
+   call ActualizaMatrizTablero
+   ret
+AnimacionVehiculoMovimiento_2CasillasVerticalDecrementa:
+   ld A, (IX+0)   ; Actualizamos la posicion del vehiculo (izquierda = decrementa)
+   sub 6 
+   ld (IX+0), A 
+   call ActualizaMatrizTablero
    ret
 
 AnimacionVehiculoMovimiento_Fin:
