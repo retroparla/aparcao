@@ -33,6 +33,10 @@ AnimacionVehiculoActivo_Frame1:
    jp NZ, AnimacionVehiculoActivo_Frame1Cont
    ld A, CURSOR_SELECCIONADO
    ld (MODO_CURSOR), A 
+   ; Fin de la animacion de vehiculo activo.
+   ; Volvemos a mostrar el cursor alrededor del vehiculo.
+   ld A, (VEHICULO_SELECCIONADO)
+   call SeleccionaVehiculo
    ret 
 AnimacionVehiculoActivo_Frame1Cont:
    ld A, 0
@@ -505,12 +509,18 @@ AnimacionVehiculoMovimiento_3CasillasVuelcaDerecha:
    inc A 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   inc A
+   ld (POS_CURSOR), A
    ret
 AnimacionVehiculoMovimiento_3CasillasDecrementa:
    ld A, (IX+0)   ; Actualizamos la posicion del vehiculo (izquierda = decrementa)
    dec A 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   dec A
+   ld (POS_CURSOR), A
    ret
 
 AnimacionVehiculoMovimiento_PintaHorizontal2Casillas:
@@ -620,12 +630,18 @@ AnimacionVehiculoMovimiento_2CasillasVuelcaDerecha:
    inc A 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   inc A
+   ld (POS_CURSOR), A
    ret
 AnimacionVehiculoMovimiento_2CasillasDecrementa:
    ld A, (IX+0)   ; Actualizamos la posicion del vehiculo (izquierda = decrementa)
    dec A 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   dec A
+   ld (POS_CURSOR), A
    ret
 
 AnimacionVehiculoMovimiento_PintaVertical:
@@ -750,12 +766,18 @@ AnimacionVehiculoMovimiento_3CasillasVuelcaAbajo:
    add A, 6 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   add A, 6
+   ld (POS_CURSOR), A
    ret
 AnimacionVehiculoMovimiento_3CasillasVerticalDecrementa:
    ld A, (IX+0)   ; Actualizamos la posicion del vehiculo (izquierda = decrementa)
    sub 6 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   sub 6
+   ld (POS_CURSOR), A
    ret
 
 AnimacionVehiculoMovimiento_PintaVertical2Casillas:
@@ -864,12 +886,18 @@ AnimacionVehiculoMovimiento_2CasillasVuelcaAbajo:
    add A, 6 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   add A, 6
+   ld (POS_CURSOR), A
    ret
 AnimacionVehiculoMovimiento_2CasillasVerticalDecrementa:
    ld A, (IX+0)   ; Actualizamos la posicion del vehiculo (izquierda = decrementa)
    sub 6 
    ld (IX+0), A 
    call ActualizaMatrizTablero
+   ld A, (POS_CURSOR)   ; Actualizamos la posicion del cursor
+   sub 6
+   ld (POS_CURSOR), A
    ret
 
 AnimacionVehiculoMovimiento_Fin:

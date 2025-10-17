@@ -49,9 +49,33 @@ DB 27, 1, 12
 Nivel1:
 DB 1           ; Nivel
 DB 5           ; Numero de coches
-DB 18, 0, 1    ; Coche 1 (rojo)
-DB 5, 1, 2     ; Coche 2
+DB 12, 0, 1    ; Coche 1 (rojo)
+DB 4, 0, 4     ; Coche 2
 DB 2, 1, 13    ; Coche 3
-DB 24, 0, 14   ; Coche 4
+DB 18, 0, 14   ; Coche 4
 DB 23, 1, 15   ; Coche 5
 
+Nivel2:
+DB 1           ; Nivel
+DB 6           ; Numero de coches
+DB 15, 0, 1    ; Coche 1 (rojo)
+DB 21, 1, 4     ; Coche 2
+DB 28, 0, 5    ; Coche 3
+DB 2, 1, 15   ; Coche 4
+DB 18, 0, 13   ; Coche 5
+DB 11, 1, 14   ; Coche 6
+
+
+Nivel3:
+DB 1           ; Nivel
+DB 10           ; Numero de coches
+DB 12, 0, 1    ; Coche 1 (rojo)
+DB 0, 1, 4     ; Coche 2
+DB 1, 1, 5    ; Coche 3
+DB 2, 0, 6     ; Coche 4
+DB 8, 0, 7    ; Coche 5
+DB 4, 1, 8    ; Coche 6
+DB 14, 1, 9    ; Coche 7
+DB 26, 1, 10   ; Coche 8
+DB 22, 1, 11   ; Coche 9
+DB 15, 1, 14   ; Coche 10
