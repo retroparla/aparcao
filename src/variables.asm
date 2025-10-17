@@ -173,3 +173,4 @@ DOBLE_BUFFER DS 1568 ; 56x28 (4 casillas horizontales) o 14x112 (4 verticales)
 ; dos o tres casillas en vertical u horizontal.
 COPIA_VEHICULO DS 588   ; 7x84 bytes o 21x28 bytes
 
+LAST:

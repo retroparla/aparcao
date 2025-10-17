@@ -5,7 +5,7 @@ INCLUDE "constantes.asm"
 InicioCodigo:
    di ; Deshabilita interrupciones y el firmware del CPC
 
-   ld SP, #AAAA      ; Pila 
+   ld SP, #C000    ; Pila 
 
    ; Inicializacion paleta, borde, modo de video
    ld HL, PALETA
