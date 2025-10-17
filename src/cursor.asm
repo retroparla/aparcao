@@ -46,7 +46,7 @@ Seleccion2V:
    ld (IX+3), 1   ; Vertical
    push HL
    ld A, 28*2     ; 2 casillas
-   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   ld DE, DOBLE_BUFFER  ; Guardamos aqui la captura de pantalla 
    call CopiaBloque14Pantalla
    pop HL
    push HL
@@ -93,7 +93,7 @@ Seleccion2H:
    ld (IX+2), 28  ; Anchura del area (2 casillas)
    ld (IX+3), 0   ; Horizontal
    push HL
-   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   ld DE, DOBLE_BUFFER  ; Guardamos aqui la captura de pantalla 
    call CopiaBloque28Pantalla
    pop HL
    push HL
@@ -141,7 +141,7 @@ Seleccion3V:
    ld (IX+3), 1   ; Vertical
    push HL
    ld A, 28*3    ; 3 casillas
-   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   ld DE, DOBLE_BUFFER  ; Guardamos aqui la captura de pantalla 
    call CopiaBloque14Pantalla
    pop HL
    push HL
@@ -188,7 +188,7 @@ Seleccion3H:
    ld (IX+2), 42  ; Anchura del area (3 casillas)
    ld (IX+3), 0   ; Horizontal
    push HL
-   ld DE, COPIA_VEHICULO  ; Guardamos aqui la captura de pantalla 
+   ld DE, DOBLE_BUFFER  ; Guardamos aqui la captura de pantalla 
    call CopiaBloque42Pantalla
    pop HL
    push HL

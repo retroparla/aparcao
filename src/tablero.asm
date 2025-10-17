@@ -363,7 +363,7 @@ RepintaCasilla_Vacia:
 RestauraVehiculo:
    ; El cursor estaba sobre un coche y ha salido de el. Restauramos el sprite
    ; del coche usando la captura en COPIA_VEHICULO para borra las marcas de seleccion.
-   ld DE, COPIA_VEHICULO
+   ld DE, DOBLE_BUFFER
    ld IX, RESTAURA_VEHICULO
    ld L, (IX+0)   ; Posicion en memoria de video
    ld H, (IX+1)   

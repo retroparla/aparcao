@@ -90,24 +90,13 @@ VSync_Bucle:
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
 PintaBloque14:
-         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
-         ldi         ; Copiamos los 14 pixels (7 bytes) de ancho
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ld BC, #7F9 ; Primer pixel de la siguiente linea (#800 - 7 bytes) 
-         ex DE, HL   ; Ahora, destino en memoria de video en HL
-         add HL, BC
-         jp NC, PintaBloque14_SiguienteLinea
-         ld BC, #C050
-         add HL, BC
-PintaBloque14_SiguienteLinea
-         dec A
-         jp NZ, PintaBloque14
-         ret          
+      ld (COPIA_ALTO), A
+      ld A, 7    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7F9 ; #800-ancho
+      call PintaBloque
+      ret
+      
 
 ; ***********************************************************
 ; PintaBloque28: pinta un sprite de 28 pixels de ancho
@@ -118,34 +107,30 @@ PintaBloque14_SiguienteLinea
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
 PintaBloque28:
-         ld A, 28
-PintaBloque28_Bucle:
-         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
-         ldi         ; Copiamos los 28 pixels (14 bytes) de ancho
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi         
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi         
-         ld BC, #7F2 ; Primer pixel de la siguiente linea (#800 - 14 bytes) 
-         ex DE, HL   ; Ahora, destino en memoria de video en HL
-         add HL, BC
-         jp NC, PintaBloque28_SiguienteLinea
-         ld BC, #C050
-         add HL, BC
-PintaBloque28_SiguienteLinea
-         dec A
-         jp NZ, PintaBloque28_Bucle
-         ret              
-
+      ld A, 14    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28    ; Alto
+      ld (COPIA_ALTO), A
+      ld BC, #7F2 ; #800-ancho
+      call PintaBloque
+      ret
+           
+; ***********************************************************
+; PintaBloque56: pinta un sprite de 56 pixels de ancho
+; y 28 lineas de alto (usado para pintar coches horizontales
+; de 3 casillas moviendose)
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque56:
+      ld A, 28    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28    ; Alto
+      ld (COPIA_ALTO), A
+      ld BC, #7E4 ; #800-ancho
+      call PintaBloque
+      ret
 
 ; ***********************************************************
 ; PintaBloque42: pinta un sprite de 42 pixels de ancho
@@ -156,40 +141,88 @@ PintaBloque28_SiguienteLinea
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
 PintaBloque42:
-         ld A, 28
-PintaBloque42_Bucle:
+      ld A, 21    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld A, 28    ; Alto
+      ld (COPIA_ALTO), A
+      ld BC, #7EB ; #800-ancho
+      call PintaBloque
+      ret
+
+; ***********************************************************
+; PintaBloque: pinta un sprite de COPIA_ANCHO pixels de ancho
+; y A lineas de alto (usado para pintar coches horizontales
+; de 2 casillas)
+; BC: #800 - ancho
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque:
+         push BC     ; Guardamos contador de bytes
+PintaBloque_Bucle:
          ex DE, HL   ; HL origen del sprite, DE destino en pantalla
-         ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi         
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi   
-         ldi         
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi          
-         ld BC, #7EB ; Primer pixel de la siguiente linea (#800 - 21 bytes) 
+         ld A, (COPIA_ANCHO)
+         ld C, A
+         ld B, 0
+         ldir        ; B = B - 1
          ex DE, HL   ; Ahora, destino en memoria de video en HL
-         add HL, BC
-         jp NC, PintaBloque42_SiguienteLinea
+         pop BC 
+         add HL, BC  ; HL + #800 - ancho
+         push BC
+         jp NC, PintaBloque_SiguienteLinea
          ld BC, #C050
          add HL, BC
-PintaBloque42_SiguienteLinea
+PintaBloque_SiguienteLinea
+         ld A, (COPIA_ALTO)
          dec A
-         jp NZ, PintaBloque42_Bucle
-         ret   
+         jp Z, PintaBloque_Fin
+         ld (COPIA_ALTO), A 
+         jp PintaBloque_Bucle
+PintaBloque_Fin:
+         pop BC
+         ret
+
+
+; ***********************************************************
+; PintaBloqueMask: imprime sprite de (COPIA_ANCHO) pixels de ancho 
+; y A lineas de alto usando la tabla de mascaras.
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloqueMask:
+   push BC     ; Guarda #800-ancho
+PintaBloqueMask_Loop:
+   ld BC, TABLA_MASCARAS
+   ld A, (COPIA_ANCHO)
+PintaBloqueMask_Linea:
+   push AF      ; Guarda el contador de pixels
+   ld A, (DE)   ; Byte de pantalla en A
+   ld C, A      ; B no varia, C es el indice en la tabla
+   ld A, (BC)   ; Traemos el valor de la tabla
+   and (HL)     ; AND con mascara
+   or C         ; OR con sprite
+   ld (HL), A   ; Volcamos a pantalla
+   inc DE       ; Siguiente byte en sprite
+   inc HL       ; Siguiente pixel en pantalla
+   pop AF      ; Recupera contador de pixels
+   dec A        ; Fin de linea?
+   jp NZ, PintaBloqueMask_Linea
+   pop BC       ; Recuperamos #800-ancho
+   add HL, BC   ; HL = HL + 800-ancho
+   push BC      ; Y lo volvemos a guardar
+   jp NC, PintaBloqueMask_SiguienteLinea
+   ld BC, #C050
+   add HL, BC
+PintaBloqueMask_SiguienteLinea
+   ld A, (COPIA_ALTO)
+   dec A
+   ld (COPIA_ALTO), A
+   jp NZ, PintaBloqueMask_Loop
+   pop BC       ; Dejamos la pila vacia
+   ret
+
 
 
 ; ***********************************************************
@@ -201,84 +234,13 @@ PintaBloque42_SiguienteLinea
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
 PintaBloque14Mask:
-   ld BC, TABLA_MASCARAS
-   ex AF, AF'  ; Preservamos A (alto del bloque)
+      ld (COPIA_ALTO), A
+      ld A, 7    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7F9 ; #800-ancho
+      call PintaBloqueMask
+      ret
 
-   ; Desenrollamos la rutina de copiado de una linea (7 bytes)
-   ; Primer byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Segundo byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Tercer byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Cuarto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla      
-   ; Quinto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Sexto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Septimo byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-
-   ld BC, #7F9 ; Primer pixel de la siguiente linea (#800 - 7 bytes) 
-   add HL, BC
-   jp NC, PintaBloque14Mask_SiguienteLinea
-   ld BC, #C050
-   add HL, BC
-PintaBloque14Mask_SiguienteLinea
-   ex AF, AF'  ; Recuperamos contador de lineas
-   dec A
-   jp NZ, PintaBloque14Mask
-   ret
 
 ; ***********************************************************
 ; PintaBloque28Mask: imprime sprite de 28 pixels de ancho 
@@ -290,147 +252,13 @@ PintaBloque14Mask_SiguienteLinea
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
 PintaBloque28Mask:
-   ld BC, TABLA_MASCARAS
-   ex AF, AF'  ; Preservamos A (alto del bloque)
+      ld (COPIA_ALTO), A
+      ld A, 14    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7F2 ; #800-ancho
+      call PintaBloqueMask
+      ret
 
-   ; Desenrollamos la rutina de copiado de una linea (14 bytes)
-   ; Primer byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Segundo byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Tercer byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Cuarto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla      
-   ; Quinto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Sexto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Septimo byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 8 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 9 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 10 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 11 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 12 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 13 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 14 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-
-   ld BC, #7F2 ; Primer pixel de la siguiente linea (#800 - 14 bytes) 
-   add HL, BC
-   jp NC, PintaBloque28Mask_SiguienteLinea
-   ld BC, #C050
-   add HL, BC
-PintaBloque28Mask_SiguienteLinea
-   ex AF, AF'  ; Recuperamos contador de lineas
-   dec A
-   jp NZ, PintaBloque28Mask
-   ret
 
 
 ; ***********************************************************
@@ -443,210 +271,12 @@ PintaBloque28Mask_SiguienteLinea
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
 PintaBloque42Mask:
-   ld BC, TABLA_MASCARAS
-   ex AF, AF'  ; Preservamos A (alto del bloque)
-
-   ; Desenrollamos la rutina de copiado de una linea (21 bytes)
-   ; Primer byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Segundo byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Tercer byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Cuarto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla      
-   ; Quinto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Sexto byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; Septimo byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 8 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 9 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 10 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 11 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 12 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 13 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 14 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 15 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 16 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 17 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 18 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 19 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 20 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-   ; 21 byte
-   ld A, (DE)   ; Byte de pantalla en A
-   ld C, A      ; B no varia, C es el indice en la tabla
-   ld A, (BC)   ; Traemos el valor de la tabla
-   and (HL)     ; AND con mascara
-   or C         ; OR con sprite
-   ld (HL), A   ; Volcamos a pantalla
-   inc DE       ; Siguiente byte en sprite
-   inc HL       ; Siguiente pixel en pantalla
-
-   ld BC, #7EB ; Primer pixel de la siguiente linea (#800 - 21 bytes) 
-   add HL, BC
-   jp NC, PintaBloque42Mask_SiguienteLinea
-   ld BC, #C050
-   add HL, BC
-PintaBloque42Mask_SiguienteLinea
-   ex AF, AF'  ; Recuperamos contador de lineas
-   dec A
-   jp NZ, PintaBloque42Mask
-   ret
+      ld (COPIA_ALTO), A
+      ld A, 21    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7EB ; #800-ancho
+      call PintaBloqueMask
+      ret
 
 
 ; ***********************************************************
@@ -792,27 +422,46 @@ PintaBloque2x4Mask_SiguienteLinea
 
 
 ; ***********************************************************
+; CopiaBloquePantalla: copia en DE la region 
+; de la pantalla apuntada por HL con un ancho de COPIA_ANCHO
+; pixels y un alto de COPIA_ALTO lineas
+; ***********************************************************
+CopiaBloquePantalla:
+         push BC     ; Guardamos contador de bytes
+CopiaBloquePantalla_Bucle:
+         ld A, (COPIA_ANCHO)
+         ld C, A
+         ld B, 0
+         ldir        ; B = B - 1
+         pop BC 
+         add HL, BC  ; HL + #800 - ancho
+         push BC
+         jp NC, CopiaBloquePantalla_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+CopiaBloquePantalla_SiguienteLinea
+         ld A, (COPIA_ALTO)
+         dec A
+         jp Z, CopiaBloquePantalla_Fin
+         ld (COPIA_ALTO), A 
+         jp CopiaBloquePantalla_Bucle
+CopiaBloquePantalla_Fin:
+         pop BC
+         ret
+
+
+; ***********************************************************
 ; CopiaBloque14Pantalla: copia en DE la region 
 ; de la pantalla apuntada por HL con un ancho de 14 pixels
 ; (7 bytes) y un alto de A lineas
 ; ***********************************************************
 CopiaBloque14Pantalla:
-      ldi         ; Copiamos los 14 pixels (7 bytes) de ancho
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ld BC, #7F9 ; Primer pixel de la siguiente linea (#800 - 7 bytes) 
-      add HL, BC
-      jp NC, CopiaBloque14Pantalla_SiguienteLinea
-      ld BC, #C050
-      add HL, BC
-CopiaBloque14Pantalla_SiguienteLinea
-      dec A
-      jp NZ, CopiaBloque14Pantalla
-      ret     
+      ld (COPIA_ALTO), A
+      ld A, 7    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7F9 ; #800-ancho
+      call CopiaBloquePantalla
+      ret
 
 
 ; ***********************************************************
@@ -822,30 +471,12 @@ CopiaBloque14Pantalla_SiguienteLinea
 ; ***********************************************************
 CopiaBloque28Pantalla:
       ld A, 28
-CopiaBloque28Pantalla_Bucle:      
-      ldi         ; Copiamos los 28 pixels (14 bytes) de ancho
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi      
-      ld BC, #7F2 ; Primer pixel de la siguiente linea (#800 - 14 bytes) 
-      add HL, BC
-      jp NC, CopiaBloque28Pantalla_SiguienteLinea
-      ld BC, #C050
-      add HL, BC
-CopiaBloque28Pantalla_SiguienteLinea
-      dec A
-      jp NZ, CopiaBloque28Pantalla_Bucle
-      ret     
+      ld (COPIA_ALTO), A
+      ld A, 14    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7F2 ; #800-ancho
+      call CopiaBloquePantalla
+      ret
 
 
 ; ***********************************************************
@@ -855,37 +486,14 @@ CopiaBloque28Pantalla_SiguienteLinea
 ; ***********************************************************
 CopiaBloque42Pantalla:
       ld A, 28
-CopiaBloque42Pantalla_Bucle:      
-      ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi
-      ldi            
-      ld BC, #7EB ; Primer pixel de la siguiente linea (#800 - 21 bytes) 
-      add HL, BC
-      jp NC, CopiaBloque42Pantalla_SiguienteLinea
-      ld BC, #C050
-      add HL, BC
-CopiaBloque42Pantalla_SiguienteLinea
-      dec A
-      jp NZ, CopiaBloque42Pantalla_Bucle
-      ret     
+      ld (COPIA_ALTO), A
+      ld A, 21    ; Ancho
+      ld (COPIA_ANCHO), A
+      ld BC, #7EB ; #800-ancho
+      call CopiaBloquePantalla
+      ret
+
+
 
 
 ; ***********************************************************
@@ -1140,53 +748,4 @@ CopiaCasillasMaskOffset_BucleAncho:
 
 
 
-; ***********************************************************
-; PintaBloque56: pinta un sprite de 56 pixels de ancho
-; y 28 lineas de alto (usado para pintar coches horizontales
-; de 3 casillas moviendose)
-; HL: destino en memoria de video
-; DE: origen del sprite
-; Modifica: DE, BC, HL, A
-; ***********************************************************
-PintaBloque56:
-         ld A, 28
-PintaBloque56_Bucle:
-         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
-         ldi         ; Copiamos los 42 pixels (21 bytes) de ancho
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi         
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi   
-         ldi         
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi      
-         ldi         
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi
-         ldi    
-         ld BC, #7E4 ; Primer pixel de la siguiente linea (#800 - 28 bytes) 
-         ex DE, HL   ; Ahora, destino en memoria de video en HL
-         add HL, BC
-         jp NC, PintaBloque56_SiguienteLinea
-         ld BC, #C050
-         add HL, BC
-PintaBloque56_SiguienteLinea
-         dec A
-         jp NZ, PintaBloque56_Bucle
-         ret   
+

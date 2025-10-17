@@ -25,8 +25,8 @@ img2cpc -fwp $PALETA -of asm -m 0 -o src/gCasillas -abn -nt -bn Casilla -h 28 -w
 # Genera el codigo correspondiente al borde del tablero
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gBordillo -abn -nt -bn Bordillo -h 4 -w 2 data/bordillo.png
 
-# # Genera el asm correspondiente a la fuente para letras y numeros
-# img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png
+# Genera el asm correspondiente a la fuente para letras y numeros
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png
 # img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuenteColores -abn -bn FuenteColores -h 16 -w 8 data/fuenteColores.png
 
 # # Genera el asm correspondiente a los enemigos
