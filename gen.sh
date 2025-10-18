@@ -26,7 +26,14 @@ img2cpc -fwp $PALETA -of asm -m 0 -o src/gCasillas -abn -nt -bn Casilla -h 28 -w
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gBordillo -abn -nt -bn Bordillo -h 4 -w 2 data/bordillo.png
 
 # Genera el asm correspondiente a la fuente para letras y numeros
-img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png
+# img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuenteMini -abn -bn FuenteMini -h 8 -w 8 data/fuenteMini.png
+
+# Logo
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gAparcao -abn -nt -bn Aparcao -h 20 -w 56 data/aparcao.png
+# Señal
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gFlecha -abn -nt -bn Flecha -h 20 -w 18 data/flecha.png
+
 # img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuenteColores -abn -bn FuenteColores -h 16 -w 8 data/fuenteColores.png
 
 # # Genera el asm correspondiente a los enemigos

@@ -16,11 +16,51 @@ InicioCodigo:
    call ModoPantalla
 
    ; Fondo y borde verde
-   ld A, #f0
+   ld A, #c3;#f0
    call LimpiaPantalla
-   ld A, COLOR_GREEN
+   ld A, COLOR_WHITE
    call ColorBorde
 
+   ; Textos
+   ld HL, #C4B0 + 48
+   ld BC, TEXTO_SACALO
+   ld DE, FuenteMinitileset
+   call PintaTexto   
+   ld HL, #C460 + 56
+   ld BC, TEXTO_TILDE
+   ld DE, FuenteMinitileset
+   call PintaTexto   
+   ld HL, #C6E0 + 50
+   ld BC, TEXTO_NIVEL
+   ld DE, FuenteMinitileset
+   call PintaTexto 
+
+   ; Coche
+   ld HL, #C550 + 56
+   ld DE, Coche2H_00
+   ld A, 28
+   call PintaBloque28Mask
+
+   ; Logo
+   ld A, 28    ; Ancho
+   ld (COPIA_ANCHO), A
+   ld A, 20    ; Alto
+   ld (COPIA_ALTO), A
+   ld BC, #7E4; #800-ancho
+   ld DE, Aparcao
+   ld HL, #C0A0 + 50
+   call PintaBloque
+
+   ; Flecha
+   ld HL, #DAD0 + 50
+   ld DE, Flecha
+   ld A, 20
+   ld (COPIA_ALTO), A
+   ld A, 9
+   ld (COPIA_ANCHO), A
+   ld BC, #7F7
+   call PintaBloqueMask
+   
 IniciaJuego:
 
 
@@ -183,5 +223,7 @@ INCLUDE "gCoches3Vbis.asm"
 INCLUDE "gSeleccion.asm"
 INCLUDE "gCasillas.asm"
 INCLUDE "gBordillo.asm"
-INCLUDE "gFuente.asm"
+INCLUDE "gFuenteMini.asm"
+INCLUDE "gAparcao.asm"
+INCLUDE "gFlecha.asm"
 INCLUDE "variables.asm"  

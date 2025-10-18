@@ -186,7 +186,7 @@ PintaBloque_Fin:
 
 ; ***********************************************************
 ; PintaBloqueMask: imprime sprite de (COPIA_ANCHO) pixels de ancho 
-; y A lineas de alto usando la tabla de mascaras.
+; y COPIA_ALTO lineas de alto usando la tabla de mascaras.
 ; HL: destino en memoria de video
 ; DE: origen del sprite
 ; Modifica: DE, BC, HL, A

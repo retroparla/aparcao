@@ -103,23 +103,23 @@ COLOR_CASILLAS:
 
 ; Listado de sprites de los coches (horizontales y verticales)
 SPRITES_HORIZONTALES:
-   DW Coche2H_00, Coche2H_01, Coche2H_02, Coche2H_03, Coche2H_04, Coche2H_05, Coche2H_06 
-   DW Coche2H_07, Coche2H_08, Coche2H_09, Coche2H_10, Coche2H_11, Coche2H_12
+   DW 0, Coche2H_00, Coche2H_01, Coche2H_02, Coche2H_03, Coche2H_04, Coche2H_05, Coche2H_06 
+   DW Coche2H_07, Coche2H_08, Coche2H_09, Coche2H_10, Coche2H_11
    DW Coche3H_0, Coche3H_1, Coche3H_2, Coche3H_3
 
 SPRITES_HORIZONTALES_2:    ; Segundo frame de la animacion
-   DW Coche2Hbis_00, Coche2Hbis_01, Coche2Hbis_02, Coche2Hbis_03, Coche2Hbis_04, Coche2Hbis_05, Coche2Hbis_06 
-   DW Coche2Hbis_07, Coche2Hbis_08, Coche2Hbis_09, Coche2Hbis_10, Coche2Hbis_11, Coche2Hbis_12
+   DW 0, Coche2Hbis_00, Coche2Hbis_01, Coche2Hbis_02, Coche2Hbis_03, Coche2Hbis_04, Coche2Hbis_05, Coche2Hbis_06 
+   DW Coche2Hbis_07, Coche2Hbis_08, Coche2Hbis_09, Coche2Hbis_10, Coche2Hbis_11
    DW Coche3Hbis_0, Coche3Hbis_1, Coche3Hbis_2, Coche3Hbis_3
 
 SPRITES_VERTICALES:
-   DW Coche2V_00, Coche2V_01, Coche2V_02, Coche2V_03, Coche2V_04, Coche2V_05, Coche2V_06 
-   DW Coche2V_07, Coche2V_08, Coche2V_09, Coche2V_10, Coche2V_11, Coche2V_12
+   DW 0, Coche2V_00, Coche2V_01, Coche2V_02, Coche2V_03, Coche2V_04, Coche2V_05, Coche2V_06 
+   DW Coche2V_07, Coche2V_08, Coche2V_09, Coche2V_10, Coche2V_11
    DW Coche3V_0, Coche3V_1, Coche3V_2, Coche3V_3
 
 SPRITES_VERTICALES_2:      ; Segundo frame de la animacion
-   DW Coche2Vbis_00, Coche2Vbis_01, Coche2Vbis_02, Coche2Vbis_03, Coche2Vbis_04, Coche2Vbis_05, Coche2Vbis_06 
-   DW Coche2Vbis_07, Coche2Vbis_08, Coche2Vbis_09, Coche2Vbis_10, Coche2Vbis_11, Coche2Vbis_12
+   DW 0, Coche2Vbis_00, Coche2Vbis_01, Coche2Vbis_02, Coche2Vbis_03, Coche2Vbis_04, Coche2Vbis_05, Coche2Vbis_06 
+   DW Coche2Vbis_07, Coche2Vbis_08, Coche2Vbis_09, Coche2Vbis_10, Coche2Vbis_11
    DW Coche3Vbis_0, Coche3Vbis_1, Coche3Vbis_2, Coche3Vbis_3
 
 ; Estado actual de las teclas pulsadas
@@ -134,9 +134,14 @@ RANDSEED DW #475F
 ; Buffer de memoria usado para guardar el fondo al pintar el texto de salir del juego
 BUFFER_PANTALLA DS 80*16   ; 80 bytes por linea * 16 lineas
 
+; Textos
+TEXTO_NIVEL DB "NIVEL", 64, 55, #FF
+TEXTO_TILDE DB 97, #FF
+TEXTO_SACALO DB 94, "SACALO", 95, #FF
+
 LAST_TABLA_MASCARAS:
 
-ORG #A000   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+ORG #9900   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
                ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
 TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
                DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
