@@ -8,8 +8,8 @@ DEFB #cc
 
 ; Tile Bordillo_1 - 2x4 pixels, 1x4 bytes.
 Bordillo_1:
-DEFB #ff
-DEFB #ff
-DEFB #ff
-DEFB #ff
+DEFB #3f
+DEFB #3f
+DEFB #3f
+DEFB #3f
 

@@ -16,10 +16,13 @@ InicioCodigo:
    call ModoPantalla
 
    ; Fondo y borde verde
-   ld A, #c3;#f0
+   ld A, 0
    call LimpiaPantalla
    ld A, COLOR_WHITE
    call ColorBorde
+
+   ; Menu principal
+   call MenuPrincipal
 
    ; Textos
    ld HL, #C4B0 + 48
@@ -212,6 +215,7 @@ INCLUDE "animaciones.asm"
 INCLUDE "cursor.asm"
 INCLUDE "teclado.asm"
 INCLUDE "texto.asm"
+INCLUDE "menu.asm"
 INCLUDE "gCoches2H.asm"
 INCLUDE "gCoches2V.asm"
 INCLUDE "gCoches3H.asm"

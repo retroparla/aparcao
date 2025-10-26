@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-PALETA="7,0,2,6,8,9,10,11,12,13,14,15,18,24,25,26"
+PALETA="13,0,2,6,8,9,10,11,12,14,15,18,24,25,26"
 
 # Genera el asm correspondiente a los coches
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gCoches2H -abn -nt -bn Coche2H -h 28 -w 28 data/coches2H.png

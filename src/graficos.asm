@@ -183,6 +183,62 @@ PintaBloque_Fin:
          pop BC
          ret
 
+; ***********************************************************
+; PintaBloqueDoble: pinta un sprite de COPIA_ANCHO pixels de ancho
+; y A lineas de alto pintando dos veces cada pixel y cada linea.
+; BC: #800 - ancho
+; HL: destino en memoria de video
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloqueDoble:
+         push BC     ; Guardamos contador de bytes
+PintaBloqueDoble_Bucle:
+         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
+         ld A, (COPIA_ANCHO)
+         ld B, A
+      
+PintaBloqueDoble_BucleLinea:
+         ld A, (HL)  ; Byte original (2 pixels)
+         and %10101010
+         ld C, A     ; Duplicamos el primer pixel
+         sra C
+         or C
+         ld (DE), A  
+         inc DE
+         ld A, (HL)  ; Pixel original
+         and %01010101
+         ld C, A     ; Duplicamos el segundo pixel
+         sla C
+         or C
+         ld (DE), A 
+         inc DE  
+         inc HL 
+         djnz PintaBloqueDoble_BucleLinea
+
+         ex DE, HL   ; Ahora, destino en memoria de video en HL
+         ld BC, #800
+         add HL, BC
+         jp NC, PintaBloqueDoble_SiguienteLinea1
+         ld BC, #C050
+         add HL, BC
+PintaBloqueDoble_SiguienteLinea1:
+         pop BC 
+         add HL, BC  ; HL + #800 - ancho
+         push BC
+         jp NC, PintaBloqueDoble_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+PintaBloqueDoble_SiguienteLinea
+         ld A, (COPIA_ALTO)
+         dec A
+         jp Z, PintaBloqueDoble_Fin
+         ld (COPIA_ALTO), A 
+         jp PintaBloqueDoble_Bucle
+PintaBloqueDoble_Fin:
+         pop BC
+         ret
+
 
 ; ***********************************************************
 ; PintaBloqueMask: imprime sprite de (COPIA_ANCHO) pixels de ancho 
