@@ -24,6 +24,10 @@ InicioCodigo:
    ; Menu principal
    call MenuPrincipal
 
+   ; Borra pantalla
+   ld A, 0
+   call LimpiaPantalla
+
    ; Textos
    ld HL, #C4B0 + 48
    ld BC, TEXTO_SACALO

@@ -4,23 +4,23 @@ DEFW FuenteMini_00, FuenteMini_01, FuenteMini_02, FuenteMini_03, FuenteMini_04, 
 
 ; Tile FuenteMini_00 - 8x8 pixels, 4x8 bytes.
 FuenteMini_00:
-DEFB #95, #3f, #3f, #08
-DEFB #95, #2e, #3f, #08
-DEFB #95, #2e, #3f, #08
-DEFB #95, #2e, #3f, #08
-DEFB #95, #2e, #3f, #08
-DEFB #95, #2e, #3f, #08
-DEFB #95, #3f, #3f, #08
-DEFB #84, #0c, #0c, #08
+DEFB #15, #3f, #3f, #08
+DEFB #15, #2e, #3f, #08
+DEFB #15, #2e, #3f, #08
+DEFB #15, #2e, #3f, #08
+DEFB #15, #2e, #3f, #08
+DEFB #15, #2e, #3f, #08
+DEFB #15, #3f, #3f, #08
+DEFB #04, #0c, #0c, #08
 
 ; Tile FuenteMini_01 - 8x8 pixels, 4x8 bytes.
 FuenteMini_01:
-DEFB #00, #15, #2e, #00
-DEFB #00, #3f, #2e, #00
-DEFB #00, #1d, #2e, #00
-DEFB #00, #15, #2e, #00
-DEFB #00, #15, #2e, #00
-DEFB #00, #15, #2e, #00
+DEFB #00, #15, #2a, #00
+DEFB #00, #3f, #2a, #00
+DEFB #00, #1d, #2a, #00
+DEFB #00, #15, #2a, #00
+DEFB #00, #15, #2a, #00
+DEFB #00, #15, #2a, #00
 DEFB #00, #3f, #3f, #08
 DEFB #00, #0c, #0c, #08
 

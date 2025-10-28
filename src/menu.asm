@@ -23,116 +23,183 @@ MenuPrincipal:
    ld HL, #CAD0 + 12
    call PintaBloqueDoble
 
+   ; Bordillo superior
+   ld HL, #C050
+   ld BC, #E050
+   call MenuBordillo
+   ; Bordillo inferior
+   ld HL, #C730
+   ld BC, #E730
+   call MenuBordillo
+
+   ; RETROPARLA 2026
+   ld HL, #C690 + 10
+   ld BC, TEXTO_RETROPARLA
+   ld DE, FuenteMinitileset
+   call PintaTexto 
 
 MenuPrincipal_BucleAnimacion:
 
-   ; Fila superior
+   call VSync
    ld HL, #C140
    ld DE, Coche2H_00
    ld A, 28
    call PintaBloque28
-
-   ld HL, #C140+16
-   ld DE, Coche2H_01
-   ld A, 28
-   call PintaBloque28
-
-   ld HL, #C140+32
-   ld DE, Coche2H_02
-   ld A, 28
-   call PintaBloque28
-
-   ld HL, #C140+48
-   ld DE, Coche2H_03
-   ld A, 28
-   call PintaBloque28
-
-   ld HL, #C140+64
-   ld DE, Coche2H_04
-   ld A, 28
-   call PintaBloque28
-
-   ; Fila inferior
    ld HL, #C500
    ld DE, Coche2H_05
    ld A, 28
    call PintaBloque28
-
+     
+   call VSync
+   ld HL, #C140+16
+   ld DE, Coche2H_01
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+16
    ld DE, Coche2H_07
    ld A, 28
    call PintaBloque28
-
+   
+   call VSync
+   ld HL, #C140+32
+   ld DE, Coche2H_02
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+32
    ld DE, Coche2H_08
    ld A, 28
    call PintaBloque28
-
+   
+   call VSync
+   ld HL, #C140+48
+   ld DE, Coche2H_03
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+48
    ld DE, Coche2H_10
    ld A, 28
    call PintaBloque28
-
+   
+   call VSync
+   ld HL, #C140+64
+   ld DE, Coche2H_04
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+64
    ld DE, Coche2H_11
    ld A, 28
    call PintaBloque28
-
-
-
-
-
-   ; Fila superior
+   
+   call VSync
    ld HL, #C140
    ld DE, Coche2Hbis_00
    ld A, 28
    call PintaBloque28
-
-   ld HL, #C140+16
-   ld DE, Coche2Hbis_01
-   ld A, 28
-   call PintaBloque28
-
-   ld HL, #C140+32
-   ld DE, Coche2Hbis_02
-   ld A, 28
-   call PintaBloque28
-
-   ld HL, #C140+48
-   ld DE, Coche2Hbis_03
-   ld A, 28
-   call PintaBloque28
-
-   ld HL, #C140+64
-   ld DE, Coche2Hbis_04
-   ld A, 28
-   call PintaBloque28
-
-   ; Fila inferior
    ld HL, #C500
    ld DE, Coche2Hbis_05
    ld A, 28
    call PintaBloque28
 
+   call VSync
+   ld HL, #C140+16
+   ld DE, Coche2Hbis_01
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+16
    ld DE, Coche2Hbis_07
    ld A, 28
    call PintaBloque28
 
+   call VSync
+   ld HL, #C140+32
+   ld DE, Coche2Hbis_02
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+32
    ld DE, Coche2Hbis_08
    ld A, 28
    call PintaBloque28
-
+   
+   call VSync
+   ld HL, #C140+48
+   ld DE, Coche2Hbis_03
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+48
    ld DE, Coche2Hbis_10
    ld A, 28
    call PintaBloque28
-
+   
+   call VSync
+   ld HL, #C140+64
+   ld DE, Coche2Hbis_04
+   ld A, 28
+   call PintaBloque28
    ld HL, #C500+64
    ld DE, Coche2Hbis_11
    ld A, 28
    call PintaBloque28
+   
+   ; Esperamos la pulsacion de una tecla
+   ld BC, 1    ; Leemos una vez el teclado
+   call EsperaTecla
+   cp 0
+   jp Z, MenuPrincipal_BucleAnimacion
+   ret
 
-   jp MenuPrincipal_BucleAnimacion
+
+MenuBordillo:
+   push BC  ; Posicion inicial bordillo inferior
+   ; Bordillo superior
+   ld B, 20
+MenuBordillo_Superior:
+   push BC
+   ld DE, Bordillo_1
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   ld DE, Bordillo_1
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   ld DE, Bordillo_0
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   ld DE, Bordillo_0
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   pop BC
+   djnz MenuBordillo_Superior
+   pop HL   ; Posicion inicial bordillo inferior
+   ld B, 20
+MenuBordillo_Inferior:
+   push BC
+   ld DE, Bordillo_0
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   ld DE, Bordillo_0
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   ld DE, Bordillo_1
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   ld DE, Bordillo_1
+   push HL
+   call PintaBloque2x4
+   pop HL
+   inc HL
+   pop BC
+   djnz MenuBordillo_Inferior
    ret
