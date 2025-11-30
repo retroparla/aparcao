@@ -72,7 +72,7 @@ IniciaJuego:
 
 
 
-   ld HL, Nivel2
+   ld HL, Nivel1
    call InicializaNivel
    call ActualizaMatrizTablero
    call PintaBordillo
