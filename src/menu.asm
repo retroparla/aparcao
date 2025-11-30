@@ -203,3 +203,38 @@ MenuBordillo_Inferior:
    pop BC
    djnz MenuBordillo_Inferior
    ret
+
+
+MenuNiveles:
+
+   ; 1. PRINCIPIANTE
+   ld HL, #C280 + 12
+   ld BC, TEXTO_NIVEL_PRINCIPIANTE
+   ld DE, FuenteMinitileset
+   call PintaTexto 
+
+   ; 2. INTERMEDIO
+   ld HL, #C370 + 12
+   ld BC, TEXTO_NIVEL_INTERMEDIO
+   ld DE, FuenteMinitileset
+   call PintaTexto 
+
+   ; 3. AVANZADO
+   ld HL, #C460 + 12
+   ld BC, TEXTO_NIVEL_AVANZADO
+   ld DE, FuenteMinitileset
+   call PintaTexto 
+
+   ; 4. EXPERTO
+   ld HL, #C550 + 12
+   ld BC, TEXTO_NIVEL_EXPERTO
+   ld DE, FuenteMinitileset
+   call PintaTexto 
+
+MenuNiveles_BucleAnimacion:
+   ; Esperamos la pulsacion de una tecla
+   ld BC, 1    ; Leemos una vez el teclado
+   call EsperaTecla
+   cp 0
+   jp Z, MenuNiveles_BucleAnimacion
+   ret
