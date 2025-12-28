@@ -517,3 +517,45 @@ PintaVehiculo_Horizontal2Casillas:
    ld A, 28
    call PintaBloque28Mask
    ret
+
+
+; Pinta el numero del nivel actual, almacenado
+; en NIVEL_ACTUAL+0 en BCD
+PintaNumeroNivel:
+   ld A, (NIVEL_ACTUAL)
+   ; Primer digito
+   and %11110000              ; Nos quedamos solo con los 4 bits mas significativos
+   srl A                      ; 3 desplazamientos a la derecha
+   srl A                      ; para usar usar este numero como indice
+   srl A                      ; en el array de graficos de los digitos
+   ld B, 0                    
+   ld C, A
+   ld IY, FuenteMinitileset   ; Inicio del array de punteros a los graficos de los numeros
+   add IY, BC                 ; Avanzamos hasta el numero que representa 
+   ld E, (IY+0)               ; Cargamos la direccion de ese numero en DE
+   ld D, (IY+1)
+   ld HL, #C6E0 + 50 + 22
+   ld BC, #7FC ; #800-ancho
+   ld A, 8
+   ld (COPIA_ALTO), A
+   ld A, 4    ; Ancho
+   ld (COPIA_ANCHO), A
+   call PintaBloqueMask
+   ; Segundo digito
+   ld A, (NIVEL_ACTUAL)
+   and %00001111              ; Nos quedamos solo con los cuatro bits menos significativos
+   sla A                      ; Multiplicamos por dos para usar las
+   ld B, 0                    ; unidades como indice en el array 
+   ld C, A                    ; de punteros a los graficos de los numeros 
+   ld IY, FuenteMinitileset   ; Inicio del array de punteros a los graficos de los numeros
+   add IY, BC                 ; Avanzamos hasta el numero que representa 
+   ld E, (IY+0)               ; Cargamos la direccion de ese numero en DE
+   ld D, (IY+1)
+   ld HL, #C6E0 + 50 + 26
+   ld BC, #7FC ; #800-ancho
+   ld A, 8
+   ld (COPIA_ALTO), A
+   ld A, 4    ; Ancho
+   ld (COPIA_ANCHO), A
+   call PintaBloqueMask
+   ret

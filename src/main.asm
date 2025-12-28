@@ -96,6 +96,7 @@ IniciaJuego:
    call PintaBordillo
    call PintaTablero
    call PintaVehiculos
+   call PintaNumeroNivel
 
    call PintaCursor
 

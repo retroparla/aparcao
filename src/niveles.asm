@@ -47,7 +47,7 @@ DB 26, 1, 11
 DB 27, 1, 12
 
 Nivel1:
-DB 1           ; Nivel
+DB 1           ; Nivel en BCD
 DB 5           ; Numero de coches
 DB 12, 0, 1    ; Coche 1 (rojo)
 DB 4, 0, 4     ; Coche 2
@@ -56,7 +56,7 @@ DB 18, 0, 14   ; Coche 4
 DB 23, 1, 15   ; Coche 5
 
 Nivel2:
-DB 2           ; Nivel
+DB 2           ; Nivel en BCD
 DB 6           ; Numero de coches
 DB 15, 0, 1    ; Coche 1 (rojo)
 DB 21, 1, 2     ; Coche 2
@@ -66,7 +66,7 @@ DB 11, 1, 14   ; Coche 5
 DB 18, 0, 15   ; Coche 6
 
 Nivel3:
-DB 3           ; Nivel
+DB 3           ; Nivel en BCD
 DB 10           ; Numero de coches
 DB 12, 0, 1    ; Coche 1 (rojo)
 DB 0, 1, 2     ; Coche 2
@@ -164,7 +164,7 @@ DB 26, 1, 9
 DB 20, 0, 13
 
 Nivel10:
-DB 10
+DB #10
 DB 11
 DB 15, 0, 1
 DB 2, 0, 2
@@ -179,7 +179,7 @@ DB 1, 1, 13
 DB 31, 0, 14
 
 Nivel11:
-DB 11
+DB #11
 DB 10
 DB 12, 0, 1
 DB 3, 1, 2
@@ -193,7 +193,7 @@ DB 8, 1, 14
 DB 24, 0, 15
 
 Nivel12:
-DB 12
+DB #12
 DB 10
 DB 13, 0, 1
 DB 0, 0, 2
@@ -207,7 +207,7 @@ DB 17, 1, 15
 DB 33, 0, 16
 
 Nivel13:
-DB 13
+DB #13
 DB 14
 DB 12, 0, 1
 DB 1, 0, 2
@@ -225,7 +225,7 @@ DB 23, 1, 15
 DB 32, 0, 16
 
 Nivel14:
-DB 14
+DB #14
 DB 9
 DB 14, 0, 1
 DB 0, 0, 2
@@ -238,7 +238,7 @@ DB 9, 0, 13
 DB 26, 0, 14
 
 Nivel15:
-DB 15
+DB #15
 DB 14
 DB 15, 0, 1
 DB 1, 1, 2
@@ -256,7 +256,7 @@ DB 25, 0, 15
 DB 30, 0, 16
 
 Nivel16:
-DB 16
+DB #16
 DB 14
 DB 12, 0, 1
 DB 3, 1, 2
@@ -274,7 +274,7 @@ DB 25, 0, 13
 DB 31, 0, 14
 
 Nivel17:
-DB 17
+DB #17
 DB 14
 DB 12, 0, 1
 DB 3, 0, 2
@@ -292,7 +292,7 @@ DB 15, 1, 14
 DB 31, 0, 15
 
 Nivel18:
-DB 18
+DB #18
 DB 12
 DB 13, 0, 1
 DB 1, 1, 2
@@ -308,7 +308,7 @@ DB 20, 1, 15
 DB 33, 0, 16
 
 Nivel19:
-DB 19
+DB #19
 DB 11
 DB 12, 0, 1
 DB 2, 1, 2
@@ -323,7 +323,7 @@ DB 23, 1, 14
 DB 32, 0, 15
 
 Nivel20:
-DB 20
+DB #20
 DB 10
 DB 12, 0, 1
 DB 3, 1, 2
