@@ -15,6 +15,8 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
+MuestraMenuPrincipal:
+
    ; Fondo y borde verde
    ld A, 0
    call LimpiaPantalla
@@ -28,8 +30,17 @@ InicioCodigo:
    ld A, 0
    call LimpiaPantalla
 
-   ; Menu seleccion de nivel
+   ; Menu seleccion de nivel. 
+   ; NIVEL_DIFICULTAD tiene el nivel de dificultad
+   ; elegido por el jugador (0 ninguno, 1 principiante,
+   ; 2 intermedio, 3 avanzado, 4 experto)
    call MenuNiveles
+
+   ; Si A=0 el jugador no ha seleccionado ninguna opcion,
+   ; volvemos al menu principal. En caso contrario, el nivel
+   ; seleccionado ha quedado guardado en NIVEL_INICIAL
+   cp 0
+   jr Z, MuestraMenuPrincipal
 
    ; Borra pantalla
    ld A, 0
@@ -77,9 +88,9 @@ InicioCodigo:
    
 IniciaJuego:
 
-
-
-   ld HL, Nivel1
+   ; Dependiendo del nivel de dificultad elegido
+   ; empezamos en un determinado nivel del juego.
+   ld HL, (NIVEL_INICIAL)
    call InicializaNivel
    call ActualizaMatrizTablero
    call PintaBordillo

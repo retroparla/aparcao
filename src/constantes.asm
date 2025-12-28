@@ -48,10 +48,15 @@ KEY_P_MASK           EQU 3
 KEY_O_MASK           EQU 1
 ; Fila 5
 KEY_SPACE_MASK       EQU 7
+; Fila 7
+KEY_3_MASK           EQU 1
+KEY_4_MASK           EQU 0
 ; Fila 8
 KEY_A_MASK           EQU 5
 KEY_Q_MASK           EQU 3
 KEY_ESC_MASK         EQU 2
+KEY_2_MASK           EQU 1
+KEY_1_MASK           EQU 0
 ; Fila 9
 KEY_JOY_FIRE_MASK    EQU 4
 KEY_JOY_RIGHT_MASK   EQU 3

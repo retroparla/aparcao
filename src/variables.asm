@@ -82,6 +82,9 @@ NIVEL_ACTUAL:
    DB 0     ; Numero total de coches en el nivel
    DS 5*16  ; Info de los 16 coches maximo (posicion, orientacion, tipo, direccion del sprite (2 bytes))
 
+; Nivel inicial segun la dificultad elegida
+NIVEL_INICIAL DW 0
+
 ; Posicion en memoria de video de cada una de las 36 casillas
 ; del tablero, para acelerar el pintado de los coches
 POS_CASILLAS:
@@ -121,6 +124,10 @@ SPRITES_VERTICALES_2:      ; Segundo frame de la animacion
    DW 0, Coche2Vbis_00, Coche2Vbis_01, Coche2Vbis_02, Coche2Vbis_03, Coche2Vbis_04, Coche2Vbis_05, Coche2Vbis_06 
    DW Coche2Vbis_07, Coche2Vbis_08, Coche2Vbis_09, Coche2Vbis_10, Coche2Vbis_11
    DW Coche3Vbis_0, Coche3Vbis_1, Coche3Vbis_2, Coche3Vbis_3
+
+; Niveles
+LISTA_NIVELES DW Nivel1, Nivel2, Nivel3, Nivel4, Nivel5, Nivel6, Nivel7, Nivel8, Nivel9, Nivel10
+              DW Nivel11, Nivel12, Nivel13, Nivel14, Nivel15, Nivel16, Nivel17, Nivel18, Nivel19, Nivel20
 
 ; Estado actual de las teclas pulsadas
 ; Bits: (MSB) N/A, ENTER, ESC, FIRE, RIGHT, LEFT, DOWN, UP (LSB)

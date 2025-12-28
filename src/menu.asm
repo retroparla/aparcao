@@ -231,10 +231,42 @@ MenuNiveles:
    ld DE, FuenteMinitileset
    call PintaTexto 
 
-MenuNiveles_BucleAnimacion:
+MenuNiveles_BucleTeclado:
    ; Esperamos la pulsacion de una tecla
    ld BC, 1    ; Leemos una vez el teclado
    call EsperaTecla
    cp 0
-   jp Z, MenuNiveles_BucleAnimacion
+   jp Z, MenuNiveles_BucleTeclado
+   ; Pulsado 1, 2, 3 o 4?
+   ld HL, MAPA_TECLADO     ; Inicio del array de teclas
+   ld BC, 7
+   add HL, BC   ; Fila 7: teclas 3 y 4
+   ld A, (HL)
+   bit KEY_4_MASK, A
+   jp NZ, MenuNiveles_BucleTeclado_3
+   ld HL, Nivel20    ; DIFICULTAD EXPERTO = NIVEL 31
+   ld (NIVEL_INICIAL), HL
+   ret
+MenuNiveles_BucleTeclado_3:
+   bit KEY_3_MASK, A
+   jp NZ, MenuNiveles_BucleTeclado_2
+   ld HL, Nivel19    ; DIFICULTAD AVANZADO = NIVEL 21
+   ld (NIVEL_INICIAL), HL
+   ret
+MenuNiveles_BucleTeclado_2:
+   inc HL   ; Fila 8: teclas 1 y 2
+   ld A, (HL)
+   bit KEY_2_MASK, A
+   jp NZ, MenuNiveles_BucleTeclado_1
+   ld HL, Nivel11    ; DIFICULTAD INTERMEDIO = NIVEL 11
+   ld (NIVEL_INICIAL), HL
+   ret
+MenuNiveles_BucleTeclado_1:
+   bit KEY_1_MASK, A
+   jp NZ, MenuNiveles_BucleTeclado_Nada
+   ld HL, Nivel1     ; DIFICULTAD PRINCIPIANTE = NIVEL 1
+   ld (NIVEL_INICIAL), HL
+   ret
+MenuNiveles_BucleTeclado_Nada:
+   ld A, 0
    ret
