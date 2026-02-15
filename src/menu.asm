@@ -244,29 +244,33 @@ MenuNiveles_BucleTeclado:
    ld A, (HL)
    bit KEY_4_MASK, A
    jp NZ, MenuNiveles_BucleTeclado_3
-   ld HL, Nivel20    ; DIFICULTAD EXPERTO = NIVEL 31
-   ld (NIVEL_INICIAL), HL
+   ;ld HL, Nivel20    ; DIFICULTAD EXPERTO = NIVEL 31
+   ld A, 30
+   ld (NIVEL_INICIAL), A
    ret
 MenuNiveles_BucleTeclado_3:
    bit KEY_3_MASK, A
    jp NZ, MenuNiveles_BucleTeclado_2
-   ld HL, Nivel19    ; DIFICULTAD AVANZADO = NIVEL 21
-   ld (NIVEL_INICIAL), HL
+   ;ld HL, Nivel19    ; DIFICULTAD AVANZADO = NIVEL 21
+   ld A, 20
+   ld (NIVEL_INICIAL), A
    ret
 MenuNiveles_BucleTeclado_2:
    inc HL   ; Fila 8: teclas 1 y 2
    ld A, (HL)
    bit KEY_2_MASK, A
    jp NZ, MenuNiveles_BucleTeclado_1
-   ld HL, Nivel11    ; DIFICULTAD INTERMEDIO = NIVEL 11
-   ld (NIVEL_INICIAL), HL
+   ;ld HL, Nivel11    ; DIFICULTAD INTERMEDIO = NIVEL 11
+   ld A, 10
+   ld (NIVEL_INICIAL), A
    ret
 MenuNiveles_BucleTeclado_1:
    bit KEY_1_MASK, A
    jp NZ, MenuNiveles_BucleTeclado_Nada
-   ld HL, Nivel1     ; DIFICULTAD PRINCIPIANTE = NIVEL 1
-   ld (NIVEL_INICIAL), HL
+   ;ld HL, Nivel1     ; DIFICULTAD PRINCIPIANTE = NIVEL 1
+   ld A, 0
+   ld (NIVEL_INICIAL), A
    ret
 MenuNiveles_BucleTeclado_Nada:
-   ld A, 0
+   ld A, 255
    ret

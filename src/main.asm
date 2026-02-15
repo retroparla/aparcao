@@ -36,11 +36,19 @@ MuestraMenuPrincipal:
    ; 2 intermedio, 3 avanzado, 4 experto)
    call MenuNiveles
 
-   ; Si A=0 el jugador no ha seleccionado ninguna opcion,
+   ; Si A=255 el jugador no ha seleccionado ninguna opcion,
    ; volvemos al menu principal. En caso contrario, el nivel
    ; seleccionado ha quedado guardado en NIVEL_INICIAL
-   cp 0
+   cp 255
    jr Z, MuestraMenuPrincipal
+
+ResetNivel:
+
+   ld A, 0
+   ld (POS_CURSOR), A
+   ld (MODO_CURSOR), A
+   ld (VEHICULO_SELECCIONADO), A
+   ld (REPINTA_FLAG), A
 
    ; Borra pantalla
    ld A, 0
@@ -90,7 +98,18 @@ IniciaJuego:
 
    ; Dependiendo del nivel de dificultad elegido
    ; empezamos en un determinado nivel del juego.
-   ld HL, (NIVEL_INICIAL)
+   ; Buscamos el puntero al nivel que vamos a jugar
+   ; usando NIVEL_INICIAL como indice sobre la lista
+   ld HL, LISTA_NIVELES    ; Buscamos el puntero al siguiente nivel
+   ld A, (NIVEL_INICIAL)
+   ld B, 0
+   ld C, A
+   add HL, BC
+   add HL, BC
+   ld E, (HL)
+   inc HL
+   ld D, (HL)
+   ex DE, HL   ; HL apunta al nivel elegido
    call InicializaNivel
    call ActualizaMatrizTablero
    call PintaBordillo
@@ -129,7 +148,7 @@ Loop_LeeTeclado:
    cp 0
    jr Z, Loop_CompruebaTeclas ; No habia tecla pulsada antes
    cp D
-   jr Z, Loop_Repinta ; Sigue pulsada la misma tecla, la ignoramos      
+   jp Z, Loop_Repinta ; Sigue pulsada la misma tecla, la ignoramos      
 
 
 Loop_CompruebaTeclas:
@@ -143,6 +162,22 @@ Loop_CompruebaTeclas:
    ld A, (MODO_CURSOR)
    cp CURSOR_ACTIVADO      ; Coche arrancado?
    jp NZ, Loop_CompruebaDerecha_MueveCursor
+   ; Caso especial: si el vehiculo seleccionado es
+   ; el rojo y estamos en la casilla 16, hemos resuelto el nivel. 
+   ld IX, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
+   ld A, (IX+2)   ; Tipo de vehiculo (1-16)
+   cp 1          ; Es el coche rojo (1)?
+   jp NZ, Loop_MueveVehiculoDerecha
+   ld A, (IX+0)   ; Casilla ocupada por el vehiculo (parte posterior)
+   cp 16          ; Esta en la casilla 16?
+   jp NZ, Loop_MueveVehiculoDerecha
+   ;call FinDeNivel   ; Mensaje de nivel completado
+   ld A, (NIVEL_INICIAL)    ; Numero del nivel actual
+   inc A                   
+   ld (NIVEL_INICIAL), A
+   jp ResetNivel           ; Y volvemos al principio del bucle
+
+Loop_MueveVehiculoDerecha:
    call MueveVehiculoDerecha  ; Movemos el coche
    jr Loop_Repinta
 Loop_CompruebaDerecha_MueveCursor:

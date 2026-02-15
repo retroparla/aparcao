@@ -78,12 +78,12 @@ RESTAURA_VEHICULO DW 0     ; Direccion de la memoria de video a restaurar
 ; cada coche dependiendo del tipo y la orientacion.
 ; Reservamos espacio para un maximo de 16 coches
 NIVEL_ACTUAL:
-   DB 0     ; Numero del nivel
+   DB 0     ; Numero del nivel en BCD (para el marcador)
    DB 0     ; Numero total de coches en el nivel
    DS 5*16  ; Info de los 16 coches maximo (posicion, orientacion, tipo, direccion del sprite (2 bytes))
 
 ; Nivel inicial segun la dificultad elegida
-NIVEL_INICIAL DW 0
+NIVEL_INICIAL DB 0   
 
 ; Posicion en memoria de video de cada una de las 36 casillas
 ; del tablero, para acelerar el pintado de los coches

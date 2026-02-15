@@ -5,10 +5,7 @@
 ; adyacente por la derecha esta vacia.
 ;***********************************************************
 MueveVehiculoDerecha:
-   ld A, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
-   ld IXL, A   
-   ld A, (VEHICULO_SELECCIONADO_PTR+1)
-   ld IXH, A
+   ld IX, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
    ; (IX+0): posicion
    ; (IX+1): orientacion (0 horizontal, 1 vertical)
    ; (IX+2): tipo (1-12 dos casillas, 13-16 tres casillas)
