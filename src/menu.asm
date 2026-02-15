@@ -37,6 +37,7 @@ MenuPrincipal:
    ld BC, TEXTO_RETROPARLA
    ld DE, FuenteMinitileset
    call PintaTexto 
+     
 
 MenuPrincipal_BucleAnimacion:
 
@@ -273,4 +274,28 @@ MenuNiveles_BucleTeclado_1:
    ret
 MenuNiveles_BucleTeclado_Nada:
    ld A, 255
+   ret
+
+
+; Mensaje de fin de nivel
+FinDeNivel:
+   ; Borra pantalla
+   ld A, 0
+   call LimpiaPantalla
+
+   ; Textos
+   ld HL, #C320 + 24
+   ld BC, TEXTO_GENIAL
+   ld DE, FuenteMinitileset
+   call PintaTexto   
+FinDeNivel_SueltaTecla:
+   ld BC, 1    ; Leemos una vez el teclado
+   call EsperaTecla
+   cp 0
+   jp NZ, FinDeNivel_SueltaTecla ; Si hay tecla pulsada, espera a liberarla
+FinDeNivel_PulsaTecla:
+   ld BC, 1    ; Leemos una vez el teclado
+   call EsperaTecla
+   cp 0
+   jp Z, FinDeNivel_PulsaTecla ; Y ahora esperamos a que la pulse
    ret
