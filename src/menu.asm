@@ -288,6 +288,33 @@ FinDeNivel:
    ld BC, TEXTO_GENIAL
    ld DE, FuenteMinitileset
    call PintaTexto   
+
+   ; Subimos de nivel o terminamos el juego?
+   ; NIVEL_INICIAL ya se ha
+   ; incrementado antes de entrar aqui
+   ld A, (NIVEL_INICIAL)    ; Numero del nivel actual
+   cp 11
+   jp Z, FinDeNivel_CambiaDificultad
+   cp 21 
+   jp NZ, FinDeNivel_CambiaDificultad
+   cp 31
+   jp NZ, FinDeNivel_CambiaDificultad
+   cp 41
+   jp NZ, FinDeNivel_FinDeJuego
+   jp FinDeNivel_SueltaTecla
+FinDeNivel_CambiaDificultad:
+   ; "¡AHORA MAS DIFICIL!"
+   ld HL, #C410 + 2
+   ld BC, TEXTO_SUBE_NIVEL
+   ld DE, FuenteMinitileset
+   call PintaTexto 
+   jp FinDeNivel_SueltaTecla
+FinDeNivel_FinDeJuego:
+   ; "¡JUEGO COMPLETADO!"
+   ld HL, #C410 + 4
+   ld BC, TEXTO_JUEGO_COMPLETADO
+   ld DE, FuenteMinitileset
+   call PintaTexto 
 FinDeNivel_SueltaTecla:
    ld BC, 1    ; Leemos una vez el teclado
    call EsperaTecla

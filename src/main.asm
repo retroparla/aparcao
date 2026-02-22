@@ -171,10 +171,10 @@ Loop_CompruebaTeclas:
    ld A, (IX+0)   ; Casilla ocupada por el vehiculo (parte posterior)
    cp 16          ; Esta en la casilla 16?
    jp NZ, Loop_MueveVehiculoDerecha
-   call FinDeNivel   ; Mensaje de nivel completado
    ld A, (NIVEL_INICIAL)    ; Numero del nivel actual
    inc A                   
    ld (NIVEL_INICIAL), A
+   call FinDeNivel   ; Mensaje de nivel completado
    jp ResetNivel           ; Y volvemos al principio del bucle
 
 Loop_MueveVehiculoDerecha:
