@@ -175,7 +175,10 @@ Loop_CompruebaTeclas:
    inc A                   
    ld (NIVEL_INICIAL), A
    call FinDeNivel   ; Mensaje de nivel completado
-   jp ResetNivel           ; Y volvemos al principio del bucle
+   ld A, (NIVEL_INICIAL)
+   cp 41                ; Ojo que ya nos hemos pasado el juego (40 niveles)!
+   jp Z, MuestraMenuPrincipal ; Reiniciamos el juego en ese caso
+   jp ResetNivel           ; o pasamos a la siguiente fase
 
 Loop_MueveVehiculoDerecha:
    call MueveVehiculoDerecha  ; Movemos el coche

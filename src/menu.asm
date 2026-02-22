@@ -296,11 +296,11 @@ FinDeNivel:
    cp 11
    jp Z, FinDeNivel_CambiaDificultad
    cp 21 
-   jp NZ, FinDeNivel_CambiaDificultad
+   jp Z, FinDeNivel_CambiaDificultad
    cp 31
-   jp NZ, FinDeNivel_CambiaDificultad
+   jp Z, FinDeNivel_CambiaDificultad
    cp 41
-   jp NZ, FinDeNivel_FinDeJuego
+   jp Z, FinDeNivel_FinDeJuego
    jp FinDeNivel_SueltaTecla
 FinDeNivel_CambiaDificultad:
    ; "¡AHORA MAS DIFICIL!"
