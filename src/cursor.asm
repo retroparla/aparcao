@@ -262,6 +262,34 @@ PintaCursor_Vehiculo:
 
 
 MueveCursorDerecha:
+   ; Antes que nada comprobamos si tenemos seleccionado un
+   ; vehiculo HORIZONTAL. En ese caso, salimos siempre
+   ; por la casilla frente al morro del coche para evitar
+   ; tener que mover el cursor por el interior del vehiculo.
+   ; Si se da este caso, simplemente actualizamos POS_CURSOR
+   ; a la posicion del morro del coche y seguimos con la rutina.
+   ld A, (VEHICULO_SELECCIONADO) ; Coche seleccionado?
+   cp 0
+   jp Z, MueveCursorDerecha_NoVehiculoSeleccionado ; No hay coche seleccionado
+   ld IX, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
+   ; (IX+0): posicion
+   ; (IX+1): orientacion (0 horizontal, 1 vertical)
+   ; (IX+2): tipo (1-12 dos casillas, 13-16 tres casillas)
+   ld A, (IX+1)
+   cp 0  ; Horizontal?
+   jp NZ, MueveCursorDerecha_NoVehiculoSeleccionado   ; Si es vertical no hacemos nada
+   ld A, (IX+2)   ; Tipo de coche, para saber cuantas casillas tiene (2 o 3)
+   cp 13
+   jp C, MueveCursorDerecha_Vehiculo2Casillas
+   ld A, (IX+0)   ; Casilla del culo del vehiculo de 3 casillas
+   add A, 2       ; El cursor estara en el morro del coche (culo+2)
+   ld (POS_CURSOR), A
+   jp MueveCursorDerecha_NoVehiculoSeleccionado ; Y seguimos con la rutina
+MueveCursorDerecha_Vehiculo2Casillas:
+   ld A, (IX+0)   ; Casilla del culo del vehiculo de 2 casillas
+   inc A          ; El cursor estara en el morro del coche (culo+1)
+   ld (POS_CURSOR), A
+MueveCursorDerecha_NoVehiculoSeleccionado:
    ; Movimiento posible si el cursor no esta en 5, 11, 17, 23, 29  o 35
    ld A, (POS_CURSOR)
    cp 5
@@ -288,6 +316,25 @@ MueveCursorDerecha:
    ret
 
 MueveCursorIzquierda:
+   ; Antes que nada comprobamos si tenemos seleccionado un
+   ; vehiculo HORIZONTAL. En ese caso, salimos siempre
+   ; por la casilla a la izquierda del coche para evitar
+   ; tener que mover el cursor por el interior del vehiculo.
+   ; Si se da este caso, simplemente actualizamos POS_CURSOR
+   ; a la posicion del culo del coche y seguimos con la rutina.
+   ld A, (VEHICULO_SELECCIONADO) ; Coche seleccionado?
+   cp 0
+   jp Z, MueveCursorIzquierda_NoVehiculoSeleccionado ; No hay coche seleccionado
+   ld IX, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
+   ; (IX+0): posicion
+   ; (IX+1): orientacion (0 horizontal, 1 vertical)
+   ; (IX+2): tipo (1-12 dos casillas, 13-16 tres casillas)
+   ld A, (IX+1)
+   cp 0  ; Horizontal?
+   jp NZ, MueveCursorIzquierda_NoVehiculoSeleccionado   ; Si es vertical no hacemos nada
+   ld A, (IX+0)   ; Casilla del culo del vehiculo (da igual si 2 o 3 casillas)
+   ld (POS_CURSOR), A
+MueveCursorIzquierda_NoVehiculoSeleccionado:
    ; Movimiento posible si el cursor no esta en 0, 6, 12, 18, 24, 30
    ld A, (POS_CURSOR)
    cp 0
@@ -314,6 +361,25 @@ MueveCursorIzquierda:
    ret
 
 MueveCursorArriba:
+   ; Antes que nada comprobamos si tenemos seleccionado un
+   ; vehiculo VERTICAL. En ese caso, salimos siempre
+   ; por la casilla por encima coche para evitar
+   ; tener que mover el cursor por el interior del vehiculo.
+   ; Si se da este caso, simplemente actualizamos POS_CURSOR
+   ; a la posicion del culo del coche y seguimos con la rutina.
+   ld A, (VEHICULO_SELECCIONADO) ; Coche seleccionado?
+   cp 0
+   jp Z, MueveCursorArriba_NoVehiculoSeleccionado ; No hay coche seleccionado
+   ld IX, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
+   ; (IX+0): posicion
+   ; (IX+1): orientacion (0 horizontal, 1 vertical)
+   ; (IX+2): tipo (1-12 dos casillas, 13-16 tres casillas)
+   ld A, (IX+1)
+   cp 1  ; Vertical?
+   jp NZ, MueveCursorArriba_NoVehiculoSeleccionado   ; Si es horizontal no hacemos nada
+   ld A, (IX+0)   ; Casilla del culo del vehiculo (da igual si 2 o 3 casillas)
+   ld (POS_CURSOR), A
+MueveCursorArriba_NoVehiculoSeleccionado:
    ; Movimiento posible si el cursor no esta en 0..5
    ld A, (POS_CURSOR)
    cp 0
@@ -340,6 +406,34 @@ MueveCursorArriba:
    ret
 
 MueveCursorAbajo:
+   ; Antes que nada comprobamos si tenemos seleccionado un
+   ; vehiculo VERTICAL. En ese caso, salimos siempre
+   ; por la casilla frente al morro del coche para evitar
+   ; tener que mover el cursor por el interior del vehiculo.
+   ; Si se da este caso, simplemente actualizamos POS_CURSOR
+   ; a la posicion del morro del coche y seguimos con la rutina.
+   ld A, (VEHICULO_SELECCIONADO) ; Coche seleccionado?
+   cp 0
+   jp Z, MueveCursorAbajo_NoVehiculoSeleccionado ; No hay coche seleccionado
+   ld IX, (VEHICULO_SELECCIONADO_PTR)   ; IX = Datos del vehiculo seleccionado
+   ; (IX+0): posicion
+   ; (IX+1): orientacion (0 horizontal, 1 vertical)
+   ; (IX+2): tipo (1-12 dos casillas, 13-16 tres casillas)
+   ld A, (IX+1)
+   cp 1  ; Vertical?
+   jp NZ, MueveCursorAbajo_NoVehiculoSeleccionado   ; Si es horizontal no hacemos nada
+   ld A, (IX+2)   ; Tipo de coche, para saber cuantas casillas tiene (2 o 3)
+   cp 13
+   jp C, MueveCursorAbajo_Vehiculo2Casillas
+   ld A, (IX+0)   ; Casilla del culo del vehiculo de 3 casillas
+   add A, 12       ; El cursor estara en el morro del coche (culo+12)
+   ld (POS_CURSOR), A
+   jp MueveCursorAbajo_NoVehiculoSeleccionado ; Y seguimos con la rutina
+MueveCursorAbajo_Vehiculo2Casillas:
+   ld A, (IX+0)   ; Casilla del culo del vehiculo de 2 casillas
+   add A, 6          ; El cursor estara en el morro del coche (culo+6)
+   ld (POS_CURSOR), A
+MueveCursorAbajo_NoVehiculoSeleccionado:
    ; Movimiento posible si el cursor no esta en 30..35
    ld A, (POS_CURSOR)
    cp 30

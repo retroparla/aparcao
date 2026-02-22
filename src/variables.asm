@@ -156,7 +156,7 @@ TEXTO_JUEGO_COMPLETADO DB 94, "JUEGO", 64, "COMPLETADO", 95, #FF
 
 LAST_TABLA_MASCARAS:
 
-ORG #9900   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+ORG #9A00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
                ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
 TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
                DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
