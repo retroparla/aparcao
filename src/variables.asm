@@ -128,6 +128,8 @@ SPRITES_VERTICALES_2:      ; Segundo frame de la animacion
 ; Niveles
 LISTA_NIVELES DW Nivel1, Nivel2, Nivel3, Nivel4, Nivel5, Nivel6, Nivel7, Nivel8, Nivel9, Nivel10
               DW Nivel11, Nivel12, Nivel13, Nivel14, Nivel15, Nivel16, Nivel17, Nivel18, Nivel19, Nivel20
+              DW Nivel21, Nivel22, Nivel23, Nivel24, Nivel25, Nivel26, Nivel27, Nivel28, Nivel29, Nivel30
+              DW Nivel31, Nivel32, Nivel33, Nivel34, Nivel35, Nivel36, Nivel37, Nivel38, Nivel39, Nivel40
 
 ; Estado actual de las teclas pulsadas
 ; Bits: (MSB) N/A, ENTER, ESC, FIRE, RIGHT, LEFT, DOWN, UP (LSB)
@@ -156,7 +158,7 @@ TEXTO_JUEGO_COMPLETADO DB 94, "JUEGO", 64, "COMPLETADO", 95, #FF
 
 LAST_TABLA_MASCARAS:
 
-ORG #9A00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+ORG #9F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
                ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
 TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
                DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
