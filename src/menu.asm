@@ -77,7 +77,7 @@ MenuPrincipal_BucleAnimacion:
    ld A, 28
    call PintaBloque28
    ld HL, #C500+48
-   ld DE, Coche2H_10
+   ld DE, Coche2H_06
    ld A, 28
    call PintaBloque28
    
@@ -127,7 +127,7 @@ MenuPrincipal_BucleAnimacion:
    ld A, 28
    call PintaBloque28
    ld HL, #C500+48
-   ld DE, Coche2Hbis_10
+   ld DE, Coche2Hbis_06
    ld A, 28
    call PintaBloque28
    
