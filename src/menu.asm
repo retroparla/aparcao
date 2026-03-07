@@ -232,6 +232,13 @@ MenuNiveles:
    ld DE, FuenteMinitileset
    call PintaTexto 
 
+; Si hay tecla pulsada, espera a liberarla
+MenuNiveles_SueltaTecla:
+   ld BC, 1    ; Leemos una vez el teclado
+   call EsperaTecla
+   cp 0
+   jp NZ, MenuNiveles_SueltaTecla 
+
 MenuNiveles_BucleTeclado:
    ; Esperamos la pulsacion de una tecla
    ld BC, 1    ; Leemos una vez el teclado
@@ -326,3 +333,49 @@ FinDeNivel_PulsaTecla:
    cp 0
    jp Z, FinDeNivel_PulsaTecla ; Y ahora esperamos a que la pulse
    ret
+
+
+   ; Preguntamos si realmente quiere salir al menu principal
+PreguntaSalir:
+   ; Antes de mostrar el texto de confirmacion,
+   ; guardamos el fondo que va a sobreescribir para
+   ; luego poder restaurarlo en caso de que el 
+   ; jugador elija no salir
+   ld HL, #C230
+   ld A, 16
+   call GuardaFondoPantalla
+
+   ; Mostramos el texto
+   ld HL, #C230 + 12
+   ld BC, TEXTO_SALIR_JUEGO
+   ld DE, FuenteMinitileset
+   call PintaTexto
+
+PreguntaSalir_EsperaESC:
+   ; Esperamos a que se suelte la tecla ESC
+   ld B, 0
+   ld C, 1   ; Numero de veces que comprueba el teclado
+   call EsperaTecla
+   cp 0        ; Ninguna tecla pulsada
+   jp NZ, PreguntaSalir_EsperaESC
+
+PreguntaSalir_EsperaRespuesta:
+   ; Esperamos a que el jugador elija Si o No
+   ; Leemos la fila 47 del teclado (X, C, D, S, W, E, 3, 4)
+   ld A, #47
+   call LeerFilaTeclado
+   bit 4, A    ; S pulsada?
+   jp NZ, PreguntaSalir_CompruebaNo    ; S no pulsada, comprobamos la N
+   jp Inicializacion   ; Reinciamos el juego
+PreguntaSalir_CompruebaNo:
+   ; Leemos la fila 45 del teclado (Espacio, N, J, H, Y, U, 7, 8)
+   ld A, #45
+   call LeerFilaTeclado
+   bit 6, A    ; N pulsada?
+   jp NZ, PreguntaSalir_EsperaRespuesta    ; N no pulsada, volvemos a leer
+
+   ; Restauramos el fondo borrado por el texto y salimos
+   ld HL, #C230
+   ld A, 16
+   call RestauraFondoPantalla
+   jp Loop_Repinta

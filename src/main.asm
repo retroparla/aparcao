@@ -15,6 +15,36 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
+Inicializacion:
+   ; Inicializacion de las variables principales. Asi aseguramos
+   ; que al pulsar ESC y volver al menu principal todo funcione
+   ; igual que cuando arranca el juego por primera vez.
+   ld A, 0
+   ld (POS_CURSOR), A 
+   ld (REPINTA_CASILLA), A 
+   ld (REPINTA_FLAG), A 
+   ld (VEHICULO_SELECCIONADO), A 
+   ld (VEHICULO_SELECCIONADO_PTR), A 
+   ld (VEHICULO_SELECCIONADO_PTR+1), A 
+   ld (FRAME_ANIM_0), A 
+   ld (FRAME_ANIM_0+1), A 
+   ld (FRAME_ANIM_1), A 
+   ld (FRAME_ANIM_1+1), A 
+   ld (FRAME_CONT), A 
+   ld (FRAME_NUM), A 
+   ld (MODO_CURSOR), A 
+   ld (OFFSET_ANIM_ACTUAL), A 
+   ld (OFFSET_ANIM_FINAL), A 
+   ld (COPIA_OFFSET), A 
+   ld (COPIA_ANCHO), A 
+   ld (COPIA_ALTO), A 
+   ld (DIR_ANIM), A 
+   ld (RESTAURA_VEHICULO), A 
+   ld (RESTAURA_VEHICULO+1), A 
+   ld (RESTAURA_VEHICULO+2), A 
+   ld (RESTAURA_VEHICULO+3), A 
+   ld (NIVEL_INICIAL), A 
+
 MuestraMenuPrincipal:
 
    ; Fondo y borde verde
@@ -234,11 +264,10 @@ Loop_CompruebaEnter:
    jr Loop_Repinta
 
 Loop_CompruebaEscape:
-   ; ESC?
+   ; Escape? Preguntamos al jugador si quiere salir
    bit KEY_ESCAPE, D
    jr Z, Loop_Repinta
- 
-
+   jp PreguntaSalir
 
 Loop_Repinta:
    ; El flag de repintado esta a 1 si ha habido un movimiento

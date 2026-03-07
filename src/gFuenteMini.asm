@@ -15,12 +15,12 @@ DEFB #04, #0c, #0c, #08
 
 ; Tile FuenteMini_01 - 8x8 pixels, 4x8 bytes.
 FuenteMini_01:
-DEFB #00, #15, #2a, #00
-DEFB #00, #3f, #2a, #00
-DEFB #00, #1d, #2a, #00
-DEFB #00, #15, #2a, #00
-DEFB #00, #15, #2a, #00
-DEFB #00, #15, #2a, #00
+DEFB #00, #15, #2e, #00
+DEFB #00, #3f, #2e, #00
+DEFB #00, #1d, #2e, #00
+DEFB #00, #15, #2e, #00
+DEFB #00, #15, #2e, #00
+DEFB #00, #15, #2e, #00
 DEFB #00, #3f, #3f, #08
 DEFB #00, #0c, #0c, #08
 
