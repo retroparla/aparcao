@@ -206,8 +206,8 @@ Loop_CompruebaTeclas:
    ld (NIVEL_INICIAL), A
    call FinDeNivel   ; Mensaje de nivel completado
    ld A, (NIVEL_INICIAL)
-   cp 41                ; Ojo que ya nos hemos pasado el juego (40 niveles)!
-   jp Z, MuestraMenuPrincipal ; Reiniciamos el juego en ese caso
+   cp 40                ; Ojo que ya nos hemos pasado el juego (40 niveles)!
+   jp Z, Inicializacion ; Reiniciamos el juego en ese caso
    jp ResetNivel           ; o pasamos a la siguiente fase
 
 Loop_MueveVehiculoDerecha:

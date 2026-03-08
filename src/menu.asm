@@ -300,13 +300,13 @@ FinDeNivel:
    ; NIVEL_INICIAL ya se ha
    ; incrementado antes de entrar aqui
    ld A, (NIVEL_INICIAL)    ; Numero del nivel actual
-   cp 11
+   cp 10
    jp Z, FinDeNivel_CambiaDificultad
-   cp 21 
+   cp 20
    jp Z, FinDeNivel_CambiaDificultad
-   cp 31
+   cp 30
    jp Z, FinDeNivel_CambiaDificultad
-   cp 41
+   cp 40
    jp Z, FinDeNivel_FinDeJuego
    jp FinDeNivel_SueltaTecla
 FinDeNivel_CambiaDificultad:
