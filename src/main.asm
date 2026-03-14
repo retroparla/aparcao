@@ -153,6 +153,13 @@ IniciaJuego:
 ; Metemos todo el bucle del juego en el main.
 Loop: 
 
+   ; No comprobar las teclas de direccion cuando acabamos
+   ; de deseleccionar un coche tras moverlo. Si se pulsa
+   ; direccion rapidamente antes de acabar la animacion del coche
+   ; no se repinta bien (gracias al mejor betatester de RetroParla 2026)
+   ld A, (MODO_CURSOR)
+   cp CURSOR_ACTIVADO_FIN  ; Ultimo frame antes de pararlo
+   jp Z, Loop_Repinta
 
    ; Lee el teclado completo
    call LeerTeclado
